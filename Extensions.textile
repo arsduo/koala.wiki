@@ -1,10 +1,11 @@
-One of my goals in writing Koala is to make a library anyone can use.  In particular, I didn't want to tie the library to a particular mechanism for making network requests to Facebook.  Typhoeus may be our library of choice at Context Optional, but Koala doesn't really care if you'd rather use Curb or HTTParty or just plain old Net::HTTP.
+One of our goals in writing Koala is to make a library anyone can use.  In particular, we didn't want to tie the library to a particular mechanism for making network requests to Facebook.  Typhoeus may be our library of choice, but Koala doesn't really care if you'd rather use Curb or HTTParty or just plain old Net::HTTP.
 
 Using Koala with another HTTP library is simple -- just write a really quick module defining one class method called make_request:
 
 pre.. def self.make_request(path, args, verb)
   # make the request
-  # return the body of the result as a string for JSON parsing
+  # return the body of the result as a Koala::Response object
+  Koala::Response.new(http_status, response_body, header_hash)
  end
 
 p. When Koala is loaded, it checks to see if Typhoeus is installed; if not, it silently falls back to Net::HTTP for requests.  To use your module instead, just call
@@ -15,14 +16,24 @@ The http_service= method will include your module, overwriting the existing make
 
 (You can check out lib/http_services.rb to see how the built-in HTTP modules are designed.)
 
-This works because all the methods we just saw are wrappers for a method named api, which makes and parses the request.  In everyday life you probably won't need to access the api method directly, but it's important to know in case you want to extend Koala to use a different HTTP library.
+This works because all the methods we just saw are wrappers for a method named api, which makes a request and parses the response.  In everyday life you probably won't need to access the api method directly, but it's important to know in case you want to extend Koala to use a different HTTP library.
 
-pre.. def api(path, args = {}, verb = "get")
-  # other code....
-  # make the request via the provided module's make_request method
-  result = Koala.make_request(path, args, verb)
-  # other code....
+pre.. def api(path, args = {}, verb = "get", options = {}, &error_checking_block)
+  # ...other code...
+  # make the request via the provided service
+  result = Koala.make_request(path, args, verb, options)
+
+  # ...other code...
+
+  # now return the desired information
+  if options[:http_component]
+    result.send(options[:http_component])
+  else
+    result.body
+  end
 end
+
+p. There's a lot of interesting stuff going on in that method, but what you really need to remember when writing an HTTP service module is that it offer a make_request method with the above signature and return a Koala::Response instance.
 
 h4. Request logging and the like
 
