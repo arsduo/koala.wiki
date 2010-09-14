@@ -23,12 +23,20 @@ pre.. @oauth.url_for_oauth_code
 
 p. Now that you have the URL, you can send your user there.  Once she's logged into Facebook and granted your permissions (if requested), she'll be redirected to your callback; the code will be in that request's GET parameters (under the key, you guessed it, code).  Now you can generate the URL that will yield up the access token.
 
-pre.. @oauth.url_for_access_token(user_code)
-# => "https://graph.facebook.com/oauth/access_token?client_id=#{app_id}&redirect_uri=#{callback_url}&client_secret=#{app_secret}&code=#{user_code}"
+pre.. @oauth.url_for_access_token(code)
+# => "https://graph.facebook.com/oauth/access_token?client_id=#{app_id}&redirect_uri=#{callback_url}&client_secret=#{app_secret}&code=#{code}"
 
-p. Fire off a request to that address, and you'll get the access token and how long until it expires.
+p. Of course, having a URL isn't the same as having the access code.  Don't worry -- there's a method for that.
 
-*Note:* Koala OAuth currently doesn't include methods to grab and parse the token directly, but those will be coming in the near future.
+pre.. result = @oauth.fetch_token_string(code)
+# => "access_token=119908831367602|2.o98JiqNlSn1W0C5Owsjwow__.3600.1273435200-2905623|ddieqVZh7YkQ4fwLZ7S78KNcxBY.&expires=4621"
+@oauth.parse_token_string(result)
+# => {"expires"=>"4621", "access_token"=>"119908831367602|2.o98JiqNlSn1W0C5Owsjwow__.3600.1273435200-2905623|ddieqVZh7YkQ4fwLZ7S78KNcxBY."}
+
+p. Though, why do in two steps what you can do in one?
+
+bq.. @oauth.get_access_token(code)
+# => {"expires"=>"4531", "access_token"=>"119908831367602|2.o98JiqNlSn1W0C5Owsjwow__.3600.1273435200-2905623|ddieqVZh7YkQ4fwLZ7S78KNcxBY."}
 
 h3. Cookie Parsing
 
@@ -49,4 +57,4 @@ pre.. @oauth.get_user_from_cookie(cookies)
 "secret"=>"QR_id58vqV_qW7MnfJlmLw__",  "access_token"=>"190889632882|2.U25mFtixF8Pqth45AtnsBQ__.
 3600.1272909600-2905623|DNjswq9Q-fKDrP60TY76Tv8GxCc."
 
-p. There you go -- you have a validated user ID and an access token to boot.  (N.B. I've manually added some line breaks for legibility.)  Of course, if the cookies aren't valid (expired, falsified, etc.) the method will simply return nil.
+p. There you go -- you have a validated user ID and an access token to boot.  (I've manually added some line breaks for legibility.)  Of course, if the cookies aren't valid (expired, falsified, etc.) the method will simply return nil.
