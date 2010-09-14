@@ -24,3 +24,7 @@ uid = result["id"]
 # now, get all the permissions through FQL
 permissions = @api.fql_query("select #{all_permissions.join(",")} from permissions where uid = #{uid.to_s}")
 # => [{"read_stream"=>1, "publish_stream"=>1}]
+
+h3. api-read
+
+We don't yet support the new api-read server, but we will soon.  Speed is important, and those servers are faster for read-only calls.
