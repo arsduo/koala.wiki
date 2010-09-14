@@ -38,6 +38,13 @@ p. Though, why do in two steps what you can do in one?
 pre.. @oauth.get_access_token(code)
 # => {"expires" => #{seconds_from_now}, "access_token" => #{access_token}}
 
+h4. Application Access Tokens
+
+Facebook applications can also get their own access tokens, which can be used to manage realtime updates and perform certain other sessionless activities.  To get your app's access token, just run:
+
+pre.. @oauth.get_app_access_token
+# => {"access_token" => app_access_token}
+
 h3. Cookie Parsing
 
 p. The other common OAuth related-task is parsing and validating Facebook's cookies.  The new Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
