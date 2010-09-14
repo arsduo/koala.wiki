@@ -8,7 +8,7 @@ h4. Koala's goals
 * *Lightweight*: Koala should be as light and simple as Facebook's own new libraries, providing API accessors and returning simple JSON.  (We clock in, with comments, just over 300 lines of code.)
 * *Fast*: Koala should, out of the box, be quick.  In addition to supporting the vanilla Ruby networking libraries, it natively supports Typhoeus, our preferred gem for making fast HTTP requests.  Of course, That brings us to our next topic:
 * *Flexible*: </strong>Koala should be useful to everyone, regardless of their current configuration.  (We have no dependencies beyond the JSON gem.  Koala also has a built-in mechanism for using whichever HTTP library you prefer to make requests against the graph.)
-* *[[Tested]]*: Koala should have complete test coverage, so you can rely on it.  (By the time you read this the final tests are being written.)
+* *[[Tested|Testing]]*: Koala should have complete test coverage, so you can rely on it.  (By the time you read this the final tests are being written.)
 
 Also, I want Koala to be great Ruby, and to be responsive to your needs and suggestions.  This is my first gem, so please, send me any suggestions, feedback, or comments you have.
 
