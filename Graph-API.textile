@@ -1,6 +1,6 @@
 The Graph API is the core of Facebook's new interface.  Let's play with it.
 
-h3. Graph API: now in your browser!
+h4. Graph API: now in your browser!
 
 Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the new API.  For each example coming up, I include a link to the equivalent query.  If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  (Try your own nickname!)  Since I'm abbreviating the API results for space, I strongly encourage you to check it out.
 
@@ -22,9 +22,16 @@ pre..
 
 p. Even anonymously, you can get certain connections like a Page's feed:
 
-pre.. # http://graph.facebook.com/contextoptional/feed
+pre.. 
+# http://graph.facebook.com/contextoptional/feed
 @graph.get_connections("contextoptional", "feed")
 # => {"data"=> array_of_stream stories }
+
+p. Or pictures:
+
+pre.. # http://graph.facebook.com/koppel/picture
+@graph.get_picture("koppel")
+# => "http://profile.ak.fbcdn.net/v224/784/109/q2905623_7065.jpg"
 
 p. As well as details about individual public stories:
 
@@ -55,7 +62,7 @@ p. We'll go over getting an access token <a href="#koalaOAuth">in a moment</a>. 
 
 pre.. # first, initialize a Graph API with your token
 @graph = Koala::Facebook::GraphAPI.new(your_oauth_token)
-# 
+ 
 # now, try that query again
 # http://graph.facebook.com/koppel/likes?access_token=#{your_oauth_token}
 @graph.get_connections("koppel", "likes")
@@ -69,7 +76,7 @@ pre.. # http://graph.facebook.com/me?access_token=#{your_oauth_token}
 
 p. With a user's access token, you get any public information, plus additional information through extended permissions ([[see the OAuth section|OAuth]]).
 
-h3. Writing to the GraphAPI
+h3. Writing to the Graph
 
 Reading's all well and good, but no discussion of the graph would be complete without some writing.  In order to write to the social graph, you'll need to prompt your user for the publish_stream extended permission ([[see the OAuth section|OAuth]]).
 
