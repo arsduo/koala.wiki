@@ -28,7 +28,7 @@ bq.. require 'rubygems'
 
 h4. A note on namespaces
 
-To avoid conflict with anyone else's Facebook class or module, I've namespaced everything inside the Koala module.  I highly recommend you add 'include Koala' (or even 'include Koala') to skip all that wordiness if your environment doesn't already have a Facebook class.
+To avoid conflict with anyone else's Facebook class or module, I've namespaced everything inside the Koala module.  I highly recommend you add 'include Koala' (or even 'include Koala::Facebook') to skip all that wordiness if your environment doesn't already have a Facebook class.
 
 h4. History, for the historically minded
 
