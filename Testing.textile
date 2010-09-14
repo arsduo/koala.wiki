@@ -2,7 +2,7 @@ Koala's has full test coverage for both the GraphAPI class (with and without an 
 
 The tests are written in RSpec and can be run by calling
 
-bq. spec koala_tests.rb
+pre. spec koala_tests.rb
 
 from the test directory.  (I hear it's proper form to include a Rake task that runs the tests.  Stay tuned.)
 
