@@ -1,4 +1,4 @@
-I'm excited to announce the first release of Koala ("http://github.com/arsduo/koala"(http://github.com/arsduo/koala), a lightweight and flexible Facebook Graph library for Ruby.
+I'm excited to announce the first release of Koala <a href="http://github.com/arsduo/koala">http://github.com/arsduo/koala</a>, a lightweight and flexible Facebook Graph library for Ruby.
 
 h2. Introductions all around
 
