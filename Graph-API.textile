@@ -1,0 +1,112 @@
+The Graph API is the core of Facebook's new interface.  Let's play with it.
+
+h3. Graph API: now in your browser!
+
+Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the new API.  For each example coming up, I include a link to the equivalent query.  If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  (Try your own nickname!)  Since I'm abbreviating the API results for space, I strongly encourage you to check it out.
+
+h3. Getting public data
+
+Let's first get some data from Facebook.  To learn about an object, just use the get_object method.  For instance, you can learn about people:
+
+pre.. 
+# http://graph.facebook.com/koppel
+@graph.get_object("koppel")
+# => {"name"=>"Alex Koppel", "id"=>"2905623", "last_name"=>"Koppel", "link"=>"http://www.facebook.com/koppel", "first_name"=>"Alex"}
+
+p. And Pages:
+
+pre.. 
+# http://graph.facebook.com/contextoptional
+@graph.get_object("contextoptional")
+# => {"name"=>"Context Optional, Inc.", "id"=>"7204941866", ....}
+
+p. Even anonymously, you can get certain connections like a Page's feed:
+
+pre.. # http://graph.facebook.com/contextoptional/feed
+@graph.get_connections("contextoptional", "feed")
+# => {"data"=> array_of_stream stories }
+
+p. As well as details about individual public stories:
+
+pre.. # http://graph.facebook.com/7204941866_117111188317384
+@graph.get_object("7204941866_117111188317384")  # remember this ID
+# => {"name"=>"Bare Escentuals Cosmetics",
+#     "message"=>"We've just launched the Bare Escentuals "Mom & Me" application!",
+#     "likes"=>3,
+#     ....
+#    }
+
+p. You can also searches public posts for the keyword of your choice:
+
+pre.. 
+# http://graph.facebook.com/search?q=koala
+@graph.search("koala")
+# => {"data"=> [{"from"=>{"name"=>"Amy", ...}, "id"=>....,
+#     "message"=>"My apartment is infested with koala bears...."}]}
+
+h3. Getting Private Data
+
+Public data's cool, but it's often not enough.  You want to know who your users are -- their full details, their likes, their feed, their friends.  Without an access token, you can't get that:
+
+pre.. @graph.get_connections("koppel", "likes")
+# => Koala::Facebook::GraphAPIError: An access token is required to request this resource.
+
+p. We'll go over getting an access token <a href="#koalaOAuth">in a moment</a>.  For now, head over to <a href="http://graph.facebook.com" target="_blank">http://graph.facebook.com</a> -- Facebook's Graph API developer site has a bunch of links, any of which will provide you with an access token.  Copy that from the URL, and check out what you can do now:
+
+pre.. # first, initialize a Graph API with your token
+@graph = Koala::Facebook::GraphAPI.new(your_oauth_token)
+# 
+# now, try that query again
+# http://graph.facebook.com/koppel/likes?access_token=#{your_oauth_token}
+@graph.get_connections("koppel", "likes")
+# => {"data"=>[{"name"=>"Mechanics' Institute Library", ....}]}
+
+p. "me" is a very useful shortcut Facebook provides to getting the current user:
+
+pre.. # http://graph.facebook.com/me?access_token=#{your_oauth_token}
+@graph.get_object("me")
+# => {"name"=>"Alex Koppel", ....}
+
+p. With a user's access token, you get any public information, plus additional information through extended permissions ([[see the OAuth section|OAuth]]).
+
+h3. Writing to the GraphAPI
+
+Reading's all well and good, but no discussion of the graph would be complete without some writing.  In order to write to the social graph, you'll need to prompt your user for the publish_stream extended permission ([[see the OAuth section|OAuth]]).
+
+For the sake of simplicity, let's assume the token we got above has the right permissions; otherwise, you'll get an error.  (Since writing to the graph involves sending POST requests, the browser follow-along unfortunately has to end.)
+
+Let's start by posting to our own walls using the put_wall_post method.
+
+pre.. @graph.put_wall_post("hey, i'm learning kaola")
+# => {"id"=>"2905623_123183957698327"}
+
+p. Oops -- we misspelled Koala!  How embarrassing.
+
+pre.. @graph.delete_object("2905623_123183957698327")
+# => true
+
+p. Let's never speak of that again, okay?
+
+You can also write to other people's walls.  For instance, I'll send a link to a cool (if sappy) comic to my husband.
+
+pre.. @graph.put_wall_post("explodingdog!", {:name => "i love loving you", :link => "http://www.explodingdog.com/title/ilovelovingyou.html"}, "tmiley")
+=> {"id"=>"83901496_520908898070"}
+
+p. Speaking of family, Mother's Day was coming up when I wrote this.  Let's go back to that earlier post about the Mother's Day app my company just released, and like it.
+
+pre.. @graph.put_like("7204941866_117111188317384")
+# => true
+
+p. Now it has 4 likes:
+
+pre.. @graph.get_object("7204941866_117111188317384")
+# => {"message"=>"We've just launched the Bare Escentuals "Mom & Me" application", "likes"=>4...}
+
+p. Personal confession: I still haven't picked out a gift for my mom.  Time to talk about how I need to do that.
+
+pre.. @graph.put_comment("7204941866_117111188317384", "Can't believe Mother's Day's just a week away!  I'd better get on that gift.")
+# => {"id"=>"7204941866_117111188317384_448625"} # ID of the comment
+
+p. That's more or less it for the Graph API.  All the methods you just saw wrap a generic put_object method, which you can use whenever the convenience methods don't work for you.
+
+pre.. def put_object(parent_object, connection_name, args = {}) .... 
