@@ -29,14 +29,14 @@ pre.. @oauth.url_for_access_token(code)
 p. Of course, having a URL isn't the same as having the access code.  Don't worry -- there's a method for that.
 
 pre.. result = @oauth.fetch_token_string(code)
-# => "access_token=119908831367602|2.o98JiqNlSn1W0C5Owsjwow__.3600.1273435200-2905623|ddieqVZh7YkQ4fwLZ7S78KNcxBY.&expires=4621"
+# => "access_token=#{access_token}&expires=#{seconds_from_now}"
 @oauth.parse_token_string(result)
-# => {"expires"=>"4621", "access_token"=>"119908831367602|2.o98JiqNlSn1W0C5Owsjwow__.3600.1273435200-2905623|ddieqVZh7YkQ4fwLZ7S78KNcxBY."}
+# => {"expires" => #{seconds_from_now}, "access_token" => #{access_token}}
 
 p. Though, why do in two steps what you can do in one?
 
 bq.. @oauth.get_access_token(code)
-# => {"expires"=>"4531", "access_token"=>"119908831367602|2.o98JiqNlSn1W0C5Owsjwow__.3600.1273435200-2905623|ddieqVZh7YkQ4fwLZ7S78KNcxBY."}
+# => {"expires" => #{seconds_from_now}, "access_token" => #{access_token}}
 
 h3. Cookie Parsing
 
