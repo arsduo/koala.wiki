@@ -1,5 +1,3 @@
-h2. Koala and Other Libraries
-
 One of my goals in writing Koala is to make a library anyone can use.  In particular, I didn't want to tie the library to a particular mechanism for making network requests to Facebook.  Typhoeus may be our library of choice at Context Optional, but Koala doesn't really care if you'd rather use Curb or HTTParty or just plain old Net::HTTP.
 
 Using Koala with another HTTP library is simple -- just write a really quick module defining one class method called make_request:
