@@ -1,0 +1,122 @@
+h2. Configuration file
+
+If you're using the OAuth class (or even the RealtimeUpdates class) it gets a little redundant always passing in your Facebook application ID and secret to create new instances of the OAuth class.  To fix that, we'll create a configuration file with your Facebook application ID and secret and extend Koala to always use those given values.
+
+First we'll put a YAML file into the <code>config</code> directory:
+
+<pre> # config/facebook.yml
+development:
+  app_id: YOUR APP ID
+  secret: YOUR SECRET
+test:
+  ...
+development:
+  ...
+</pre>
+
+Now you can add a ruby file to read the configuration file and extend Koala when Rails is initialized in the <code>config/initializers</code> directory:
+
+<pre># config/initializers/koala.rb
+# Monkey-patch in Facebook config so Koala knows to 
+# automatically use Facebook settings from here if none are given
+
+module Facebook
+  CONFIG = YAML.load(ERB.new(File.read("#{RAILS_ROOT}/config/facebooker.yml")).result)[RAILS_ENV]
+  APP_ID = CONFIG['app_id']
+  SECRET = CONFIG['secret_key']
+end
+
+Koala::Facebook::OAuth.class_eval do
+  def initialize_with_default_settings(*args)
+    case args.size
+      when 0, 1
+        raise "application id and/or secret are not specified in the config" unless Facebook::APP_ID && Facebook::SECRET
+        initialize_without_default_settings(Facebook::APP_ID.to_s, Facebook::SECRET.to_s, args.first)
+      when 2, 3
+        initialize_without_default_settings(*args) 
+    end
+  end 
+
+  alias_method_chain :initialize, :default_settings 
+end
+</pre>
+
+This overrides OAuth#initialize to take any number of arguments.  If OAuth.new gets zero or one parameter, we'll use our configuration file's  values, otherwise we'll initialize the OAuth object using the old initializer.
+
+Now creating an OAuth instance is as easy as <code>Koala::Facebook::OAuth.new</code> or <code>Koala::Facebook::OAuth.new(oauth_callback_url)</code>.
+
+h2. Authentication
+
+h3. Facebook Connect website
+
+h4. Javascript-based Authentication
+
+Koala's OAuth class allows easy verification and parsing of the cookies Facebook passes to your application, whether it be a website or Facebook iframe application.  As a side note, make sure you're using the new "Facebook JavaScript SDK":http://developers.facebook.com/docs/reference/javascript/ since the cookie format differs from the older Facebook Connect scripts.
+
+One way to get the cookie data is to setup a before_filter and assign a local variable to store the information:
+
+<pre># app/controller/foo_controller.rb
+before_filter :parse_facebook_cookies
+
+def parse_facebook_cookies
+  @facebook_cookies ||= Koala::Facebook::OAuth.new(YOUR_APP_ID, YOUR_SECRET).get_user_from_cookie(cookies)
+
+  # If you've setup a configuration file as shown above then you can just do
+  # @facebook_cookies ||= Koala::Facebook::OAuth.new.get_user_from_cookie(cookies)
+end
+</pre>
+
+Of course you can add a callback_url when creating the OAuth object, depending on how you're handling authentication.
+
+
+If you won't necessarily need the data from the Facebook cookies on every request, a method in ApplicationController is probably good enough:
+
+<pre># app/controllers/application_controller.rb
+def facebook_cookies
+    @facebook_cookies ||= Koala::Facebook::OAuth.new(YOUR_APP_ID, YOUR_SECRET).get_user_from_cookie(cookies)
+end
+
+# app/controllers/foo_controller.rb
+def index
+  ...
+  @access_token = facebook_cookies['access_token']
+  ...
+end
+</pre>
+
+
+
+h4. Authentication via redirects
+
+<i>
+Note: I've never actually implemented Facebook authorization using redirects, but this is what I've gathered from the Facebook documentaiton.  Let us know if this example actually doesn't work!  - Chris
+</i>
+
+OAuth supports an authentication flow based on redirects, which is outlined on the official "Facebook developers site":http://developers.facebook.com/docs/authentication/
+
+To authorize a Facebook user present them with a link to the Facebook authentication page.  With Koala this might look like:
+
+<pre># app/views/welcome.html.erb
+...
+  <%= link_to 'Login', Koala::Facebook::OAuth.new.url_for_oauth_code(:callback => oauth_redirect_url) %>
+...
+</pre>
+
+Where <code>oauth_redirect_url</code> is the URL to an action which will handle the rest of the authentication flow.
+
+Assuming <code>oauth_redirect_url</code> points to the OAuthController#redirect action, you can finish off authentication with the following bit of code:
+
+<pre># app/controllers/oauth_controller
+def redirect
+  session[:access_token] = Koala::Facebook::OAuth.new(oauth_redirect_url).get_access_token(params[:code])['access_token'] if params[:code]
+
+  redirect_to session[:access_token] ? success_path : failure_path
+end
+</pre>
+
+This will store the access_token string in <code>session[:access_token]</code>.  Obviously, you can store this value whatever way seems fit given your application/
+
+
+h3. IFrame Applications on Facebook.com
+
+Coming Soon!
