@@ -35,7 +35,7 @@ pre.. result = @oauth.fetch_token_string(code)
 
 p. Though, why do in two steps what you can do in one?
 
-bq.. @oauth.get_access_token(code)
+pre.. @oauth.get_access_token(code)
 # => {"expires" => #{seconds_from_now}, "access_token" => #{access_token}}
 
 h3. Cookie Parsing
