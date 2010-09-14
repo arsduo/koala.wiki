@@ -45,7 +45,7 @@ __Note:__ If your callback URL points to the same server from which you are addi
 h3. Deleting a subscription
 
 <pre>
-@update.unsubscribe("user")
+@updates.unsubscribe("user")
 # => true
 </pre>
 
