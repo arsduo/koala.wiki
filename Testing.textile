@@ -1,6 +1,6 @@
 h3.  Koala has full test coverage!
 
-That's right, you can sleep soundly at nights.  
+That's right, you can sleep soundly tonight.  
 
 The tests are written in RSpec and can be run by calling
 
