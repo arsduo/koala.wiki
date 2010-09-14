@@ -1,5 +1,3 @@
-*Note*: this page refers to new features in the upcoming Koala 0.7.0 release, such as the rest_call method, which do not exist in the current 0.6.0 gem.
-
 The Graph API is Facebook's new hotness, faster and niftier and pretty much better in all ways than what came before.  Unfortunately for all of us, though, it's not yet complete: certain tasks, such as FQL queries, event invites, and application restrictions still require you to use the old REST API.
 
 h3. Koalas in the REST API
