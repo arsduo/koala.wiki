@@ -1,0 +1,52 @@
+Koala also includes an OAuth class, which helps with two common authentication-related tasks: verifying cookies and generates authentication URLs.
+
+h3. OAuth URLs and tokens
+
+In order to use OAuth -- a much cleaner way of verifying yourself to Facebook -- you have to get tokens for your users.  If you're using the Javascript library, it will provide the OAuth token in the cookies it creates (we'll talk about verifying those in a moment).  If not, don't worry -- there's a redirect-based method that works too (and can be played with in the browser).  To learn more about OAuth, check out Facebook's page on OAuth authentication at <a href="http://developers.facebook.com/docs/api#authorization" target="_blank">http://developers.facebook.com/docs/api#authorization</a>.
+
+Here's how to get an OAuth token in two steps:
+
+* First, send your users to the OAuth code URL.  Facebook verifies that they're logged in, want to access your app, and are willing to grant you any permissions you request.  They are then redirect the user to a callback on your registered site with an OAuth code in the GET parameters.
+* Now that you have the code, you can get the token.  (Don't confuse one for the other; I've made that mistake.)  You can now send a request to a second OAuth URL with that code, your application's super-secret code, and some other parameters.  Facebook  returns the code to you in the body of the response (you should do this from your server behind-the-scenes).
+
+Let's walk through it together.  Koala makes it easy to generate the URLs you need.  All you have to do is create an OAuth helper with information for your app.  (callback_url is optional, but if you don't include it here, you have to include it in later calls.)
+
+pre.. @oauth = Facebook::OAuth.new(app_id, code, callback_url)
+# => #<Koala::Facebook::OAuth:0x1017177b0 @app_id=#{your_app_id}, @oauth_callback_url=#{your_callback_url}, @app_secret=#{your_secret_code}>
+
+p. Now we can use @oauth to generate the URL for the authentication code.  url_for_oauth_code takes a hash, which can include the :permissions you want (either as an array or a comma-separated string) and a :callback URL (in case you want to point the callback to a specific address in your domain).
+
+pre.. @oauth.url_for_oauth_code
+# => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}"
+@oauth.url_for_oauth_code(:permissions => "publish_stream")
+# => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}&scope=publish_stream"
+
+p. Now that you have the URL, you can send your user there.  Once she's logged into Facebook and granted your permissions (if requested), she'll be redirected to your callback; the code will be in that request's GET parameters (under the key, you guessed it, code).  Now you can generate the URL that will yield up the access token.
+
+pre.. @oauth.url_for_access_token(user_code)
+# => "https://graph.facebook.com/oauth/access_token?client_id=#{app_id}&redirect_uri=#{callback_url}&client_secret=#{app_secret}&code=#{user_code}"
+
+p. Fire off a request to that address, and you'll get the access token and how long until it expires.
+
+*Note:* Koala OAuth currently doesn't include methods to grab and parse the token directly, but those will be coming in the near future.
+
+h3. Cookie Parsing
+
+p. The other common OAuth related-task is parsing and validating Facebook's cookies.  The new Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
+
+Let's test that.  I've taken some real-live cookies from a website my husband and I are working on, which uses Koala for cookie validation.  (I've manually added some line breaks for legibility.)
+
+pre.. {"fbs_190889632882"=>"\"access_token=190889632882|2.U25mFtixF8Pqth45AtnsBQ__.3600.1272909600-2905623|
+DNjswq9QfKDrP60TY76Tv8GxCc.&expires=1272909600&secret=QR_id58vqV_qW7MnfJlmLw__&
+session_key=2.U25mFtixF8Pqth45AtnsBQ__.3600.1272909600-2905623&
+sig=a76960c0c3669470f7ca53b53e034ac4&uid=2905623\"", [other cookies]...}
+
+p. The important cookie is the fbs_#{app_id} cookie, which contains a string (complete with inner quotes) containing all the information you need to verify Facebook has, indeed, confirmed this user.  To verify the cookies, just instantiate an OAuth instance like you did above (no callback URL needed) and run:
+
+pre.. @oauth.get_user_from_cookie(cookies)
+# => {"session_key"=>"2.U25mFtixF8Pqth45AtnsBQ__.3600.1272909600-2905623", 
+"expires"=>"1272909600", "uid"=>"2905623", "sig"=>"a76960c0c3669470f7ca53b53e034ac4",
+"secret"=>"QR_id58vqV_qW7MnfJlmLw__",  "access_token"=>"190889632882|2.U25mFtixF8Pqth45AtnsBQ__.
+3600.1272909600-2905623|DNjswq9Q-fKDrP60TY76Tv8GxCc."
+
+p. There you go -- you have a validated user ID and an access token to boot.  (N.B. I've manually added some line breaks for legibility.)  Of course, if the cookies aren't valid (expired, falsified, etc.) the method will simply return nil.
