@@ -6,7 +6,7 @@ That's right, you can sleep soundly tonight.
 
 The tests are written in RSpec and can be run by calling
 
-pre. spec koala_tests.rb
+pre. spec koala_spec.rb
 
 from the spec directory.  (I hear it's proper form to include a Rake task that runs the tests.  Stay tuned.)
 
@@ -16,7 +16,7 @@ h3.  Live tests
 
 You can also run the tests live against Facebook's servers for the ultimate verification:
 
-pre. spec koala_tests_without_mocks.rb
+pre. spec koala_spec_without_mocks.rb
 
 The tests will post to your wall (be forewarned) but they'll also clean up after themselves; we've run them dozens of times without leaving a trace.  (Just in case, they provide the IDs of the objects they create so you can clean up later if deletion failed.)
 
