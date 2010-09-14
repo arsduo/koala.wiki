@@ -23,7 +23,7 @@ Now you can add a ruby file to read the configuration file and extend Koala when
 # automatically use Facebook settings from here if none are given
 
 module Facebook
-  CONFIG = YAML.load(ERB.new(File.read("#{RAILS_ROOT}/config/facebooker.yml")).result)[RAILS_ENV]
+  CONFIG = YAML.load(ERB.new(File.read("#{RAILS_ROOT}/config/facebook.yml")).result)[RAILS_ENV]
   APP_ID = CONFIG['app_id']
   SECRET = CONFIG['secret_key']
 end
