@@ -14,11 +14,13 @@ p. When Koala is loaded, it checks to see if Typhoeus is installed; if not, it s
 
 pre. Koala.http_service = YourModule
 
-The http_service= method will include your module, overwriting the existing make_request method.  Voila!  You're done.
+The http_service= method will include your module, overwriting the existing make_request method.  (You can check out lib/http_services.rb to see how the built-in HTTP modules are designed.)
 
-(You can check out lib/http_services.rb to see how the built-in HTTP modules are designed.)
+Voila!  You're done.
 
-This works because all the methods we just saw are wrappers for a method named api, which makes a request and parses the response.  In everyday life you probably won't need to access the api method directly, but it's important to know in case you want to extend Koala to use a different HTTP library.
+h3. How it works
+
+All the methods in the API classes are ultimately wrappers for a method named api, which makes a request and parses the response.  In everyday life you probably won't need to access the api method directly, but it's important to know in case you want to extend Koala to use a different HTTP library.
 
 pre.. def api(path, args = {}, verb = "get", options = {}, &error_checking_block)
   # ...other code...
@@ -36,6 +38,8 @@ pre.. def api(path, args = {}, verb = "get", options = {}, &error_checking_block
 end
 
 p. There's a lot of interesting stuff going on in that method, but what you really need to remember when writing an HTTP service module is that it offer a make_request method with the above signature and return a Koala::Response instance.
+
+h3. Other Ideas
 
 h4. Request logging and the like
 
