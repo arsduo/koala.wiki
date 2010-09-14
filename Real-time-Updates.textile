@@ -4,7 +4,7 @@ Tired of polling Facebook's server's for the latest data about your users?  Poll
 
 Currently, Facebook only supports subscriptions to the following objects: user, permissions and errors.  See the official Facebook <a href="http://developers.facebook.com/docs/api/realtime">real-time update documentation</a> for which objects and connections are currently supported.
 
-h3. RealTimeUpdates Class
+h3. RealtimeUpdates Class
 
 Koala supports real-time updates with the RealtimeUpdates class, which contains everything you need to add, update, read and delete your subscriptions to real-time updates.
 
