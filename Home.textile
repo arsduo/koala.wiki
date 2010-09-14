@@ -22,7 +22,7 @@ Once that's done, using Koala is simple:
 
 pre.. require 'rubygems'
 require 'koala'
- 
+#
 # initialize a Graph API connection, for instance
 @graph = Koala::Facebook::GraphAPI.new
 
