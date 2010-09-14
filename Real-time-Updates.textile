@@ -13,13 +13,13 @@ A RealtimeUpdates object can be create in one of two ways:
 Pass in your app ID and your applications secret:
 
 <pre>
-@updates = Koala::Facebook::RealTimeUpdates.new(:app_id => YOUR_APP_ID, :secret => YOUR_APP_SECRET)
+@updates = Koala::Facebook::RealtimeUpdates.new(:app_id => YOUR_APP_ID, :secret => YOUR_APP_SECRET)
 </pre>
 
 Or pass in your app ID and an access token for your application 
 
 <pre>
-@updates = Koala::Facebook::RealTimeUpdates.new(:app_id => YOUR_APP_ID, :app_access_token => YOUR_ACCESS_TOKEN)
+@updates = Koala::Facebook::RealtimeUpdates.new(:app_id => YOUR_APP_ID, :app_access_token => YOUR_ACCESS_TOKEN)
 </pre>
 (The <a href="http://developers.facebook.com/docs/api#analytics">Analytics</a> section of the Graph API documentation gives an example of how to get an access token for your application using curl.)
 
@@ -61,13 +61,13 @@ If you know what the value of the verify_token should be, you can just pass it i
 
 <pre>
 # Assume @params is a hash of the parameters of the request
-Koala::Facebook::RealTimeUpdates.meet_challenge(@params, YOUR_VERIFY_TOKEN)
+Koala::Facebook::RealtimeUpdates.meet_challenge(@params, YOUR_VERIFY_TOKEN)
 </pre>
 
 If you sent a specially constructed value for verify_token when adding/updating your subscription (such as a hash of various values), you can pass meet_challenge a block (which takes a token as its only parameter) and meet_challenge will only verify the token if the block returns true.
 
 <pre>
-Koala::Facebook::RealTimeUpdates.meet_challenge(@params) do |token|
+Koala::Facebook::RealtimeUpdates.meet_challenge(@params) do |token|
   # Your token verifying code
 end
 </pre>
