@@ -9,7 +9,7 @@ First we'll put a YAML file into the <code>config</code> directory:
 <pre> # config/facebook.yml
 development:
   app_id: YOUR APP ID
-  secret: YOUR SECRET
+  secret_key: YOUR SECRET
 test:
   ...
 development:
