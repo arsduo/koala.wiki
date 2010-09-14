@@ -1,3 +1,5 @@
+*Note*: this page refers to new features in the upcoming Koala 0.7.0 release, such as the Koala::Response class, which do not exist in the current 0.6.0 gem.
+
 One of our goals in writing Koala is to make a library anyone can use.  In particular, we didn't want to tie the library to a particular mechanism for making network requests to Facebook.  Typhoeus may be our library of choice, but Koala doesn't really care if you'd rather use Curb or HTTParty or just plain old Net::HTTP.
 
 Using Koala with another HTTP library is simple -- just write a really quick module defining one class method called make_request:
