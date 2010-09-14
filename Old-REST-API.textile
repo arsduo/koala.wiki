@@ -18,11 +18,11 @@ h3.  1 + 1 =
 You can do some cool things when you combine the two APIs, as in this example from the <a href="http://oauth.twoalex.com/">OAuth Playground</a>:
 
 pre..  # say we only know the access token but not the user's ID
-@api = Koala::Facebook::GraphAndRestAPI.new(oauth_access_token)
-result = @api.get_object("me")
+@rest = Koala::Facebook::GraphAndRestAPI.new(oauth_access_token)
+result = @rest.get_object("me")
 uid = result["id"]
 # now, get all the permissions through FQL
-permissions = @api.fql_query("select #{all_permissions.join(",")} from permissions where uid = #{uid.to_s}")
+permissions = @rest.fql_query("select #{all_permissions.join(",")} from permissions where uid = #{uid.to_s}")
 # => [{"read_stream"=>1, "publish_stream"=>1}]
 
 h3. api-read
