@@ -36,6 +36,9 @@ pre.. result = @oauth.fetch_token_string(code)
 p. Though, why do in two steps what you can do in one?
 
 pre.. @oauth.get_access_token(code)
+# => #{access_token}
+# or, if you want the expiration date as well:
+@oauth.get_access_token_info(code)
 # => {"expires" => #{seconds_from_now}, "access_token" => #{access_token}}
 
 h4. Application Access Tokens
@@ -43,7 +46,8 @@ h4. Application Access Tokens
 Facebook applications can also get their own access tokens, which can be used to manage realtime updates and perform certain other sessionless activities.  To get your app's access token, just run:
 
 pre.. @oauth.get_app_access_token
-# => {"access_token" => app_access_token}
+# => #{app_access_token} 
+# these don't expire, but you can still get the hash with get_app_access_token_info
 
 h3. Cookie Parsing
 
@@ -58,10 +62,14 @@ sig=a76960c0c3669470f7ca53b53e034ac4&uid=2905623\"", [other cookies]...}
 
 p. The important cookie is the fbs_#{app_id} cookie, which contains a string (complete with inner quotes) containing all the information you need to verify Facebook has, indeed, confirmed this user.  To verify the cookies, just instantiate an OAuth instance like you did above (no callback URL needed) and run:
 
-pre.. @oauth.get_user_from_cookie(cookies)
+pre.. @oauth.get_user_info_from_cookie(cookies)
 # => {"session_key"=>"2.U25mFtixF8Pqth45AtnsBQ__.3600.1272909600-2905623", 
 "expires"=>"1272909600", "uid"=>"2905623", "sig"=>"a76960c0c3669470f7ca53b53e034ac4",
 "secret"=>"QR_id58vqV_qW7MnfJlmLw__",  "access_token"=>"190889632882|2.U25mFtixF8Pqth45AtnsBQ__.
 3600.1272909600-2905623|DNjswq9Q-fKDrP60TY76Tv8GxCc."
+# if you just want the user:
+@oauth.get_user_from_cookies(cookies)
+# => "2905623"
+# note: this is a string, not an integer, for compatibility with the get_user_info_from_cookies hash
 
 p. There you go -- you have a validated user ID and an access token to boot.  (I've manually added some line breaks for legibility.)  Of course, if the cookies aren't valid (expired, falsified, etc.) the method will simply return nil.
