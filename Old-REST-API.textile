@@ -6,12 +6,16 @@ Fortunately for all of us, Koala supports the old REST API through two new class
 
 pre. @rest = Koala::Facebook::RestAPI.new(oauth_access_token)
 
-To start, the REST API only defines an FQL convenience method:
+The RestAPI class provides a generic API interface named rest_call, which takes the name of a method and its arguments (very similar to the Javascript SDK's api method):
+
+pre. @rest.rest_call("stream.publish", arguments_hash)
+
+We also provide an FQL wrapper:
 
 pre.. @rest.fql_query("select name from user where uid = 2905623")
 # => [{"name"=>"Alex Koppel"}]
 
-p. Additional methods will be defined soon, along with a generic REST API wrapper.
+p. We're going to provide additional convenience methods soon to fill out the gaps in the Graph API.  (As Graph API equivalents are provided, we'll add deprecation warnings but will not remove the convenience methods.)
 
 h3.  1 + 1 = 
 
