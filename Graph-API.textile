@@ -117,3 +117,64 @@ pre.. @graph.put_comment("7204941866_117111188317384", "Can't believe Mother's D
 p. That's more or less it for the Graph API.  All the methods you just saw wrap a generic put_object method, which you can use whenever the convenience methods don't work for you.
 
 pre.. def put_object(parent_object, connection_name, args = {}) .... 
+
+h3. Retrieving Pages of Results
+
+__Thanks to [[jagthedrummer|http://github.com/jagthedrummer]] for this contribution!__
+
+When fetching data from Facebook that returns a list of results (i.e. using GraphAPI#get_connections or GraphAPI#search) Facebook returns a limited number of results per request.  To help make paging through these results easier, Koala returns a GraphCollection object, a subclass of Array, that includes a few methods to ease getting the next and previous pages of results.
+
+<pre>
+@result = @graph.get_connections('me', 'feed')
+@result.class
+# => Koala::Facebook::GraphCollection
+
+# You can use a GraphCollection just like a normal Array or results
+@result.first
+# => {"actions" => [], "message" => "This my feed message.", ...}
+</pre>
+
+To get the next (or previous) page of results, use the next_page (or previous_page) method on a GraphCollection.
+
+<pre>
+@next_page = @result.next_page
+# => [{"actions" => [], "message" => "This my feed message.", ...}, ...] 
+
+@next_page.class
+# => Koala::Facebook::GraphCollection
+</pre>
+
+
+h4. Paging Across Multiple Requests
+
+While paging through results is fun, most of the time you'll want to fetch the next page of results only when requested by the user.  The next_page_params and previous_page_params methods in conjunction with GraphAPI#get_page method makes this a snap.
+
+GraphAPI#next_page_params returns an array with two entries describing the GraphAPI URL to fetch the next page of results: the path and a hash of parameters.
+
+<pre>@results.next_page_params
+# => ['"me/feed", {"limit => "25", "access_token" => "...", ...}]
+</pre>
+
+
+Using the result of next_page_params as the single argument to GraphAPI#get_page you can retrieve the next page of your results.
+
+Here's an example using Rails:
+
+<pre>
+# /app/controllers/foo_controller.rb
+def index
+  @results = params[:page] ? @graph.get_page(params[:page]) : @graph.get_connections("me", "feed")
+end
+
+# /app/views/foo/index.html.erb
+<% @results.each do |result| %>
+  <!-- Display each result -->
+<% end %>
+
+<%= link_to 'Previous', url_for(:page => @results.previous_page_params) %>
+<%= link_to 'Next', url_for(:page => @results.next_page_params) %>
+</pre>
+
+Notice that GrpahAPI#get_connections only needs to be called once, when you fetch the first page of results.  By using next_page_params to populate the "page" URL parameter, you can use params[:page] as a single parameter to GraphAPI#get_page to get the next set of results.
+
+This example takes advantage of how Rails serializes an array as URL parameters (and how Rails interprets URL parameters when handling requests.)  Even without this functionality, however, creating appropriate parameters to use from next_page_params should be fairly straight forward.
