@@ -163,6 +163,7 @@ Here's an example using Rails:
 <pre>
 # /app/controllers/foo_controller.rb
 def index
+  # get the first page, or a next/previous page if appropriate params are sent
   @results = params[:page] ? @graph.get_page(params[:page]) : @graph.get_connections("me", "feed")
 end
 
@@ -175,6 +176,6 @@ end
 <%= link_to 'Next', url_for(:page => @results.next_page_params) %>
 </pre>
 
-Notice that GrpahAPI#get_connections only needs to be called once, when you fetch the first page of results.  By using next_page_params to populate the "page" URL parameter, you can use params[:page] as a single parameter to GraphAPI#get_page to get the next set of results.
+Notice that GraphAPI#get_connections only needs to be called once, when you fetch the first page of results.  By using next_page_params to populate the "page" URL parameter, you can use params[:page] as a single parameter to GraphAPI#get_page to get the next set of results (as above).
 
 This example takes advantage of how Rails serializes an array as URL parameters (and how Rails interprets URL parameters when handling requests.)  Even without this functionality, however, creating appropriate parameters to use from next_page_params should be fairly straight forward.
