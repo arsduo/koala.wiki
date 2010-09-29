@@ -179,3 +179,7 @@ end
 Notice that GraphAPI#get_connections only needs to be called once, when you fetch the first page of results.  By using next_page_params to populate the "page" URL parameter, you can use params[:page] as a single parameter to GraphAPI#get_page to get the next set of results (as above).
 
 This example takes advantage of how Rails serializes an array as URL parameters (and how Rails interprets URL parameters when handling requests.)  Even without this functionality, however, creating appropriate parameters to use from next_page_params should be fairly straight forward.
+
+h4. If the Graph API returns false
+
+p. In some cases -- for instance, if the user has opted out of the Facebook Platform entirely -- your Graph API calls may return false instead of the expected object.   It's rare, but it does happen -- something to keep in mind as you develop.  See http://forum.developers.facebook.net/viewtopic.php?id=61050.
