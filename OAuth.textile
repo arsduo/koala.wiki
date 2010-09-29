@@ -51,7 +51,7 @@ pre.. @oauth.get_app_access_token
 
 h3. Cookie Parsing
 
-p. The other common OAuth related-task is parsing and validating Facebook's cookies.  The new Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
+p. Another common OAuth related-task is parsing and validating Facebook's cookies.  The new Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
 
 Let's test that.  I've taken some real-live cookies from a website my husband and I are working on, which uses Koala for cookie validation.  (I've manually added some line breaks for legibility.)
 
@@ -73,3 +73,20 @@ pre.. @oauth.get_user_info_from_cookie(cookies)
 # note: this is a string, not an integer, for compatibility with the get_user_info_from_cookies hash
 
 p. There you go -- you have a validated user ID and an access token to boot.  (I've manually added some line breaks for legibility.)  Of course, if the cookies aren't valid (expired, falsified, etc.) the method will simply return nil.
+
+h3.  Signed Requests
+
+p. For those of us building tab and canvas apps, Facebook recently released a <a href="http://developers.facebook.com/docs/authentication/canvas" target="_blank">new authentication scheme</a> ("signed request") for canvas and tab apps.  Koala makes it easy to decode and validate the parameters Facebook sends you:
+
+pre. # Example request from http://developers.facebook.com/docs/authentication/canvas
+signed_request = "vlXgu64BQGFSQrY0ZcJBZASMvYvTHu9GQ0YM9rjPSso.eyJhbGdvcml0aG0iOiJITUFDLVNIQTI1NiIsIjAiOiJwYXlsb2FkIn0"
+@oauth = Koala::Facebook::OAuth.new(12345, "secret") # example secret is 'secret', app ID doesn't matter
+@oauth.parse_signed_request(signed_request)
+# => {"algorithm"=>"HMAC-SHA256", "0"=>"payload"}
+
+h3.  Exchanging Session Keys
+
+p. If you're still suck building tab apps with the old authentication scheme, you might have despaired of ever using the shiny new Graph API.  Don't worry!  Facebook also provided a mechanism to exchange those dingy old session keys for their newfangled tokens.  It's quite simple:
+pre. # exchange one or many tokens at a time
+@oauth.get_token_from_session_key(session_key)
+@oauth.get_tokens_from_session_keys(array_of_session_keys)
