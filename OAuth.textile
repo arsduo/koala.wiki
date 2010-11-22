@@ -62,7 +62,7 @@ sig=a76960c0c3669470f7ca53b53e034ac4&uid=2905623\"", [other cookies]...}
 
 p. The important cookie is the fbs_#{app_id} cookie, which contains a string (complete with inner quotes) containing all the information you need to verify Facebook has, indeed, confirmed this user.  To verify the cookies, just instantiate an OAuth instance like you did above (no callback URL needed) and run:
 
-pre.. @oauth.get_user_info_from_cookie(cookies)
+pre.. @oauth.get_user_info_from_cookies(cookies)
 # => {"session_key"=>"2.U25mFtixF8Pqth45AtnsBQ__.3600.1272909600-2905623", 
 "expires"=>"1272909600", "uid"=>"2905623", "sig"=>"a76960c0c3669470f7ca53b53e034ac4",
 "secret"=>"QR_id58vqV_qW7MnfJlmLw__",  "access_token"=>"190889632882|2.U25mFtixF8Pqth45AtnsBQ__.
