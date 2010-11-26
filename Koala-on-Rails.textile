@@ -61,10 +61,10 @@ One way to get the cookie data is to setup a before_filter and assign a local va
 before_filter :parse_facebook_cookies
 
 def parse_facebook_cookies
-  @facebook_cookies ||= Koala::Facebook::OAuth.new(YOUR_APP_ID, YOUR_SECRET).get_user_from_cookie(cookies)
+  @facebook_cookies ||= Koala::Facebook::OAuth.new(YOUR_APP_ID, YOUR_SECRET).get_user_info_from_cookie(cookies)
 
   # If you've setup a configuration file as shown above then you can just do
-  # @facebook_cookies ||= Koala::Facebook::OAuth.new.get_user_from_cookie(cookies)
+  # @facebook_cookies ||= Koala::Facebook::OAuth.new.get_user_info_from_cookie(cookies)
 end
 </pre>
 
