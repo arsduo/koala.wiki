@@ -25,7 +25,7 @@ p. Even anonymously, you can get certain connections like a Page's feed:
 pre.. 
 # http://graph.facebook.com/contextoptional/feed
 @graph.get_connections("contextoptional", "feed")
-# => {"data"=> array_of_stream stories }
+# => array_of_stream stories
 
 p. Or pictures:
 
@@ -66,7 +66,7 @@ pre.. # first, initialize a Graph API with your token
 # now, try that query again
 # http://graph.facebook.com/koppel/likes?access_token=#{your_oauth_token}
 @graph.get_connections("koppel", "likes")
-# => {"data"=>[{"name"=>"Mechanics' Institute Library", ....}]}
+# => [{"name"=>"Mechanics' Institute Library", ....}]
 
 p. "me" is a very useful shortcut Facebook provides to getting the current user:
 
