@@ -86,7 +86,7 @@ signed_request = "vlXgu64BQGFSQrY0ZcJBZASMvYvTHu9GQ0YM9rjPSso.eyJhbGdvcml0aG0iOi
 
 h3.  Exchanging Session Keys
 
-p. If you're still suck building tab apps with the old authentication scheme, you might have despaired of ever using the shiny new Graph API.  Don't worry!  Facebook also provided a mechanism to exchange those dingy old session keys for their newfangled tokens.  It's quite simple:
+p. If you're still stuck building tab apps with the old authentication scheme, you might have despaired of ever using the shiny new Graph API.  Don't worry!  Facebook also provided a mechanism to exchange those dingy old session keys for their newfangled tokens.  It's quite simple:
 
 pre.. # exchange one or many tokens at a time
 @oauth.get_token_from_session_key(session_key)
