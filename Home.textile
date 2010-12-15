@@ -26,6 +26,15 @@ require 'koala'
 # initialize a Graph API connection, for instance
 @graph = Koala::Facebook::GraphAPI.new
 
+h4. Learning about Koala
+
+p. Check out our different wiki pages for more information:
+* [[Graph API]]: the main API for accessing Facebook 
+* [[Rest API]]: another comprehensive Facebook API
+* [[OAuth]]: all things authentication
+* [[Realtime Updates]]: subscribing to users' changing info
+* [[Test Users]]: creating and managing test users 
+
 h4. A note on namespaces
 
 To avoid conflict with anyone else's Facebook class or module, I've namespaced everything inside the Koala module.  I highly recommend you add 'include Koala' (or even 'include Koala::Facebook') to skip all that wordiness if your environment doesn't already have a Facebook class.
