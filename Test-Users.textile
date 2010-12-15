@@ -6,14 +6,16 @@ h3. Using the TestUsers API
 
 Creating test users requires an application's access token, which you can either supply directly or can be fetched with application's ID and secret:
 
-pre..@test_users = Koala::Facebook::TestUsers.new(:app_id => id, :secret => "secret")
+pre..
+@test_users = Koala::Facebook::TestUsers.new(:app_id => id, :secret => "secret")
 @test_users = Koala::Facebook::TestUsers.new(:app_id => id, :app_access_token => access_token)
 
 h4. Managing Test Users
 
 p. The first thing you'll probably do is to create a test user.  #create takes two arguments -- a boolean to say whether the test user has installed the app, and an array or comma-separated string containing any permissions you want.
 
-@code@@test_users.create(false)
+pre..
+@test_users.create(false)
 # creates a user who hasn't installed your app
 => {"login_url"=>"https://www.facebook.com/platform/test_account_login.php?user_id=#{id}&n=#{value}", "id"=>#{id}, "access_token"=>nil}
 @test_users.create(true, "offline_access,read_stream")
