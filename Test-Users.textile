@@ -46,4 +46,11 @@ pre. @test_user.befriend(user1, user2) # can also take hashes
 # but you can use regular API methods to look at the users' friends 
 => {"data"=>[]}
 
-h4. 
+h4. Networks
+
+p. Of course, all that's time consuming.  You want 10 users, all with friends, who all have similar permissions.  Easy!  
+
+pre.. @test_users.create_network(10, installed_status, permissions)
+=> hash_of_10_users
+
+p. All those users will have the permissions you specify, and they will all be linked together as friends.  *Please note* that this can be a very slow process, because of the number of API calls involved (somewhere on the order of 100 calls for a 10 person network -- 10 creates, then 45 befriends, each of which requires two calls).
