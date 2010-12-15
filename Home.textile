@@ -34,6 +34,9 @@ p. Check out our different wiki pages for more information:
 * [[OAuth]]: all things authentication
 * [[Realtime Updates]]: subscribing to users' changing info
 * [[Test Users]]: creating and managing test users 
+* [[Koala on Rails]]: a few tips and tricks for using Koala in the Rails environment
+* [[Extensions]]: how you can extend Koala to work with other HTTP libraries 
+* [[Testing]]: how to test Koala
 
 h4. A note on namespaces
 
