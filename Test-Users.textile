@@ -13,7 +13,7 @@ h4. Managing Test Users
 
 p. The first thing you'll probably do is to create a test user.  #create takes two arguments -- a boolean to say whether the test user has installed the app, and an array or comma-separated string containing any permissions you want.
 
-pre..@test_users.create(false)
+@code@@test_users.create(false)
 # creates a user who hasn't installed your app
 => {"login_url"=>"https://www.facebook.com/platform/test_account_login.php?user_id=#{id}&n=#{value}", "id"=>#{id}, "access_token"=>nil}
 @test_users.create(true, "offline_access,read_stream")
