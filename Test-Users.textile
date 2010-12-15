@@ -23,4 +23,27 @@ pre.. @test_users.create(false)
 # note the presence of access_token in the hash
 => {"login_url"=>"https://www.facebook.com/platform/test_account_login.php?user_id=#{id}&n=#{value}", "id"=>#{id}, "access_token"=>#{token}}
 
+p. Side note: Facebook doesn't seem to have a method to update permissions or installed status on an existing user.  If you need to a different configuration, you need to delete the user and create a new one.
+
 p. Once you've started using the API, you may want to go back and see which test users are installed.  (This is particularly important, since each application can only have 50 test users at a time.)
+
+pre.. @test_users.list
+=> , {"login_url"=>url2, "id"=>id2}, {"login_url"=>url3, "id"=>id3, "access_token"=>token3}]
+
+p. Of course, you may want to delete a user.  You can pass either the ID or the entire test user hash:
+
+pre.. user = [{"login_url"=>url, "id"=>id, "access_token"=>token}
+@test_users.delete(user["id"])
+@test_user.delete(user)
+=> true
+
+p. You can also delete_all if you want to start with a fresh slate.
+
+p. Finally, just like life itself, no test scenario is complete without friends.  With the Test User API, you can generate and confirm friend requests between users, which we encapsulate in a single befriend method:
+
+pre. @test_user.befriend(user1, user2) # can also take hashes
+# the confirmation isn't very insightful
+# but you can use regular API methods to look at the users' friends 
+=> {"data"=>[]}
+
+h4. 
