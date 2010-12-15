@@ -1,5 +1,3 @@
-*Note*: this page refers to new features in the upcoming Koala 0.7.0 release, such as the Koala::Response class, which do not exist in the current 0.6.0 gem.
-
 h3.  Koala has full test coverage!
 
 That's right, you can sleep soundly tonight.  
