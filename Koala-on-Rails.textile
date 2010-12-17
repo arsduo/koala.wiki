@@ -12,7 +12,7 @@ development:
   secret_key: YOUR SECRET
 test:
   ...
-development:
+production:
   ...
 </pre>
 
