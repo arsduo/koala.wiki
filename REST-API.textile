@@ -1,8 +1,8 @@
-The Graph API is Facebook's new hotness, faster and niftier and pretty much better in all ways than what came before.  Unfortunately for all of us, though, it's not yet complete: certain tasks, such as FQL queries, event invites, and application restrictions still require you to use the old REST API.
+The Graph API is Facebook's new hotness, faster and niftier and pretty much better in all ways than what came before.  That said, though, it's not yet complete: certain tasks, such as application management, still require you to use the traditional REST API.
 
 h3. Koalas in the REST API
 
-Fortunately for all of us, Koala supports the old REST API through two new classes: the self-explanatory RestAPI class and the  GraphAndRestAPI class, which allows all-in-one access to the old and the new.  They can be instantiated just like the GraphAPI class:
+Fortunately for all of us, Koala supports the REST API through two classes: the self-explanatory RestAPI class and the  GraphAndRestAPI class, which allows all-in-one access to the old and the new.  They can be instantiated just like the GraphAPI class:
 
 pre. @rest = Koala::Facebook::RestAPI.new(oauth_access_token)
 
