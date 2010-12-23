@@ -5,9 +5,9 @@ h2. Introductions all around
 Using Koala, you have complete access to all of Facebook's APIs --  the new Graph API, the old REST API, realtime updates, and OAuth validation.  Before we delve into using Koala to read and write from the social graph, though, it's worth a moment to go over our four goals for the library.
 
 h4. Koala's goals
-* *Lightweight*: Koala should be as light and simple as Facebook's own new libraries, providing [[Graph API|Graph API]] and [[OAuth]] support and returning simple JSON.  (We clock in, with comments, just over 500 lines of code, and that's with bonus support for the [[old Rest API|Old Rest API]].)
+* *Lightweight*: Koala should be as light and simple as Facebook's own new libraries, providing support for the complete API (including the [[Graph API|Graph API]], [[Rest API|Rest API]], and [[OAuth]] authentication) and returning simple JSON.  (We clock in, with comments, just over 750 lines of code.)
 * *Fast*: Koala should, out of the box, be quick.  In addition to supporting the vanilla Ruby networking libraries, it natively supports Typhoeus, our preferred gem for making fast HTTP requests.  Of course, that brings us to our next topic:
-* *[[Flexible|Extensions]]*: </strong>Koala should be useful to everyone, regardless of their current configuration.  (We have no dependencies beyond the JSON gem.  Koala also has a built-in mechanism for using whichever HTTP library you prefer to make requests against the graph.)
+* *[[Flexible|Extensions]]*: </strong>Koala should be useful to everyone, regardless of their current configuration.  (We have no dependencies beyond the JSON gem.  Koala also has a built-in mechanism for using other HTTP libraries if you prefer HTTParty or another library.)
 * *[[Tested|Testing]]*: Koala should have complete test coverage, so you can rely on it.  (Our complete test coverage can be run against either mocked responses or the live Facebook servers.)
 
 Also, we want Koala to be great Ruby, and to be responsive to your needs and suggestions.  Please, feel free to send us a Github message with any suggestions, feedback, or comments you have.
