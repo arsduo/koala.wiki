@@ -1,4 +1,4 @@
-What's coming up next for Koala?  Enquiring minds want to know!
+What's coming up next for Koala?  Inquiring minds want to know!
 
 * **Photo/video upload**: Ruby doesn't provide native support for multipart uploads, so we're working on alternatives to support photo and video uploading.  *Update:* we've successfully integrated [[Nick Sieger's multipart-post gem|https://github.com/nicksieger/multipart-post/]] into Koala.  Since Typhoeus doesn't yet support multipart posts, we'll probably use Net::HTTP for all file uploads initially.  (We'll provide Typhoeus support eventually, even if we have to write it ourselves.)
 * **Encrypted UIDs**: Facebook has released [[a proposal|http://developers.facebook.com/docs/authentication/canvas/encryption_proposal]] for encypting UIDs for canvas pages.  Now that the technical details are available, we'll be adding support to Koala.
