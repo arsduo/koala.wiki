@@ -37,6 +37,7 @@ p. Check out our different wiki pages for more information:
 * [[Koala on Rails]]: a few tips and tricks for using Koala in the Rails environment
 * [[Extensions]]: how you can extend Koala to work with other HTTP libraries 
 * [[Testing]]: how to test Koala
+* [[What's Next|What's Next]]: what we're working on now.
 
 h4. A note on namespaces
 
