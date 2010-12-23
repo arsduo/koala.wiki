@@ -1,4 +1,4 @@
-Here are a few tips for using Koala with your Rails application.  It seems to be a popular topic on the "Koala Google Group":http://groups.google.com/group/koala-users , so hopefully this helps a little bit.
+Here are a few tips for using Koala with your Rails application.  It seems to be a popular topic on the "Koala Google Group":http://groups.google.com/group/koala-users, so hopefully this helps a little bit.
 
 h2. Configuration file
 
