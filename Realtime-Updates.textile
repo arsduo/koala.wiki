@@ -1,6 +1,6 @@
 Tired of polling Facebook's server's for the latest data about your users?  Poll no more!  The Graph API supports real-time updates that POST to your servers whenever Facebook data you care about changes.  Once notified, you can decided how and when to fetch the new, updated data from Facebook.
 
-Currently, Facebook only supports subscriptions to the following objects: user, permissions and errors.  See the official Facebook <a href="http://developers.facebook.com/docs/api/realtime">real-time update documentation</a> for which objects and connections are currently supported.
+Facebook supports subscriptions to the objects such as users, permissions, pages, and errors, and are actively expanding support.  To get the most up to date information on which objects and connections are available for realtime updates, check out the official Facebook <a href="http://developers.facebook.com/docs/api/realtime">real-time update documentation</a>.
 
 h3. RealtimeUpdates Class
 
