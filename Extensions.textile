@@ -39,6 +39,7 @@ p. There's a lot of interesting stuff going on in that method, but what you real
 
 h3. Other Ideas
 
+
 h4. Request logging and the like
 
 You can also use the same mechanism to implement request logging.  Just stick some logging inside the make_request method -- you can even call super to actually send the request.  You can track what calls are made, how long they take, whatever you find useful.
