@@ -5,8 +5,9 @@ That's right, you can sleep soundly tonight.
 The tests are written in RSpec and can be run by calling
 
 pre. spec koala_spec.rb
+rspec koala_spec.rb
 
-from the spec directory.  (I hear it's proper form to include a Rake task that runs the tests.  Stay tuned.)
+from the spec directory.  (That's right -- we support both RSpec 1 under Ruby 1.8 and RSpec 2 with Ruby 1.9.)
 
 By default, these tests run against mock responses and hence are ready out of the box.
 
@@ -15,8 +16,9 @@ h3.  Live tests
 You can also run the tests live against Facebook's servers for the ultimate verification:
 
 pre. spec koala_spec_without_mocks.rb
+rspec koala_spec_without_mocks.rb
 
-The tests will post to your wall (be forewarned) but they'll also clean up after themselves; we've run them dozens of times without leaving a trace.  (Just in case, they provide the IDs of the objects they create so you can clean up later if deletion failed.)
+The tests will post to your wall (be forewarned) but they'll also clean up after themselves; we've run them dozens of times without leaving a trace.  (Just in case, they provide the IDs of the objects they create so you can clean up later if deletion failed.)  _Important note_: the test user tests are very slow because of the create_network command -- since they build a 50-user friend network, they can take more than five minutes to run live.  
 
 h3. Test Data
 
