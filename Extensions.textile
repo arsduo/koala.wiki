@@ -38,8 +38,7 @@ end
 p. There's a lot of interesting stuff going on in that method, but what you really need to remember when writing an HTTP service module is that it offer a make_request method with the above signature and return a Koala::Response instance.
 
 h3. Other Ideas
-
-
+&nbsp;
 h4. Request logging and the like
 
 You can also use the same mechanism to implement request logging.  Just stick some logging inside the make_request method -- you can even call super to actually send the request.  You can track what calls are made, how long they take, whatever you find useful.
