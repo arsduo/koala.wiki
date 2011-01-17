@@ -6,6 +6,7 @@ What's coming up next for Koala?  Inquiring minds want to know!
 * **api-read ([[done|https://github.com/arsduo/koala/commit/bb20d98d1255069f472d3edde86deadb18afa65f]]!)**: on a similar note, we should support the faster api-read server for read-only REST API requests.
 
 Smaller changes:
+
 * Smarter tests: if your OAuth token for live tests doesn't have the right permissions, you'll now get a notification at the beginning rather than test failures down the line.
 * delete_like: a convenience method to remove likes (thanks, Waseem!) 
 
