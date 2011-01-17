@@ -5,4 +5,8 @@ What's coming up next for Koala?  Inquiring minds want to know!
 * **Using http for public requests ([[done|https://github.com/arsduo/koala/commit/6a51d6090b3d4592064c2e66c16e5d44be952be3]]!)**: when making requests without an access token (that is, is accessing public data), we will use http instead of https to improve speed.  (This can be overridden either globally or per request, if desired.)
 * **api-read ([[done|https://github.com/arsduo/koala/commit/bb20d98d1255069f472d3edde86deadb18afa65f]]!)**: on a similar note, we should support the faster api-read server for read-only REST API requests.
 
+Smaller changes:
+* Smarter tests: if your OAuth token for live tests doesn't have the right permissions, you'll now get a notification at the beginning rather than test failures down the line.
+* delete_like: a convenience method to remove likes (thanks, Waseem!) 
+
 We'll keep you up to date as we work toward our 1.0 release, right now planned for January.  
