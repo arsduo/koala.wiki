@@ -124,3 +124,12 @@ This will store the access_token string in <code>session[:access_token]</code>. 
 h3. IFrame Applications on Facebook.com
 
 Using Koala with an iframe application is very similar to using it with an external Facebook Connect application.  You can use the Javascript-based authentication methods to authenticate the user and start using the Graph or REST API; Facebook also provides parameters on tab load, which you could associate with the user as well.
+
+
+h2. Storing Facebook User IDs
+
+As you may or may not be aware, Facebook UIDs are so large that they should be stored in most databases as big ints rather than plain ints. Therefore, if you wish to store a Facebook UID in your database, your migration should be of the form:
+
+<pre>
+add_column :users, :facebook_id, :bigint
+</pre>
