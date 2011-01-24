@@ -1,18 +1,27 @@
 One of our goals in writing Koala is to make a library anyone can use.  In particular, we didn't want to tie the library to a particular mechanism for making network requests to Facebook.  Typhoeus may be our library of choice, but Koala doesn't really care if you'd rather use Curb or HTTParty or just plain old Net::HTTP.
 
-Using Koala with another HTTP library is simple -- just write a really quick module defining one class method called make_request:
+Using Koala with another HTTP library is simple -- just write a really quick module defining one class-level method called make_request:
 
-pre.. def self.make_request(path, args, verb)
-  # make the request
-  # return the body of the result as a Koala::Response object
-  Koala::Response.new(http_status, response_body, header_hash)
- end
+pre..module MyHTTPService
+  # this provides basic shared functionality
+  include Koala::HTTPService 
+
+  def self.make_request(path, args, verb, options = {})
+    # make the request
+    # return the body of the result as a Koala::Response object
+    Koala::Response.new(http_status, response_body, header_hash)
+   end
+end
 
 p. When Koala is loaded, it checks to see if Typhoeus is installed; if not, it silently falls back to Net::HTTP for requests.  To use your module instead, just call
 
 pre. Koala.http_service = YourModule
 
 The http_service= method will include your module, overwriting the existing make_request method.  (You can check out lib/http_services.rb to see how the built-in HTTP modules are designed.)
+
+For consistency, your module should ideally support the following:
+* Uploading photos: as of 1.0 beta, Koala supports photo and file uploads.  If you don't want to implement photo-sharing, you can call back to the basic Net::HTTP implementation (for sample code, see the Typhoeus module "in this revision":https://github.com/arsduo/koala/blob/6cbb2f4f2002e7c811643c59a1508941821d09a7/lib/koala/http_services.rb)
+* SSL: for speed, Koala's built-in moduels make public requests (e.g. ones without access tokens) using http, not https.  If your module does the same, it should recognize the @always_use_ssl accessor (provided by Koala::HTTPService) or options[:use_ssl] to set SSL for all requests or an individual request, respectively.
 
 Voila!  You're done.
 
