@@ -76,13 +76,22 @@ p. There you go -- you have a validated user ID and an access token to boot.  (I
 
 h3.  Signed Requests
 
-p. For those of us building tab and canvas apps, Facebook recently released a <a href="http://developers.facebook.com/docs/authentication/canvas" target="_blank">new authentication scheme</a> ("signed request") for canvas and tab apps.  Koala makes it easy to decode and validate the parameters Facebook sends you:
+p. For those of us building tab and canvas apps, Facebook is implementing a <a href="http://developers.facebook.com/docs/authentication/canvas" target="_blank">new authentication scheme</a> ("signed request") for canvas and tab apps, and has proposed a further <a href="http://developers.facebook.com/docs/authentication/canvas/encryption_proposal">encryption system for URL params</a>.  Koala makes it easy to decode and validate the parameters Facebook sends you under either scheme:
 
 pre.. # Example request from http://developers.facebook.com/docs/authentication/canvas
 signed_request = "vlXgu64BQGFSQrY0ZcJBZASMvYvTHu9GQ0YM9rjPSso.eyJhbGdvcml0aG0iOiJITUFDLVNIQTI1NiIsIjAiOiJwYXlsb2FkIn0"
 @oauth = Koala::Facebook::OAuth.new(12345, "secret") # example secret is 'secret', app ID doesn't matter
 @oauth.parse_signed_request(signed_request)
 # => {"algorithm"=>"HMAC-SHA256", "0"=>"payload"}
+
+# Example request from http://developers.facebook.com/docs/authentication/canvas/encryption_proposal
+# note: this support is available as of 1.0 beta
+signed_request = "t63pZQ4Q3ZTHJt0hOsKrY2pb28xRlduW0pg4lL_Zhl4.eyJhbGdvcml0aG0iOiJBRVMtMjU2LUNCQyBITUFDLVNIQTI1NiIsImlzc3VlZF9hdCI6MTI4NzYwMTk4OCwiaXYiOiJmRExKQ1cteWlYbXVOYTI0ZVNhckpnIiwicGF5bG9hZCI6IllHeW00cG9Rbk1UckVnaUFPa0ZUVkk4NWxsNVJ1VWlFbC1JZ3FmeFRPVEhRTkl2VlZJOFk4a1Z1T29lS2FXT2Vhc3NXRlRFdjBRZ183d0NDQkVlbjdsVUJCemxGSjFWNjNISjNBZjBTSW5nY3hXVEo3TDZZTGF0TW13WGdEQXZXbjVQc2ZxeldrNG1sOWg5RExuWXB0V0htREdMNmlCaU9oTjdXeUk3cDZvRXBWcmlGdUp3X2NoTG9QYjhhM3ZHRG5vVzhlMlN4eDA2QTJ4MnhraWFwdmcifQ"
+# dummy app ID, secret provided by Facebook
+@oauth = Koala::Facebook::OAuth.new(12345, "13750c9911fec5865d01f3bd00bdf4db")
+@oauth.parse_signed_request(signed_request)
+# note: this will fail for you because the signed params are over an hour old, but it would produce: 
+# => {"iv"=>"fDLJCW-yiXmuNa24eSarJg", "payload"=>"YGym4poQnMTrEgiAOkFTVI85ll5RuUiEl-IgqfxTOTHQNIvVVI8Y8kVuOoeKaWOeassWFTEv0Qg_7wCCBEen7lUBBzlFJ1V63HJ3Af0SIngcxWTJ7L6YLatMmwXgDAvWn5PsfqzWk4ml9h9DLnYptWHmDGL6iBiOhN7WyI7p6oEpVriFuJw_chLoPb8a3vGDnoW8e2Sxx06A2x2xkiapvg", "algorithm"=>"AES-256-CBC HMAC-SHA256", "issued_at"=>1287601988}
 
 h3.  Exchanging Session Keys
 
