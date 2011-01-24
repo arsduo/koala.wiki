@@ -18,7 +18,7 @@ You can also run the tests live against Facebook's servers for the ultimate veri
 pre. spec koala_spec_without_mocks.rb
 rspec koala_spec_without_mocks.rb
 
-The tests will post to your wall (be forewarned) but they'll also clean up after themselves; we've run them dozens of times without leaving a trace.  (Just in case, they provide the IDs of the objects they create so you can clean up later if deletion failed.)  _Important note_ : the test user tests are very slow because of the create_network command -- since they build a 50-user friend network, they can take more than five minutes to run live.  (This is fixed in 1.0 by testing only a 10-user network.)
+The tests will post to your wall (be forewarned) but they'll also clean up after themselves; we've run them dozens of times without leaving a trace.  (Just in case, they provide the IDs of the objects they create so you can clean up later if deletion failed.)  Important note: the test user tests are very slow because of the create_network command -- since they build a 50-user friend network, they can take more than five minutes to run live.  (This is fixed in 1.0 by testing only a 10-user network.)
 
 h3. Test Data
 
