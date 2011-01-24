@@ -109,6 +109,12 @@ p. Now it has 4 likes:
 pre.. @graph.get_object("7204941866_117111188317384")
 # => {"message"=>"We've just launched the Bare Escentuals "Mom & Me" application", "likes"=>4...}
 
+p. Actually, changed my mind.  I'm not a huge cosmetics fan.   
+
+pre.. @graph.delete_like("7204941866_117111188317384")
+# => true
+# side note: available as of 1.0 beta
+
 p. Personal confession: I still haven't picked out a gift for my mom.  Time to talk about how I need to do that.
 
 pre.. @graph.put_comment("7204941866_117111188317384", "Can't believe Mother's Day's just a week away!  I'd better get on that gift.")
