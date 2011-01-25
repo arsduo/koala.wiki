@@ -12,6 +12,7 @@ The GraphAPI and GraphAndRestAPI classes contain the put_picture method to easil
 # put_picture require one argument, a hash containing info about the photo to upload
 file_hash = {
   "file" => File.new('some-image-file.jpg'),
+  "file_name" => 'some-image-file.jpg',
   "content_type" => 'image/jpeg'
 }
 
