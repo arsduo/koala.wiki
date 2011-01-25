@@ -1,10 +1,11 @@
 __Note: Photo uploads are available as of version 1.0.0-beta.__
 
-In order to upload a photo to Facebook, your application must have the publish_stream permission.  See [[OAuth]] for more information on how to request extended permissions for your application using Koala.
+In order to upload a photo to Facebook, your application must have the publish_stream permission; to access the photo after uploading it, you'll also need user_photos.  See [[OAuth]] for more information on how to request extended permissions for your application using Koala.
 
 h3. Uploading a photo
 
 The GraphAPI and GraphAndRestAPI classes contain the put_picture method to easily upload a photo:
+
 <pre>
 @graph = GraphAPI.new(access_token)
 
