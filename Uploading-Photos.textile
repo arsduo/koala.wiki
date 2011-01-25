@@ -46,3 +46,7 @@ This will upload the file described in the file_hash to the album with ID 123456
 h3. Dependencies
 
 Koala uses "Nick Sieger's multipart-post gem":https://github.com/nicksieger/multipart-post to post form data via Net::HTTP.
+
+h3. Typhoeus
+
+Typhoeus doesn't currently support file uploads, so for now Koala's TyphoeusService uses Net::HTTP for file uploads (and only for file uploads, don't worry).  JT Archie has done a great job adding efficient file uploads to Typhoeus; once [[his fork|https://github.com/jtarchie/typhoeus]] is integrated and released, we'll update Koala to provide native Typyheous support.
