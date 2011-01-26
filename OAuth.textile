@@ -11,7 +11,7 @@ Here's how to get an OAuth token in two steps:
 
 Let's walk through it together.  Koala makes it easy to generate the URLs you need.  All you have to do is create an OAuth helper with information for your app.  (callback_url is optional, but if you don't include it here, you have to include it in later calls.)
 
-pre.. @oauth = Koala::Facebook::OAuth.new(app_id, code, callback_url)
+pre.. @oauth = Koala::Facebook::OAuth.new(app_id, app_secret, callback_url)
 # => #<Koala::Facebook::OAuth:0x1017177b0 @app_id=#{your_app_id}, @oauth_callback_url=#{your_callback_url}, @app_secret=#{your_secret_code}>
 
 p. Now we can use @oauth to generate the URL for the authentication code.  url_for_oauth_code takes a hash, which can include the :permissions you want (either as an array or a comma-separated string) and a :callback URL (in case you want to point the callback to a specific address in your domain).
