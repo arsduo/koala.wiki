@@ -11,8 +11,7 @@ The GraphAPI and GraphAndRestAPI classes contain the put_picture method to easil
 
 # put_picture require one argument, a hash containing info about the photo to upload
 file_hash = {
-  "file" => File.new('some-image-file.jpg'),
-  "file_name" => 'some-image-file.jpg',
+  "path" => 'path/to/some-image-file.jpg',
   "content_type" => 'image/jpeg'
 }
 
@@ -27,9 +26,9 @@ Any optional parameters can be passed in a hash as the second argument to put_pi
 # => { "id" => FACEBOOK_UID_FOR_THE_PHOTO }
 </pre>
 
-h4. The "file" parameter
+h4. Photos are in beta
 
-The example above uses a newly opened File object, however the "file" parameter can take any Ruby object that responds to the read method in the same manner that the File class responds to the read method.
+During this beta period, we'll be working hard to make photo uploads as simple as the rest of Koala.  By the time we officially launch 1.0, you'll be able to easily upload photos using File objects, temporary uploads to Rails or Sinatra, or from any other source using the same hash argument we support now.
 
 h3. Uploading a photo to a specific album
 
