@@ -2,7 +2,7 @@ We're excited to announce the release of <a href="http://github.com/arsduo/koala
 
 h2. Introductions all around
 
-Using Koala, you have complete access to all of Facebook's APIs --  the new Graph API, the old REST API, realtime updates, and OAuth validation.  Before we delve into using Koala to read and write from the social graph, though, it's worth a moment to go over our four goals for the library.
+Using Koala, you have complete access to all of Facebook's APIs --  the new Graph API (including photo uploads), the old REST API, realtime updates, and OAuth validation.  Before we delve into using Koala to read and write from the social graph, though, it's worth a moment to go over our four goals for the library.
 
 h4. Koala's goals
 * *Lightweight*: Koala should be as light and simple as Facebook's own new libraries, providing support for the complete API (including the [[Graph API|Graph API]], [[Rest API|Rest API]], and [[OAuth]] authentication) and returning simple JSON.  (We clock in, with comments, just over 750 lines of code.)
@@ -16,9 +16,12 @@ h4. Getting the Code
 
 Start by installing the gem:
 
-pre. gem install koala # sudo if needed
+pre.. # 1.0 beta!  check it out!
+sudo gem install koala --pre
+# or if you hate photo uploads and speed and want 0.10:
+sudo gem install koala
 
-Once that's done, using Koala is simple:
+p. Once that's done, using Koala is simple:
 
 pre.. require 'rubygems'
 require 'koala'
@@ -38,7 +41,6 @@ p. Check out our different wiki pages for more information:
 * [[Koala on Rails]]: a few tips and tricks for using Koala in the Rails environment
 * [[Extensions]]: how you can extend Koala to work with other HTTP libraries 
 * [[Testing]]: how to test Koala
-* [[What's Next|What's Next]]: what we're working on now.
 
 h4. A note on namespaces
 
