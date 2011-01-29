@@ -2,7 +2,8 @@ One of our goals in writing Koala is to make a library anyone can use.  In parti
 
 Using Koala with another HTTP library is simple -- just write a really quick module defining one class-level method called make_request:
 
-pre..module MyHTTPService
+pre.
+module MyHTTPService
   # this provides basic shared functionality
   include Koala::HTTPService 
 
