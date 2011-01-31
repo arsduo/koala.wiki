@@ -6,7 +6,7 @@ In order to use OAuth -- a much cleaner way of verifying yourself to Facebook --
 
 Here's how to get an OAuth token in two steps:
 
-* First, send your users to the OAuth code URL.  Facebook verifies that they're logged in, want to access your app, and are willing to grant you any permissions you request.  They are then redirect the user to a callback on your registered site with an OAuth code in the GET parameters.
+* First, send your users to the OAuth code URL.  Facebook verifies that they're logged in, want to access your app, and are willing to grant you any permissions you request.  They then redirect the user to a callback on your registered site with an OAuth code in the GET parameters.
 * Now that you have the code, you can get the token.  (Don't confuse one for the other; I've made that mistake.)  You can now send a request to a second OAuth URL with that code, your application's super-secret code, and some other parameters.  Facebook  returns the code to you in the body of the response (you should do this from your server behind-the-scenes).
 
 Let's walk through it together.  Koala makes it easy to generate the URLs you need.  All you have to do is create an OAuth helper with information for your app.  (callback_url is optional, but if you don't include it here, you have to include it in later calls.)
