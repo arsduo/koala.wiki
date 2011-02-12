@@ -33,7 +33,7 @@ pre.. # http://graph.facebook.com/koppel/picture
 @graph.get_picture("koppel")
 # => "http://profile.ak.fbcdn.net/v224/784/109/q2905623_7065.jpg"
 
-p. _Note:_ You can pass a 'type' hash key with a value of 'thumbnail', 'normal', or 'album' to obtain different picture sizes.  Also, you may need the user_photos permission. 
+p. _Note:_ You can pass a 'type' hash key with a value of 'small', 'normal', 'large', or 'square' to obtain different picture sizes, with the default being 'square'.  Also, you may need the user_photos permission. 
 
 p. As well as details about individual public stories:
 
