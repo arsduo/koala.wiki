@@ -81,6 +81,7 @@ h3.  Signed Requests
 p. For those of us building tab and canvas apps, Facebook is implementing a <a href="http://developers.facebook.com/docs/authentication/canvas" target="_blank">new authentication scheme</a> ("signed request") for canvas and tab apps, and has proposed a further <a href="http://developers.facebook.com/docs/authentication/canvas/encryption_proposal">encryption system for URL params</a>.  Koala makes it easy to decode and validate the parameters Facebook sends you under either scheme:
 
 pre.. # Example request from http://developers.facebook.com/docs/authentication/canvas
+# in Rails, this would usually be available as params[:request]
 signed_request = "vlXgu64BQGFSQrY0ZcJBZASMvYvTHu9GQ0YM9rjPSso.eyJhbGdvcml0aG0iOiJITUFDLVNIQTI1NiIsIjAiOiJwYXlsb2FkIn0"
 @oauth = Koala::Facebook::OAuth.new(12345, "secret") # example secret is 'secret', app ID doesn't matter
 @oauth.parse_signed_request(signed_request)
