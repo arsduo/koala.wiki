@@ -6,7 +6,65 @@ h3. Uploading a photo
 
 The GraphAPI and GraphAndRestAPI classes contain the put_picture method to easily upload a photo:
 
-<pre>
+```ruby
+# 1.0.0.beta2 syntax (see bottom for beta1)
+@graph = GraphAPI.new(access_token)
+# You can supply several different arguments to put_picture:
+# 1) Path to a photo
+@graph.put_picture(path_to_my_file)
+# 2) Upload a file directly
+@graph.put_picture(file_class_object)
+# 3) Rails 3 file uploads (ActionDispatch::Http::UploadedFile)
+@graph.put_picture(params[:file])
+# 4) Sinatra file uploads (Hash)
+@graph.put_picture(file_hash)
+```
+
+For paths and File objects, you can supply a content type as a second argument.  (Rails and Sinatra uploads already provide content type.)
+```ruby
+@graph.put_picture(file_with_weird_extension, content_type)
+```
+If a content type is not provided, we'll attempt to detect it automatically using MIME::Types (if available) and simple image detection (if not).
+
+Additional parameters can be passed after the path/file/etc. and optional content type:
+```ruby
+@graph.put_picture(file, content_type, facebook_arguments = {}, user_or_album_id, http_options = {})
+# so for instance
+@graph.put_picture(file, content_type, {:message => "My upload message"}, "me")
+@graph.put_picture(params[:file], {:message => "Message"}, my_album_id)
+```
+
+See the "Graph API Photo reference":http://developers.facebook.com/docs/reference/api/photo/ for all available parameters.
+
+h3. Uploading a photo to a specific album
+
+By default, put_picture will upload the photo to the currenly logged-in user's profile.  (Facebook will actually create an album for your application if it has not done so already, and place the photo in there.)  
+
+If you have a specific album to which you'd like to upload a photo, you can pass in the album's ID as the third parameter to put_picture:
+
+```ruby
+@graph.put_picture(file, { "message" => "This is the photo caption" }, 123456)
+# => { "id" => FACEBOOK_UID_FOR_THE_PHOTO }
+```
+
+This will upload the file to the album with ID 123456.  You can also pass in other user's IDs 
+
+h4. Photos are in beta
+
+During this beta period, we've made significant improvements to the photo uploads based on your feedback to make them as simple as the rest of Koala (see below, if you're curious).  We're open to any suggestions and comments on how we can improve it further.
+
+h3. Dependencies
+
+Koala uses "Nick Sieger's multipart-post gem":https://github.com/nicksieger/multipart-post to post form data via Net::HTTP.
+
+h3. Typhoeus
+
+Typhoeus has recently added file uploads, and we're working to integrate them into Koala; support for native uploads will be included in the forthcoming beta3.  In the meantime, Koala's TyphoeusService uses Net::HTTP for file uploads (and only for file uploads, don't worry).
+
+h3. 1.0.0.beta1 syntax
+
+In beta 1, put_picture had  different signature.  For reference (until the final version is released) here's that documentation:
+```ruby
 @graph = GraphAPI.new(access_token)
 
 # put_picture require one argument, a hash containing info about the photo to upload
@@ -17,36 +75,8 @@ file_hash = {
 
 @graph.put_picture(file_hash)
 # => { "id" => FACEBOOK_UID_FOR_THE_PHOTO }
-</pre>
 
-Any optional parameters can be passed in a hash as the second argument to put_picture.  See the "Graph API Photo reference":http://developers.facebook.com/docs/reference/api/photo/ for all available parameters.
-
-<pre>
 @graph.put_picture(file_hash, { "message" => "This is the photo caption" })
 # => { "id" => FACEBOOK_UID_FOR_THE_PHOTO }
-</pre>
+```
 
-h4. Photos are in beta
-
-During this beta period, we'll be working hard to make photo uploads as simple as the rest of Koala.  By the time we officially launch 1.0, you'll be able to easily upload photos using File objects, temporary uploads to Rails or Sinatra, or from any other source using the same hash argument we support now.
-
-h3. Uploading a photo to a specific album
-
-By default, put_picture will upload the photo to the currenly logged-in user's profile.  (Facebook will actually create an album for your application if it has not done so already, and place the photo in there.)
-
-If you have a specific album to which you'd like to upload a photo, you can pass in the album's ID as the third parameter to put_picture:
-
-<pre>
-@graph.put_picture(file_hash, { "message" => "This is the photo caption" }, 123456)
-# => { "id" => FACEBOOK_UID_FOR_THE_PHOTO }
-</pre>
-
-This will upload the file described in the file_hash to the album with ID 123456.
-
-h3. Dependencies
-
-Koala uses "Nick Sieger's multipart-post gem":https://github.com/nicksieger/multipart-post to post form data via Net::HTTP.
-
-h3. Typhoeus
-
-Typhoeus doesn't currently support file uploads, so for now Koala's TyphoeusService uses Net::HTTP for file uploads (and only for file uploads, don't worry).  JT Archie has done a great job adding efficient file uploads to Typhoeus; once [[his fork|https://github.com/jtarchie/typhoeus]] is integrated and released, we'll update Koala to provide native Typyheous support.
