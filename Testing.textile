@@ -30,4 +30,4 @@ h4. Data for the live tests
 
 Since we're using the Facebook API for the live tests, we have to play by the rules of the Facebook API.  Unfortunately, that means using information that sometimes expires.  To run the live tests, you have to provide some of your own data: a valid OAuth access token with publish_stream and read_stream permissions, an OAuth code that can be used to generate an access token, and several other pieces as specified in the spec/facebook_data.yml file.  
 
-You can get these data at the OAuth Playground, or, if you want to use your own app, remember to swap out the app ID, secret, and other values.  (The file also provides valid values for other tests, which you're welcome to swap out for data specific to your own application.)
+You can get these data at the [[OAuth Playground|http://oauth.twoalex.com]], or, if you want to use your own app, remember to swap out the app ID, secret, and other values.  (The file also provides valid values for other tests, which you're welcome to swap out for data specific to your own application.)
