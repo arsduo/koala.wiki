@@ -18,7 +18,7 @@ p. The important cookie is the fbs_#{app_id} cookie, which contains a string (co
 To verify the cookies, just instantiate an instance of Koala's OAuth helper:
 
 ```ruby
-@oauth = Koala::Facebook::OAuth.new(app_id, app_secret)
+@oauth = Koala::Facebook::OAuth.new(api_key, app_secret)
 # => #<Koala::Facebook::OAuth:0x1017177b0 @app_id=#{your_app_id}, @app_secret=#{your_secret_code}>
 ```
 
@@ -73,7 +73,7 @@ Here's how to get an OAuth token in two steps:
 Let's walk through it together.  Koala makes it easy to generate the URLs you need.  All you have to do is create an OAuth helper with information for your app.  (callback_url is optional, but if you don't include it here, you have to include it in later calls.)
 
 ```ruby
-@oauth = Koala::Facebook::OAuth.new(app_id, app_secret, callback_url)
+@oauth = Koala::Facebook::OAuth.new(api_key, app_secret, callback_url)
 # => #<Koala::Facebook::OAuth:0x1017177b0 @app_id=#{your_app_id}, @oauth_callback_url=#{your_callback_url}, 
 @app_secret=#{your_secret_code}>
 ```
