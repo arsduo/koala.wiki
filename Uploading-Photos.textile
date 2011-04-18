@@ -47,36 +47,8 @@ If you have a specific album to which you'd like to upload a photo, you can pass
 # => { "id" => FACEBOOK_UID_FOR_THE_PHOTO }
 ```
 
-This will upload the file to the album with ID 123456.  You can also pass in other user's IDs 
-
-h4. Photos are in beta
-
-During this beta period, we've made significant improvements to the photo uploads based on your feedback to make them as simple as the rest of Koala (see below, if you're curious).  We're open to any suggestions and comments on how we can improve it further.
+This will upload the file to the album with ID 123456.  You can also pass in other user's IDs to post to their wall.
 
 h3. Dependencies
 
-Koala uses "Nick Sieger's multipart-post gem":https://github.com/nicksieger/multipart-post to post form data via Net::HTTP.
-
-h3. Typhoeus
-
-Typhoeus has recently added file uploads, and we're working to integrate them into Koala; support for native uploads will be included in the forthcoming beta3.  In the meantime, Koala's TyphoeusService uses Net::HTTP for file uploads (and only for file uploads, don't worry).
-
-h3. 1.0.0.beta1 syntax
-
-In beta 1, put_picture had  different signature.  For reference (until the final version is released) here's that documentation:
-```ruby
-@graph = GraphAPI.new(access_token)
-
-# put_picture require one argument, a hash containing info about the photo to upload
-file_hash = {
-  "path" => 'path/to/some-image-file.jpg',
-  "content_type" => 'image/jpeg'
-}
-
-@graph.put_picture(file_hash)
-# => { "id" => FACEBOOK_UID_FOR_THE_PHOTO }
-
-@graph.put_picture(file_hash, { "message" => "This is the photo caption" })
-# => { "id" => FACEBOOK_UID_FOR_THE_PHOTO }
-```
-
+For Net::HTTP-based file uploads, Koala uses "Nick Sieger's multipart-post gem":https://github.com/nicksieger/multipart-post to post form data via Net::HTTP.  For Typhoeus, we use the file upload capabilities built into version 0.2.4. 
