@@ -30,11 +30,6 @@ p. Once you've started using the API, you may want to go back and see which test
 pre.. @test_users.list
 => , {"login_url"=>url2, "id"=>id2}, {"login_url"=>url3, "id"=>id3, "access_token"=>token3}]
 
-p. Sometimes, it may be convenient to use the same test users that you've already created for one application in a different application.  To do that, you call the create method with the UID of the test user and the application access token of the application that you want the test user to be associated with.
-
-pre.. other_app_access_token = @other_oauth.get_app_access_token
-@test_users.create(true, "read_stream", {"uid" => id1, "owner_access_uid" => other_app_access_token})
-
 p. Of course, you may want to delete a user.  You can pass either the ID or the entire test user hash:
 
 pre.. user = [{"login_url"=>url, "id"=>id, "access_token"=>token}
@@ -50,6 +45,11 @@ pre. @test_user.befriend(user1, user2) # can also take hashes
 # the confirmation isn't very insightful
 # but you can use regular API methods to look at the users' friends 
 => {"data"=>[]}
+
+p. *Version 1.0 and above:*  Sometimes, it may be convenient to use the same test users that you've already created for one application in a different application.  To do that, you call the create method with the UID of the test user and the application access token of the application that you want the test user to be associated with.
+
+pre.. other_app_access_token = @other_oauth.get_app_access_token
+@test_users.create(true, "read_stream", {"uid" => id1, "owner_access_uid" => other_app_access_token})
 
 h4. Networks
 
