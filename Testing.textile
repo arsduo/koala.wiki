@@ -6,7 +6,7 @@ The tests are written in RSpec and can be run by calling
 
 pre. rake spec
 
-from the spec directory.
+from anywhere in the Koala project directory.
 
 By default, these tests run against mock responses and hence are ready out of the box.
 
