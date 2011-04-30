@@ -53,6 +53,14 @@ pre..
 # => {"data"=> [{"from"=>{"name"=>"Amy", ...}, "id"=>....,
 #     "message"=>"My apartment is infested with koala bears...."}]}
 
+p. *Version 1.0 and above:*  You can also pass null as the first parameter to #search in conjunction with a "type" argument to see all of the public objects of a given type:
+
+pre.. 
+# http://graph.facebook.com/search?type=post
+@graph.search(null, {:type => "post"})
+# => {"data"=> [{"from"=>{"name"=>"Bob", ...}, "id"=>....,
+#     "message"=>"I hope everyone can read this message...."}]}
+
 h3. Getting Private Data
 
 Public data's cool, but it's often not enough.  You want to know who your users are -- their full details, their likes, their feed, their friends.  Without an access token, you can't get that:
