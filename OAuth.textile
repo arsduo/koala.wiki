@@ -78,13 +78,19 @@ Let's walk through it together.  Koala makes it easy to generate the URLs you ne
 @app_secret=#{your_secret_code}>
 ```
 
-p. Now we can use @oauth to generate the URL for the authentication code.  url_for_oauth_code takes a hash, which can include the :permissions you want (either as an array or a comma-separated string) and a :callback URL (in case you want to point the callback to a specific address in your domain).
-
+p. Now we can use @oauth to generate the URL for the authentication code.  url_for_oauth_code takes a hash, which can include the :permissions you want (either as an array or a comma-separated string,) and a :callback URL (in case you want to point the callback to a specific address in your domain.)
 ```ruby
 @oauth.url_for_oauth_code
 # => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}"
 @oauth.url_for_oauth_code(:permissions => "publish_stream")
 # => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}&scope=publish_stream"
+```
+
+*Version 1 and above:* You can also specify a :display option to choose the form factor of the page that the user will be redirected to:
+
+```ruby
+@oauth.url_for_oauth_code(:display => "touch")
+# => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}&display=touch"
 ```
 
 p. Now that you have the URL, you can send your user there.  Once she's logged into Facebook and granted your permissions (if requested), she'll be redirected to your callback; the code will be in that request's GET parameters (under the key, you guessed it, code).  Now you can generate the URL that will yield up the access token.
