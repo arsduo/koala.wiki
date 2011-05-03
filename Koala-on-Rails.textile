@@ -68,6 +68,13 @@ def parse_facebook_cookies
   # If you've setup a configuration file as shown above then you can just do
   # @facebook_cookies ||= Koala::Facebook::OAuth.new.get_user_info_from_cookie(cookies)
 end
+
+def index
+  ...
+  @access_token = @facebook_cookies["access_token"]
+  @graph = Koala::Facebook::GraphAPI.new(@access_token)
+  ...
+end
 </pre>
 
 Of course you can add a callback_url when creating the OAuth object, depending on how you're handling authentication.
@@ -84,6 +91,7 @@ end
 def index
   ...
   @access_token = facebook_cookies['access_token']
+  @graph = Koala::Facebook::GraphAPI.new(@access_token)
   ...
 end
 </pre>
