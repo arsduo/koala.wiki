@@ -16,9 +16,7 @@ h4. Getting the Code
 
 Start by installing the gem:
 
-pre.. # 1.0 release candidate
-sudo gem install koala --pre
-# or if you want the latest stable version 0.10
+pre.. # Version 1.0
 sudo gem install koala
 
 p. Once that's done, using Koala is simple:
