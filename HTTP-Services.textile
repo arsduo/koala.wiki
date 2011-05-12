@@ -56,7 +56,7 @@ Sets the Net::HTTP open_timeout and read_timeout attributes to the given value (
 
 h3. :typhoeus_options
 
-__typhoeusService only__
+__TyphoeusService only__
 Use this to pass any options directly to Typhoeus#send
 ```ruby
 # Sends the options in typh_options to Typhoeus#send
