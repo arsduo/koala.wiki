@@ -8,7 +8,7 @@ h3. Getting public data
 
 Let's first get some data from Facebook.  To learn about an object, just use the get_object method.  For instance, you can learn about people:
 
-```ruby 
+```ruby
 # http://graph.facebook.com/koppel
 @graph.get_object("koppel")
 # => {"name"=>"Alex Koppel", "id"=>"2905623", "last_name"=>"Koppel", "link"=>"http://www.facebook.com/koppel", "first_name"=>"Alex"}
@@ -16,7 +16,7 @@ Let's first get some data from Facebook.  To learn about an object, just use th
 
 p. And Pages:
 
-```ruby 
+```ruby
 # http://graph.facebook.com/contextoptional
 @graph.get_object("contextoptional")
 # => {"name"=>"Context Optional, Inc.", "id"=>"7204941866", ....}
@@ -24,7 +24,7 @@ p. And Pages:
 
 p. Even anonymously, you can get certain connections like a Page's feed:
 
-```ruby 
+```ruby
 # http://graph.facebook.com/contextoptional/feed
 @graph.get_connections("contextoptional", "feed")
 # => array_of_stream stories
@@ -32,7 +32,7 @@ p. Even anonymously, you can get certain connections like a Page's feed:
 
 p. Or pictures:
 
-```ruby 
+```ruby
 # http://graph.facebook.com/koppel/picture
 @graph.get_picture("koppel")
 # => "http://profile.ak.fbcdn.net/v224/784/109/q2905623_7065.jpg"
@@ -41,7 +41,7 @@ p. _Note:_ You can pass a 'type' hash key with a value of 'small', 'normal', 'la
 
 p. As well as details about individual public stories:
 
-```ruby 
+```ruby
 # http://graph.facebook.com/7204941866_117111188317384
 @graph.get_object("7204941866_117111188317384")  # remember this ID
 # => {"name"=>"Bare Escentuals Cosmetics",
@@ -53,7 +53,7 @@ p. As well as details about individual public stories:
 
 p. You can also searches public posts for the keyword of your choice:
 
-```ruby 
+```ruby
 # http://graph.facebook.com/search?q=koala
 @graph.search("koala")
 # => {"data"=> [{"from"=>{"name"=>"Amy", ...}, "id"=>....,
@@ -62,7 +62,7 @@ p. You can also searches public posts for the keyword of your choice:
 
 p. You can also pass nil as the first parameter to #search in conjunction with a "type" argument to see all of the public objects of a given type:
 
-```ruby 
+```ruby
 # http://graph.facebook.com/search?type=post
 @graph.search(nil, {:type => "post"})
 # => {"data"=> [{"from"=>{"name"=>"Bob", ...}, "id"=>....,
@@ -73,14 +73,14 @@ h3. Getting Private Data
 
 Public data's cool, but it's often not enough.  You want to know who your users are -- their full details, their likes, their feed, their friends.  Without an access token, you can't get that:
 
-```ruby 
+```ruby
 @graph.get_connections("koppel", "likes")
 # => Koala::Facebook::GraphAPIError: An access token is required to request this resource.
 ```
 
 p. We'll go over getting an access token <a href="#koalaOAuth">in a moment</a>.  For now, head over to <a href="http://graph.facebook.com" target="_blank">http://graph.facebook.com</a> -- Facebook's Graph API developer site has a bunch of links, any of which will provide you with an access token.  Copy that from the URL, and check out what you can do now:
 
-```ruby 
+```ruby
 # first, initialize a Graph API with your token
 @graph = Koala::Facebook::GraphAPI.new(your_oauth_token)
  
@@ -92,7 +92,7 @@ p. We'll go over getting an access token <a href="#koalaOAuth">in a moment</a>. 
 
 p. "me" is a very useful shortcut Facebook provides to getting the current user:
 
-```ruby 
+```ruby
 # http://graph.facebook.com/me?access_token=#{your_oauth_token}
 @graph.get_object("me")
 # => {"name"=>"Alex Koppel", ....}
@@ -108,13 +108,13 @@ For the sake of simplicity, let's assume the token we got above has the right pe
 
 Let's start by posting to our own walls using the put_wall_post method.
 
-```ruby 
+```ruby
 @graph.put_wall_post("hey, i'm learning kaola")
 # => {"id"=>"2905623_123183957698327"}
 ```
 p. Oops -- we misspelled Koala!  How embarrassing.
 
-```ruby 
+```ruby
 @graph.delete_object("2905623_123183957698327")
 # => true
 ```
@@ -123,42 +123,42 @@ p. Let's never speak of that again, okay?
 
 You can also write to other people's walls.  For instance, I'll send a link to a cool (if sappy) comic to my husband.
 
-```ruby 
+```ruby
 @graph.put_wall_post("explodingdog!", {:name => "i love loving you", :link => "http://www.explodingdog.com/title/ilovelovingyou.html"}, "tmiley")
 => {"id"=>"83901496_520908898070"}
 ```
 
 p. Speaking of family, Mother's Day was coming up when I wrote this.  Let's go back to that earlier post about the Mother's Day app my company just released, and like it.
 
-```ruby 
+```ruby
 @graph.put_like("7204941866_117111188317384")
 # => true
 ```
 
 p. Now it has 4 likes:
 
-```ruby 
+```ruby
 @graph.get_object("7204941866_117111188317384")
 # => {"message"=>"We've just launched the Bare Escentuals "Mom & Me" application", "likes"=>4...}
 ```
 
 p. Actually, changed my mind.  I'm not a huge cosmetics fan.   
 
-```ruby 
+```ruby
 @graph.delete_like("7204941866_117111188317384")
 # => true
 ```
 
 p. Personal confession: I still haven't picked out a gift for my mom.  Time to talk about how I need to do that.
 
-```ruby 
+```ruby
 @graph.put_comment("7204941866_117111188317384", "Can't believe Mother's Day's just a week away!  I'd better get on that gift.")
 # => {"id"=>"7204941866_117111188317384_448625"} # ID of the comment
 ```
 
 p. That's more or less it for the Graph API.  All the methods you just saw wrap a generic put_object method, which you can use whenever the convenience methods don't work for you.
 
-```ruby 
+```ruby
 def put_object(parent_object, connection_name, args = {}) .... 
 ```
 
@@ -180,7 +180,7 @@ When fetching data from Facebook that returns a list of results (i.e. using Grap
 
 To get the next (or previous) page of results, use the next_page (or previous_page) method on a GraphCollection.
 
-```ruby 
+```ruby
 @next_page = @result.next_page
 # => [{"actions" => [], "message" => "This my feed message.", ...}, ...] 
 
@@ -195,7 +195,8 @@ While paging through results is fun, most of the time you'll want to fetch the n
 
 GraphAPI#next_page_params returns an array with two entries describing the GraphAPI URL to fetch the next page of results: the path and a hash of parameters.
 
-```ruby@results.next_page_params
+```ruby
+@results.next_page_params
 # => ['"me/feed", {"limit => "25", "access_token" => "...", ...}]
 ```
 
