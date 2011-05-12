@@ -53,7 +53,7 @@ pre..
 # => {"data"=> [{"from"=>{"name"=>"Amy", ...}, "id"=>....,
 #     "message"=>"My apartment is infested with koala bears...."}]}
 
-p. *Version 1.0 and above:*  You can also pass nil as the first parameter to #search in conjunction with a "type" argument to see all of the public objects of a given type:
+p. You can also pass nil as the first parameter to #search in conjunction with a "type" argument to see all of the public objects of a given type:
 
 pre.. 
 # http://graph.facebook.com/search?type=post
@@ -123,7 +123,6 @@ p. Actually, changed my mind.  I'm not a huge cosmetics fan.
 
 pre.. @graph.delete_like("7204941866_117111188317384")
 # => true
-# side note: available as of 1.0 beta
 
 p. Personal confession: I still haven't picked out a gift for my mom.  Time to talk about how I need to do that.
 
