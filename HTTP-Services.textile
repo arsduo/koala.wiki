@@ -22,7 +22,7 @@ p. All Graph and REST API methods take an optional hash of parameters that get d
 
 h3. :beta
 
-If set to true, the request is sent to the beta version of whichever API (Graph or REST) that you are using.
+If set to true, the request is sent to the <a href="http://developers.facebook.com/blog/post/438/" target="_blank">beta version</a> of whichever API (Graph or REST) that you are using.  Useful for ensuring your application won't break as changes are released.
 ```ruby
 # Sends a request to http://beta.graph.facebook.com 
 @graph.get_object('me', {}, {:beta => true})
@@ -30,7 +30,7 @@ If set to true, the request is sent to the beta version of whichever API (Graph 
 
 h3. :use_ssl
 
-If set to true, uses SSL for this particular request
+If set to true, uses SSL for this particular request, regardless of the type of request.  (By default, requests without access tokens are done over http, and those with tokens are done over https.)
 ```ruby
 # Sends a request to https://graph.facebook.com 
 @graph.get_object('me', {}, {:use_ssl => true})
@@ -39,7 +39,7 @@ If set to true, uses SSL for this particular request
 h3. :proxy 
 
 __NetHTTPService only__
-Set this to the URL of a proxy server you wish the Net::HTTP request to go through
+Set this to the URL of a proxy server you wish the Net::HTTP request to go through.
 ```ruby
 # Uses http://my.proxy.com as a proxy
 @graph.get_object('me', {}, {:proxy => "http://my.proxy.com"})
@@ -48,7 +48,7 @@ Set this to the URL of a proxy server you wish the Net::HTTP request to go throu
 h3. :timeout
 
 __NetHTTPService only__
-Sets the Net::HTTP open_timeout and read_timeout attributes to the given value (see [[http://www.ensta-paristech.fr/~diam/ruby/online/ruby-doc-stdlib/libdoc/net/http/rdoc/classes/Net/HTTP.html]] for more details)
+Sets the Net::HTTP open_timeout and read_timeout attributes to the given value (see [[http://www.ensta-paristech.fr/~diam/ruby/online/ruby-doc-stdlib/libdoc/net/http/rdoc/classes/Net/HTTP.html]] for more details).
 ```ruby
 # Sets the Net::HTTP read_timeout and open_timeout to 10 seconds
 @graph.get_object('me', {}, {:timeout => 10})
@@ -57,7 +57,7 @@ Sets the Net::HTTP open_timeout and read_timeout attributes to the given value (
 h3. :typhoeus_options
 
 __TyphoeusService only__
-Use this to pass any options directly to Typhoeus#send
+Use this to pass any options directly to Typhoeus#send.
 ```ruby
 # Sends the options in typh_options to Typhoeus#send
 @graph.get_object('me', {}, {:typhoeus_options => typh_options})
