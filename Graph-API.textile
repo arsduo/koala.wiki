@@ -160,7 +160,7 @@ To get the next (or previous) page of results, use the next_page (or previous_pa
 </pre>
 
 
-h4. Paging Across Multiple Requests
+h4. Paging Across Multiple (User) Requests
 
 While paging through results is fun, most of the time you'll want to fetch the next page of results only when requested by the user.  The next_page_params and previous_page_params methods in conjunction with GraphAPI#get_page method makes this a snap.
 
@@ -194,6 +194,22 @@ end
 Notice that GraphAPI#get_connections only needs to be called once, when you fetch the first page of results.  By using next_page_params to populate the "page" URL parameter, you can use params[:page] as a single parameter to GraphAPI#get_page to get the next set of results (as above).
 
 This example takes advantage of how Rails serializes an array as URL parameters (and how Rails interprets URL parameters when handling requests.)  Even without this functionality, however, creating appropriate parameters to use from next_page_params should be fairly straight forward.
+
+h3. Being a Page
+
+Sometimes, a Facebook user isn't just a Facebook user, she's a Page.  The Graph API makes it straightforward to act for a Page a user manages.
+
+First, get the user to grant your app the manage_pages permission. Then, you can get the Page's access token, and use that to create a new GraphAPI object:
+
+```ruby
+pages = @user_graph.get_connections(user_id, "accounts")
+# => [{"name"=>"pageName", "id"=>"pageID", "access_token"=>"PageToken"}, ...other pages...]
+@page_graph = Koala::Facebook::GraphAPI.new(pages.first["access_token"])
+# you can now use @page_graph to do things on behalf of the page
+# note on permissions: 
+#   "The permissions granted by a user to your application will now also be applicable to their pages."
+#    see http://developers.facebook.com/docs/reference/api/
+```
 
 h4. If the Graph API returns false
 
