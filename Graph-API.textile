@@ -8,81 +8,95 @@ h3. Getting public data
 
 Let's first get some data from Facebook.  To learn about an object, just use the get_object method.  For instance, you can learn about people:
 
-pre.. 
+```ruby 
 # http://graph.facebook.com/koppel
 @graph.get_object("koppel")
 # => {"name"=>"Alex Koppel", "id"=>"2905623", "last_name"=>"Koppel", "link"=>"http://www.facebook.com/koppel", "first_name"=>"Alex"}
+```
 
 p. And Pages:
 
-pre.. 
+```ruby 
 # http://graph.facebook.com/contextoptional
 @graph.get_object("contextoptional")
 # => {"name"=>"Context Optional, Inc.", "id"=>"7204941866", ....}
+```
 
 p. Even anonymously, you can get certain connections like a Page's feed:
 
-pre.. 
+```ruby 
 # http://graph.facebook.com/contextoptional/feed
 @graph.get_connections("contextoptional", "feed")
 # => array_of_stream stories
+```
 
 p. Or pictures:
 
-pre.. # http://graph.facebook.com/koppel/picture
+```ruby 
+# http://graph.facebook.com/koppel/picture
 @graph.get_picture("koppel")
 # => "http://profile.ak.fbcdn.net/v224/784/109/q2905623_7065.jpg"
-
+```
 p. _Note:_ You can pass a 'type' hash key with a value of 'small', 'normal', 'large', or 'square' to obtain different picture sizes, with the default being 'square'.  Also, you may need the user_photos permission. 
 
 p. As well as details about individual public stories:
 
-pre.. # http://graph.facebook.com/7204941866_117111188317384
+```ruby 
+# http://graph.facebook.com/7204941866_117111188317384
 @graph.get_object("7204941866_117111188317384")  # remember this ID
 # => {"name"=>"Bare Escentuals Cosmetics",
 #     "message"=>"We've just launched the Bare Escentuals "Mom & Me" application!",
 #     "likes"=>3,
 #     ....
 #    }
+```
 
 p. You can also searches public posts for the keyword of your choice:
 
-pre.. 
+```ruby 
 # http://graph.facebook.com/search?q=koala
 @graph.search("koala")
 # => {"data"=> [{"from"=>{"name"=>"Amy", ...}, "id"=>....,
 #     "message"=>"My apartment is infested with koala bears...."}]}
+```
 
 p. You can also pass nil as the first parameter to #search in conjunction with a "type" argument to see all of the public objects of a given type:
 
-pre.. 
+```ruby 
 # http://graph.facebook.com/search?type=post
 @graph.search(nil, {:type => "post"})
 # => {"data"=> [{"from"=>{"name"=>"Bob", ...}, "id"=>....,
 #     "message"=>"I hope everyone can read this message...."}]}
+```
 
 h3. Getting Private Data
 
 Public data's cool, but it's often not enough.  You want to know who your users are -- their full details, their likes, their feed, their friends.  Without an access token, you can't get that:
 
-pre.. @graph.get_connections("koppel", "likes")
+```ruby 
+@graph.get_connections("koppel", "likes")
 # => Koala::Facebook::GraphAPIError: An access token is required to request this resource.
+```
 
 p. We'll go over getting an access token <a href="#koalaOAuth">in a moment</a>.  For now, head over to <a href="http://graph.facebook.com" target="_blank">http://graph.facebook.com</a> -- Facebook's Graph API developer site has a bunch of links, any of which will provide you with an access token.  Copy that from the URL, and check out what you can do now:
 
-pre.. # first, initialize a Graph API with your token
+```ruby 
+# first, initialize a Graph API with your token
 @graph = Koala::Facebook::GraphAPI.new(your_oauth_token)
  
 # now, try that query again
 # http://graph.facebook.com/koppel/likes?access_token=#{your_oauth_token}
 @graph.get_connections("koppel", "likes")
 # => [{"name"=>"Mechanics' Institute Library", ....}]
+```
 
 p. "me" is a very useful shortcut Facebook provides to getting the current user:
 
-pre.. # http://graph.facebook.com/me?access_token=#{your_oauth_token}
+```ruby 
+# http://graph.facebook.com/me?access_token=#{your_oauth_token}
 @graph.get_object("me")
 # => {"name"=>"Alex Koppel", ....}
+```
 
 p. With a user's access token, you get any public information, plus additional information through extended permissions ([[see the OAuth section|OAuth]]).
 
@@ -94,44 +108,59 @@ For the sake of simplicity, let's assume the token we got above has the right pe
 
 Let's start by posting to our own walls using the put_wall_post method.
 
-pre.. @graph.put_wall_post("hey, i'm learning kaola")
+```ruby 
+@graph.put_wall_post("hey, i'm learning kaola")
 # => {"id"=>"2905623_123183957698327"}
-
+```
 p. Oops -- we misspelled Koala!  How embarrassing.
 
-pre.. @graph.delete_object("2905623_123183957698327")
+```ruby 
+@graph.delete_object("2905623_123183957698327")
 # => true
+```
 
 p. Let's never speak of that again, okay?
 
 You can also write to other people's walls.  For instance, I'll send a link to a cool (if sappy) comic to my husband.
 
-pre.. @graph.put_wall_post("explodingdog!", {:name => "i love loving you", :link => "http://www.explodingdog.com/title/ilovelovingyou.html"}, "tmiley")
+```ruby 
+@graph.put_wall_post("explodingdog!", {:name => "i love loving you", :link => "http://www.explodingdog.com/title/ilovelovingyou.html"}, "tmiley")
 => {"id"=>"83901496_520908898070"}
+```
 
 p. Speaking of family, Mother's Day was coming up when I wrote this.  Let's go back to that earlier post about the Mother's Day app my company just released, and like it.
 
-pre.. @graph.put_like("7204941866_117111188317384")
+```ruby 
+@graph.put_like("7204941866_117111188317384")
 # => true
+```
 
 p. Now it has 4 likes:
 
-pre.. @graph.get_object("7204941866_117111188317384")
+```ruby 
+@graph.get_object("7204941866_117111188317384")
 # => {"message"=>"We've just launched the Bare Escentuals "Mom & Me" application", "likes"=>4...}
+```
 
 p. Actually, changed my mind.  I'm not a huge cosmetics fan.   
 
-pre.. @graph.delete_like("7204941866_117111188317384")
+```ruby 
+@graph.delete_like("7204941866_117111188317384")
 # => true
+```
 
 p. Personal confession: I still haven't picked out a gift for my mom.  Time to talk about how I need to do that.
 
-pre.. @graph.put_comment("7204941866_117111188317384", "Can't believe Mother's Day's just a week away!  I'd better get on that gift.")
+```ruby 
+@graph.put_comment("7204941866_117111188317384", "Can't believe Mother's Day's just a week away!  I'd better get on that gift.")
 # => {"id"=>"7204941866_117111188317384_448625"} # ID of the comment
+```
 
 p. That's more or less it for the Graph API.  All the methods you just saw wrap a generic put_object method, which you can use whenever the convenience methods don't work for you.
 
-pre.. def put_object(parent_object, connection_name, args = {}) .... 
+```ruby 
+def put_object(parent_object, connection_name, args = {}) .... 
+```
 
 h3. Retrieving Pages of Results
 
@@ -139,7 +168,7 @@ __Thanks to [[jagthedrummer|http://github.com/jagthedrummer]] for this contribut
 
 When fetching data from Facebook that returns a list of results (i.e. using GraphAPI#get_connections or GraphAPI#search) Facebook returns a limited number of results per request.  To help make paging through these results easier, Koala returns a GraphCollection object, a subclass of Array, that includes a few methods to ease getting the next and previous pages of results.
 
-<pre>
+```ruby
 @result = @graph.get_connections('me', 'feed')
 @result.class
 # => Koala::Facebook::GraphCollection
@@ -147,17 +176,17 @@ When fetching data from Facebook that returns a list of results (i.e. using Grap
 # You can use a GraphCollection just like a normal Array or results
 @result.first
 # => {"actions" => [], "message" => "This my feed message.", ...}
-</pre>
+```
 
 To get the next (or previous) page of results, use the next_page (or previous_page) method on a GraphCollection.
 
-<pre>
+```ruby 
 @next_page = @result.next_page
 # => [{"actions" => [], "message" => "This my feed message.", ...}, ...] 
 
 @next_page.class
 # => Koala::Facebook::GraphCollection
-</pre>
+```
 
 
 h4. Paging Across Multiple (User) Requests
@@ -166,22 +195,24 @@ While paging through results is fun, most of the time you'll want to fetch the n
 
 GraphAPI#next_page_params returns an array with two entries describing the GraphAPI URL to fetch the next page of results: the path and a hash of parameters.
 
-<pre>@results.next_page_params
+```ruby@results.next_page_params
 # => ['"me/feed", {"limit => "25", "access_token" => "...", ...}]
-</pre>
+```
 
 
 Using the result of next_page_params as the single argument to GraphAPI#get_page you can retrieve the next page of your results.
 
 Here's an example using Rails:
 
-<pre>
+```ruby
 # /app/controllers/foo_controller.rb
 def index
   # get the first page, or a next/previous page if appropriate params are sent
   @results = params[:page] ? @graph.get_page(params[:page]) : @graph.get_connections("me", "feed")
 end
+```
 
+```erb
 # /app/views/foo/index.html.erb
 <% @results.each do |result| %>
   <!-- Display each result -->
@@ -189,7 +220,7 @@ end
 
 <%= link_to 'Previous', url_for(:page => @results.previous_page_params) %>
 <%= link_to 'Next', url_for(:page => @results.next_page_params) %>
-</pre>
+```
 
 Notice that GraphAPI#get_connections only needs to be called once, when you fetch the first page of results.  By using next_page_params to populate the "page" URL parameter, you can use params[:page] as a single parameter to GraphAPI#get_page to get the next set of results (as above).
 
@@ -202,6 +233,7 @@ Sometimes, a Facebook user isn't just a Facebook user, she's a Page.  The Graph 
 First, get the user to grant your app the manage_pages permission. Then, you can get the Page's access token, and use that to create a new GraphAPI object:
 
 ```ruby
+@mock_controller_class
 pages = @user_graph.get_connections(user_id, "accounts")
 # => [{"name"=>"pageName", "id"=>"pageID", "access_token"=>"PageToken"}, ...other pages...]
 @page_graph = Koala::Facebook::GraphAPI.new(pages.first["access_token"])
