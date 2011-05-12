@@ -239,6 +239,9 @@ pages = @user_graph.get_connections(user_id, "accounts")
 # => [{"name"=>"pageName", "id"=>"pageID", "access_token"=>"PageToken"}, ...other pages...]
 @page_graph = Koala::Facebook::GraphAPI.new(pages.first["access_token"])
 # you can now use @page_graph to do things on behalf of the page
+@user_graph.put_object('some-profile-id', 'feed', :message => 'This is posted as the user')
+@page_graph.put_object('some-profile-id', 'feed', :message => 'This is posted as the page')
+
 # note on permissions: 
 #   "The permissions granted by a user to your application will now also be applicable to their pages."
 #    see http://developers.facebook.com/docs/reference/api/
