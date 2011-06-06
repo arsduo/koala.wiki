@@ -1,5 +1,7 @@
 Here are some Batch Request examples taken directly from the test cases -- more formal documentation coming soon!
 
+Make sure to read [[Facebook's documentation|http://developers.facebook.com/docs/api/batch/]], it's very useful.
+
 ```ruby
 it "should be able get two results at once" do
   me, koppel = Koala::Facebook::GraphAPI.batch do
