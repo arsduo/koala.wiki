@@ -2,10 +2,10 @@ We're excited to announce the release of <a href="http://github.com/arsduo/koala
 
 h2. Introductions all around
 
-Using Koala, you have complete access to all of Facebook's APIs --  the new Graph API (including photo uploads), the old REST API, realtime updates, and OAuth validation.  Before we delve into using Koala to read and write from the social graph, though, it's worth a moment to go over our four goals for the library.
+Using Koala, you have complete access to all of Facebook's APIs --  the [[Graph API|Graph API]] (including [[batch requests]]  and [[photo uploads|Uploading Photos]]), the [[Rest API|Rest API]], realtime updates, test users, and [[OAuth]] validation.  Before we delve into using Koala to read and write from the social graph, though, it's worth a moment to go over our four goals for the library.
 
 h4. Koala's goals
-* *Lightweight*: Koala should be as light and simple as Facebook's own new libraries, providing support for the complete API (including the [[Graph API|Graph API]], [[Rest API|Rest API]], and [[OAuth]] authentication) and returning simple JSON.  (We clock in, with comments, just over 750 lines of code.)
+* *Lightweight*: Koala should be as light and simple as Facebook's own new libraries, providing support for the complete API and returning simple JSON hashes.
 * *Fast*: Koala should, out of the box, be quick.  In addition to supporting the vanilla Ruby networking libraries, it natively supports Typhoeus, our preferred gem for making fast HTTP requests.  When possible, we also use Facebook's api-read servers for faster responses (as of 1.0).  Of course, that brings us to our next topic:
 * *[[Flexible|Extensions]]*: </strong>Koala should be useful to everyone, regardless of their current configuration.  (We have no dependencies beyond the JSON gem.  Koala also has a built-in mechanism for using other HTTP libraries if you prefer HTTParty or another library.)
 * *[[Tested|Testing]]*: Koala should have complete test coverage, so you can rely on it.  (Our complete test coverage can be run against either mocked responses or the live Facebook servers.)
@@ -16,16 +16,25 @@ h4. Getting the Code
 
 Start by installing the gem:
 
-pre.. # Version 1.0
-sudo gem install koala
+```bash
+[sudo] gem install koala --pre # 1.1 release candidate
+[sudo] gem install koala # 1.0
+```
+
+Or with Bundler:
+```ruby
+gem "koala", "~> 1.1.0rc" # 1.1 release candidate
+gem "koala" # 1.0
+```
 
 p. Once that's done, using Koala is simple:
 
-pre.. require 'rubygems'
+```ruby
 require 'koala'
  
 # initialize a Graph API connection, for instance
 @graph = Koala::Facebook::GraphAPI.new
+```
 
 h4. Learning about Koala
 
@@ -34,6 +43,7 @@ p. Check out our different wiki pages for more information:
 * [[Rest API]]: another comprehensive Facebook API
 * [[OAuth]]: all things authentication
 * [[Realtime Updates]]: subscribing to users' changing info
+* [[Batch Requests]]: upload photos via the Graph API
 * [[Uploading Photos]]: upload photos via the Graph API
 * [[Test Users]]: creating and managing test users 
 * [[Koala on Rails]]: a few tips and tricks for using Koala in the Rails environment
