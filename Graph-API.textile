@@ -4,9 +4,19 @@ h4. Graph API: now in your browser!
 
 Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the new API.  For each example coming up, I include a link to the equivalent query.  If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  (Try your own nickname!)  Since I'm abbreviating the API results for space, I strongly encourage you to check it out.
 
+h3. Initializing 
+
+First, you need to create your Koala::Facebook::GraphAPI object that you will use to make your calls. If you want, you can also pass an access token to access private or restricted data, as explained in the "Getting Private Data" section of this page.
+
+```ruby
+@graph = Koala::Facebook::GraphAPI.new
+```
+
+_Note that you can also use the GraphAndRestAPI class, which allows all-in-one access to both the Graph and Rest API._
+
 h3. Getting public data
 
-Let's first get some data from Facebook.  To learn about an object, just use the get_object method.  For instance, you can learn about people:
+Let's get some data from Facebook.  To learn about an object, just use the get_object method.  For instance, you can learn about people:
 
 ```ruby
 # http://graph.facebook.com/koppel
