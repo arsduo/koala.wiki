@@ -119,7 +119,7 @@ For the sake of simplicity, let's assume the token we got above has the right pe
 Let's start by posting to our own walls using the put_wall_post method.
 
 ```ruby
-@graph.put_wall_post("hey, i'm learning koala")
+@graph.put_wall_post("hey, i'm learning kaola")
 # => {"id"=>"2905623_123183957698327"}
 ```
 p. Oops -- we misspelled Koala!  How embarrassing.
