@@ -4,7 +4,9 @@ That's right, you can sleep soundly tonight.
 
 The tests are written in RSpec and can be run by calling
 
-pre. bundle exec rake spec
+```bash
+bundle exec rake spec
+```
 
 from anywhere in the Koala project directory.
 
@@ -14,7 +16,9 @@ h3.  Live tests
 
 You can also run the tests live against Facebook's servers for the ultimate verification:
 
-pre. LIVE=true bundle exec rake spec
+```bash
+LIVE=true bundle exec rake spec
+```
 
 The tests will post to your wall (be forewarned) but they'll also clean up after themselves; we've run them dozens of times without leaving a trace.
 
