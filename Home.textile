@@ -6,8 +6,8 @@ Using Koala, you have complete access to all of Facebook's APIs --  the [[Graph 
 
 h4. Koala's goals
 * *Lightweight*: Koala should be as light and simple as Facebook's own new libraries, providing support for the complete API and returning simple JSON hashes.
-* *Fast*: Koala should, out of the box, be quick.  In addition to supporting the vanilla Ruby networking libraries, it natively supports Typhoeus, our preferred gem for making fast HTTP requests.  When possible, we also use Facebook's api-read servers for faster responses (as of 1.0).  Of course, that brings us to our next topic:
-* *[[Flexible|Extensions]]*: </strong>Koala should be useful to everyone, regardless of their current configuration.  (We have no dependencies beyond the JSON gem.  Koala also has a built-in mechanism for using other HTTP libraries if you prefer HTTParty or another library.)
+* *Fast*: Koala should, out of the box, be quick.  In addition to supporting the vanilla Ruby networking libraries, it natively supports Typhoeus, our preferred gem for making fast HTTP requests.  When possible, we also use Facebook's api-read servers for faster responses.  Of course, that brings us to our next topic:
+* *[[Flexible|Extensions]]*: </strong>Koala should be useful to everyone, on any system.  (We're working toward full compatibility with all versions of Ruby.  Koala also has a built-in mechanism for using other HTTP libraries if you prefer HTTParty or another library.)
 * *[[Tested|Testing]]*: Koala should have complete test coverage, so you can rely on it.  (Our complete test coverage can be run against either mocked responses or the live Facebook servers.)
 
 Also, we want Koala to be great Ruby, and to be responsive to your needs and suggestions.  Please, feel free to send us a Github message with any suggestions, feedback, or comments you have.
@@ -17,8 +17,8 @@ h4. Getting the Code
 Start by installing the gem:
 
 ```bash
-[sudo] gem install koala --pre # 1.1 release candidate
-[sudo] gem install koala # 1.0
+[sudo|rvm] gem install koala --pre # 1.1 release candidate
+[sudo|rvm] gem install koala # 1.0
 ```
 
 Or with Bundler:
