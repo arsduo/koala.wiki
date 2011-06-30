@@ -85,7 +85,7 @@ p. Now we can use @oauth to generate the URL for the authentication code.  url_f
 # => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}&scope=publish_stream"
 ```
 
-*Version 1 and above:* You can also specify a :display option to choose the form factor of the page that the user will be redirected to:
+You can also specify a :display option to choose the form factor of the page that the user will be redirected to:
 
 ```ruby
 @oauth.url_for_oauth_code(:display => "touch")
