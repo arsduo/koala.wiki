@@ -2,7 +2,7 @@ Here are some Batch Request examples taken directly from the test cases -- more 
 
 Make sure to read [[Facebook's documentation|http://developers.facebook.com/docs/api/batch/]], it's very useful.
 
-**Note:** the Batch API signature changed between 1.1rc2 and 1.1rc3 because the original implementation was not thread-safe.    Sorry and thanks for your understanding!
+**Note:** the Batch API signature changed between 1.1rc2 and 1.1rc3 because the original implementation was not thread-safe.   
 
 ```ruby
 before :each do
