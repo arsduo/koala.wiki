@@ -50,11 +50,7 @@ p. Check out our different wiki pages for more information:
 * [[Extensions]]: how you can extend Koala to work with other HTTP libraries 
 * [[HTTP Services]]: how you can configure Koala's use of Net::HTTP and Typhoeus
 * [[Testing]]: how to test Koala
-* [[Rails 3 Facebok Example Using Koala]]: Rails 3.0.7 example for using Koola
-
-h4. A note on namespaces
-
-To avoid conflict with anyone else's Facebook class or module, I've namespaced everything inside the Koala module.  I highly recommend you add 'include Koala' (or even 'include Koala::Facebook') to skip all that wordiness if your environment doesn't already have a Facebook class.
+* [[Rails 3 Facebok Example Using Koala]]: Rails 3.0.7 example for using Koala
 
 h4. History, for the historically minded
 
