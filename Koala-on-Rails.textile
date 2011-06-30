@@ -8,7 +8,8 @@ If you're using the OAuth class (or even the RealtimeUpdates class) it gets a li
 
 First we'll put a YAML file into the <code>config</code> directory:
 
-<pre> # config/facebook.yml
+```yaml
+# config/facebook.yml
 development:
   app_id: YOUR APP ID
   secret_key: YOUR SECRET
@@ -16,11 +17,12 @@ test:
   ...
 production:
   ...
-</pre>
+```
 
 Now you can add a ruby file to read the configuration file and extend Koala when Rails is initialized in the <code>config/initializers</code> directory:
 
-<pre># config/initializers/koala.rb
+```ruby
+# config/initializers/koala.rb
 # Monkey-patch in Facebook config so Koala knows to 
 # automatically use Facebook settings from here if none are given
 
@@ -43,7 +45,7 @@ Koala::Facebook::OAuth.class_eval do
 
   alias_method_chain :initialize, :default_settings 
 end
-</pre>
+```
 
 This overrides OAuth#initialize to take any number of arguments.  If OAuth.new gets zero or one parameter, we'll use our configuration file's  values, otherwise we'll initialize the OAuth object using the old initializer.
 
@@ -59,7 +61,8 @@ Koala's OAuth class allows easy verification and parsing of the cookies Facebook
 
 One way to get the cookie data is to setup a before_filter and assign a local variable to store the information:
 
-<pre># app/controller/foo_controller.rb
+```ruby
+# app/controller/foo_controller.rb
 before_filter :parse_facebook_cookies
 
 def parse_facebook_cookies
@@ -75,14 +78,15 @@ def index
   @graph = Koala::Facebook::GraphAPI.new(@access_token)
   ...
 end
-</pre>
+```
 
 Of course you can add a callback_url when creating the OAuth object, depending on how you're handling authentication.
 
 
 If you won't necessarily need the data from the Facebook cookies on every request, a method in ApplicationController is probably good enough:
 
-<pre># app/controllers/application_controller.rb
+```ruby
+# app/controllers/application_controller.rb
 def facebook_cookies
     @facebook_cookies ||= Koala::Facebook::OAuth.new(YOUR_APP_ID, YOUR_SECRET).get_user_info_from_cookie(cookies)
 end
@@ -94,7 +98,7 @@ def index
   @graph = Koala::Facebook::GraphAPI.new(@access_token)
   ...
 end
-</pre>
+```
 
 
 
@@ -108,23 +112,25 @@ OAuth supports an authentication flow based on redirects, which is outlined on t
 
 To authorize a Facebook user present them with a link to the Facebook authentication page.  With Koala this might look like:
 
-<pre># app/views/welcome.html.erb
+```erb
+<%# app/views/welcome.html.erb %>
 ...
   <%= link_to 'Login', Koala::Facebook::OAuth.new.url_for_oauth_code(:callback => oauth_redirect_url) %>
 ...
-</pre>
+```
 
 Where <code>oauth_redirect_url</code> is the URL to an action which will handle the rest of the authentication flow.
 
 Assuming <code>oauth_redirect_url</code> points to the OAuthController#redirect action, you can finish off authentication with the following bit of code:
 
-<pre># app/controllers/oauth_controller
+```ruby
+# app/controllers/oauth_controller
 def redirect
   session[:access_token] = Koala::Facebook::OAuth.new(oauth_redirect_url).get_access_token(params[:code]) if params[:code]
 
   redirect_to session[:access_token] ? success_path : failure_path
 end
-</pre>
+```
 
 This will store the access_token string in <code>session[:access_token]</code>.  Obviously, you can store this value whatever way seems fit given your application/
 
@@ -138,6 +144,6 @@ h2. Storing Facebook User IDs
 
 As you may or may not be aware, Facebook UIDs are so large that they should be stored in most databases as big ints rather than plain ints. Therefore, if you wish to store a Facebook UID in your database, your migration should be of the form:
 
-<pre>
+```ruby
 add_column :users, :facebook_id, :bigint
-</pre>
+```
