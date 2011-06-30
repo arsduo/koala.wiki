@@ -44,7 +44,7 @@ p. Check out our different wiki pages for more information:
 * [[OAuth]]: all things authentication
 * [[Realtime Updates]]: subscribing to users' changing info
 * [[Batch Requests]]: upload photos via the Graph API
-* [[Uploading Photos]]: upload photos via the Graph API
+* [[Uploading Photos and Videos]]: upload photos via the Graph API
 * [[Test Users]]: creating and managing test users 
 * [[Koala on Rails]]: a few tips and tricks for using Koala in the Rails environment
 * [[Extensions]]: how you can extend Koala to work with other HTTP libraries 
