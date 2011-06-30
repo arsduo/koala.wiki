@@ -2,21 +2,61 @@ p. Out of the box Koala supports two services to handle the HTTP requests going 
 
 p. To force Koala to use one service or another, you can run the following line before using Koala anywhere in your code:
 
-```
-Koala.http_service = NetHTTPService (or TyphoeusService)
+```ruby
+Koala.http_service = NetHTTPService # or TyphoeusService
 ```
 
 p. If you'd like to implement another HTTP service to be used with Koala, see [[Extensions]].
  
-h3. Always Using HTTPS
+p. _The Future:_ we're currently evaluating "Faraday":https://github.com/technoweenie/faraday, a modular HTTP library that would allow us to support significantly more HTTP services with less maintenance and more flexibility for you, the developer.  Stay tuned!  
 
-p. Only requests to the Facebook servers that pass an access token must use HTTPS.  If you would like to use HTTPS even for calls that do not use access tokens (like getting a person's public profile information,) you can set the <code>always_use_ssl</code> class attribute to true in both the NetHTTPService and TyphoeusService classes.
+h2. Global HTTP Options
+
+p. These options can be set on the http service, and will be applied to every request.  Unless specified, they can be used with either service.
+
+h3. :proxy 
+
+Set this to the URL of a proxy server you wish the Net::HTTP request to go through.
+```ruby
+Koala.http_service.proxy = "http://my.proxy.com"
+```
+
+h3. :timeout
+
+Sets the timeout for Typhoeus or Net::HTTP.  For the latter, we set both the open_timeout and read_timeout attributes (see [[http://www.ensta-paristech.fr/~diam/ruby/online/ruby-doc-stdlib/libdoc/net/http/rdoc/classes/Net/HTTP.html]] for more details).
+```ruby
+Koala.http_service.timeout = 10
+```
+
+h3. :always_use_ssl
+
+p. Only requests to the Facebook servers that pass an access token must use HTTPS.  If you would like to use HTTPS even for calls that do not use access tokens (like getting a person's public profile information), you can set the <code>always_use_ssl</code> class attribute to true in both the NetHTTPService and TyphoeusService classes.
 
 ```ruby
 Koala.http_service.always_use_ssl = true
 ```
 
-h2. HTTP Options
+h3. :ca_file, :ca_path (1.1rc3)
+
+__NetHTTPService only__
+p. When using Net::HTTP, you may find it necessary to specify the certificate file or path to avoid OpenSSL errors.  For more information, see http://martinottenwaelter.fr/2010/12/ruby19-and-the-ssl-error/ (thanks to Nitin Pande for his help with this).  These options can also be provided on a per-request basis.
+```ruby
+# Ubuntu
+Koala.http_service.ca_path = '/etc/ssl/certs'
+# Mac OS X 
+Koala.http_service.ca_file = '/opt/local/share/curl/curl-ca-bundle.crt'
+```
+
+h3. :verify_mode (1.1rc3)
+
+__NetHTTPService only__
+p.  When using Net::HTTP, you may want to change the default SSL verification mode (OpenSSL::SSL::VERIFY_PEER), for instance to disable verification (not recommended for production).  This option can also be provided on a per-request basis.
+
+```ruby
+Koala.http_service.verify_mode = OpenSSL::SSL::VERIFY_PEER
+```
+
+h2. Per-request HTTP Options
 
 p. All Graph and REST API methods take an optional hash of parameters that get directly forwarded to the HTTP service to be used when issuing the appropriate HTTP request.  The following is a description of all options that can be supplied.  Note that the option is supported by both the NetHTTPService and TyphoeusService unless noted otherwise.
 
@@ -67,5 +107,4 @@ Use this to pass any options directly to Typhoeus#send.
 
 h3. A Note On Typhoeus
 
-p. When trying to upload photos while using the Typhoeus HTTP service, there were problems when using older versions of Typhoeus.  If you are having problems with uploading photos in particular, try upgrading to the latest version of Typhoeus.
-
+p. When using the Typhoeus service, if you want to upload pictures or videos stored as IOs or other non-file objects, Koala will (by necessity) use the Net::HTTP service for that operation.  If you've set global options on the Typhoeus service, you'll need to also set them on Net::HTTP for this case.
