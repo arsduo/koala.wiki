@@ -5,6 +5,10 @@ Make sure to read [[Facebook's documentation|http://developers.facebook.com/docs
 **Note:** the Batch API signature changed between 1.1rc2 and 1.1rc3 because the original implementation was not thread-safe.    Sorry and thanks for your understanding!
 
 ```ruby
+before :each do
+  @api = Koala::Facebook::GraphAPI.new(my_access_token)
+end
+
 it "can get two results at once" do
   me, koppel = @api.batch do |batch_api|
     batch_api.get_object('me')
