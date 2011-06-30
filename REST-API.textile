@@ -4,16 +4,22 @@ h3. Koalas in the REST API
 
 Fortunately for all of us, Koala supports the REST API through two classes: the self-explanatory RestAPI class and the  GraphAndRestAPI class, which allows all-in-one access to the old and the new.  They can be instantiated just like the GraphAPI class:
 
-pre. @rest = Koala::Facebook::RestAPI.new(oauth_access_token)
+```ruby
+@rest = Koala::Facebook::RestAPI.new(oauth_access_token)
+```
 
 The RestAPI class provides a generic API interface named rest_call, which takes the name of a method and its arguments (very similar to the Javascript SDK's api method):
 
-pre. @rest.rest_call("stream.publish", arguments_hash)
+```ruby
+@rest.rest_call("stream.publish", arguments_hash)
+```
 
 We also provide an FQL wrapper:
 
-pre.. @rest.fql_query("select name from user where uid = 2905623")
+```ruby
+@rest.fql_query("select name from user where uid = 2905623")
 # => [{"name"=>"Alex Koppel"}]
+```
 
 p. We're going to provide additional convenience methods soon to fill out the gaps in the Graph API.  (As Graph API equivalents are provided, we'll add deprecation warnings but will not remove the convenience methods.)
 
@@ -21,13 +27,16 @@ h3.  1 + 1 =
 
 You can do some cool things when you combine the two APIs, as in this example from the <a href="http://oauth.twoalex.com/">OAuth Playground</a>:
 
-pre..  # say we only know the access token but not the user's ID
+```ruby
+# say we only know the access token but not the user's ID
 @rest = Koala::Facebook::GraphAndRestAPI.new(oauth_access_token)
 result = @rest.get_object("me")
 uid = result["id"]
 # now, get all the permissions through FQL
 permissions = @rest.fql_query("select #{all_permissions.join(",")} from permissions where uid = #{uid.to_s}")
 # => [{"read_stream"=>1, "publish_stream"=>1}]
+# of course, now you can do this in one call with the batch API
+```
 
 h3. api-read
 
