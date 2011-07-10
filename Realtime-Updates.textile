@@ -10,31 +10,32 @@ A RealtimeUpdates object can be create in one of two ways:
 
 Pass in your app ID and your applications secret:
 
-<pre>
+```ruby
 @updates = Koala::Facebook::RealtimeUpdates.new(:app_id => YOUR_APP_ID, :secret => YOUR_APP_SECRET)
-</pre>
+```
 
 Or pass in your app ID and an access token for your application 
 
-<pre>
+```ruby
 @updates = Koala::Facebook::RealtimeUpdates.new(:app_id => YOUR_APP_ID, :app_access_token => YOUR_ACCESS_TOKEN)
-</pre>
+```
+
 (The <a href="http://developers.facebook.com/docs/api#analytics">Analytics</a> section of the Graph API documentation gives an example of how to get an access token for your application using curl.)
 
 
 h3. Listing Your Current Subscriptions
 
-<pre>
+```ruby
 @updates.list_subscriptions
 # => [{"object" => "user", ...}, {"object" => "permissions"}, ...]
-</pre>
+```
 
 h3. Adding or Modifying Your Subscriptions
 
-<pre>
+```ruby
 @updates.subscribe("user", "first_name, last_name", YOUR_CALLBACK_URL, YOUR_VERIFY_TOKEN)
 # => true
-</pre>
+```
 
 Remember that before Facebook will respond to your subscription request, it will verify the given callback URL.  We'll get to how to validate your callback URL with Koala a little later.  
 
@@ -42,10 +43,10 @@ __Note:__ If your callback URL points to the same server from which you are addi
 
 h3. Deleting a subscription
 
-<pre>
+```ruby
 @updates.unsubscribe("user")
 # => true
-</pre>
+```
 
 h3. Verifying Your Callback URL
 
@@ -57,17 +58,17 @@ Koala provides the static meet_challenge method to take care of most of the deta
 
 If you know what the value of the verify_token should be, you can just pass it in directly:
 
-<pre>
+```ruby
 # Assume @params is a hash of the parameters of the request
 Koala::Facebook::RealtimeUpdates.meet_challenge(@params, YOUR_VERIFY_TOKEN)
-</pre>
+```
 
 If you sent a specially constructed value for verify_token when adding/updating your subscription (such as a hash of various values), you can pass meet_challenge a block (which takes a token as its only parameter) and meet_challenge will only verify the token if the block returns true.
 
-<pre>
+```ruby
 Koala::Facebook::RealtimeUpdates.meet_challenge(@params) do |token|
   # Your token verifying code
 end
-</pre>
+```
 
 If the token is valid, meet_challenge will return the challenge value in the given params, and if not returns false.
