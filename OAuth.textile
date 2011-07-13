@@ -2,7 +2,7 @@ Koala also includes an OAuth class, which helps with several common authenticati
 
 h3. Cookie Parsing
 
-p. In order to use OAuth -- the clean and modern way to verifying yourself to Facebook -- you have to get tokens for your users.  If you're using the Javascript library (which you should), you can get the OAuth token from the cookies it creates (see below for non-Javascript methods).  Facebook's Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
+p. In order to use OAuth -- the clean and modern way to verify yourself to Facebook -- you have to get tokens for your users.  If you're using the Javascript library (which you should), you can get the OAuth token from the cookies it creates (see below for non-Javascript methods).  Facebook's Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
 
 Let's test that.  I've taken some real-live cookies from a website my husband and I are working on, which uses Koala for cookie validation.  (I've manually added some line breaks for legibility.)
 
