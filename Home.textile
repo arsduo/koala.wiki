@@ -50,7 +50,7 @@ p. Check out our different wiki pages for more information:
 * [[Extensions]]: how you can extend Koala to work with other HTTP libraries 
 * [[HTTP Services]]: how you can configure Koala's use of Net::HTTP and Typhoeus
 * [[Testing]]: how to test Koala
-* [[Rails 3 Facebook Example Using Koala]]: Rails 3.0.7 example for using Koala
+* [[Rails 3 Facebok Example Using Koala]]: Rails 3.0.7 example for using Koala
 
 h4. History, for the historically minded
 
