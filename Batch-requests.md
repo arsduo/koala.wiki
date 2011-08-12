@@ -1,4 +1,4 @@
-Here are some Batch Request examples taken directly from the test cases -- more formal documentation coming soon!
+Here are some Batch Request examples taken directly from the test cases.  (We'll be expanding this documentation over time.)
 
 Make sure to read [[Facebook's documentation|http://developers.facebook.com/docs/api/batch/]], it's very useful.
 
@@ -10,15 +10,6 @@ end
 
 it "can get two results at once" do
   me, koppel = @api.batch do |batch_api|
-    batch_api.get_object('me')
-    batch_api.get_object('koppel')
-  end
-  me['id'].should_not be_nil
-  koppel['id'].should_not be_nil
-end
-
-it "works with GraphAndRestAPI instances" do
-  me, koppel = Koala::Facebook::GraphAndRestAPI.new(@api.access_token).batch do |batch_api|
     batch_api.get_object('me')
     batch_api.get_object('koppel')
   end
