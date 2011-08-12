@@ -3,6 +3,7 @@ One of our goals in writing Koala is to make a library anyone can use and that a
 If you need something that Koala doesn't supply out of the box, there are several ways to extend the library.
 
 h4. Changes with 1.2
+
 Originally, we implemented a homebrew set of HTTPService modules, which could be used to make requests from Typhoeus or Net::HTTP.  With 1.2, we've switched Koala over to [Faraday](https://github.com/technoweenie/faraday), a modular, Rack-like library for making HTTP requests.  This will be an entirely transparent change for most users, unless you've done development against our old HTTPService infrastructure.  If you have, or if you want to, read on for more information on how Koala works as of 1.2.
 
 h4. HTTP Libraries
