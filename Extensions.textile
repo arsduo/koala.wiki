@@ -1,67 +1,46 @@
-One of our goals in writing Koala is to make a library anyone can use.  In particular, we didn't want to tie the library to a particular mechanism for making network requests to Facebook.  Typhoeus may be our library of choice, but Koala doesn't really care if you'd rather use Curb or HTTParty or just plain old Net::HTTP.
+One of our goals in writing Koala is to make a library anyone can use and that anyone can extend.  In particular, we didn't want to tie the library to a particular mechanism for making network requests to Facebook, and we wanted to make it easy to hook into Koala to meet your specific needs.
 
-Using Koala with another HTTP library is simple -- just write a really quick module defining one class-level method called make_request:
+If you need something that Koala doesn't supply out of the box, there are several ways to extend the library.
+
+h4. Changes with 1.2
+Originally, we implemented a homebrew set of HTTPService modules, which could be used to make requests from Typhoeus or Net::HTTP.  With 1.2, we've switched Koala over to [Faraday](https://github.com/technoweenie/faraday), a modular, Rack-like library for making HTTP requests.  This will be an entirely transparent change for most users, unless you've done development against our old HTTPService infrastructure.  If you have, or if you want to, read on for more information on how Koala works as of 1.2.
+
+h4. HTTP Libraries
+
+With Koala (1.2beta and beyond), you can use any of the HTTP libraries Faraday supports out of the box; if your preferred library isn't supported yet, you can also write your own adapter.  The [Typhoeus module](https://github.com/technoweenie/faraday/blob/master/lib/faraday/adapter/typhoeus.rb) is a good example of how Faraday adapters are structured.  
+
+To change the HTTP library Koala/Faraday uses, just define Faraday.default_adapter somewhere in your code:
 
 ```ruby
-module MyHTTPService
-  # this provides basic shared functionality
-  include Koala::HTTPService 
+Faraday.default_adapter = :typhoeus
+Faraday.default_adapter = :your_library
+```
 
+h4. Hooking into Koala's requests 
+
+If you want to hook into Koala's request-making process, there are two ways to do it -- wrapping the make_request method or writing a Faraday middleware.
+
+h5. make_request
+
+Koala channels all requests through the Koala.make_request method, which then (after 1.2beta) calls Koala::HTTPService.make_request.  If you want to implement request logging, add more sophisticated timeout handling, analyze request parameters or results, etc., the easiest way is to subclass HTTPService and override the make_request method:
+ 
+```ruby
+module MyHTTPService < Koala::HTTPService
   def self.make_request(path, args, verb, options = {})
+    before_stuff
     # make the request
+    result = super
     # return the body of the result as a Koala::Response object
-    Koala::Response.new(http_status, response_body, header_hash)
+    after_stuff
+    result
    end
 end
+
+Koala.http_service = MyHTTPService
 ```
 
-p. When Koala is loaded, it checks to see if Typhoeus is installed; if not, it silently falls back to Net::HTTP for requests.  To use your module instead, just call
+Simple!  
 
-```ruby
-Koala.http_service = YourModule
-```
+h5. Faraday middlware
 
-The http_service= method will include your module, overwriting the existing make_request method.  (You can check out lib/http_services.rb to see how the built-in HTTP modules are designed.)
-
-For consistency, your module should ideally support the following:
-* Uploading photos: as of 1.0 beta, Koala supports photo and file uploads.  If you don't want to implement photo-sharing, you can call back to the basic Net::HTTP implementation (for sample code, see the Typhoeus module "in this revision":https://github.com/arsduo/koala/blob/6cbb2f4f2002e7c811643c59a1508941821d09a7/lib/koala/http_services.rb)
-* SSL: for speed, Koala's built-in moduels make public requests (e.g. ones without access tokens) using http, not https.  If your module does the same, it should recognize the @always_use_ssl accessor (provided by Koala::HTTPService) or options[:use_ssl] to set SSL for all requests or an individual request, respectively.
-
-Voila!  You're done.
-
-h3. How it works
-
-All the methods in the API classes are ultimately wrappers for a method named api, which makes a request and parses the response.  In everyday life you probably won't need to access the api method directly, but it's important to know in case you want to extend Koala to use a different HTTP library.
-
-```ruby
-def api(path, args = {}, verb = "get", options = {}, &error_checking_block)
-  # ...other code...
-  # make the request via the provided service
-  result = Koala.make_request(path, args, verb, options)
-
-  # ...other code...
-
-  # now return the desired information
-  if options[:http_component]
-    result.send(options[:http_component])
-  else
-    result.body
-  end
-end
-```
-
-p. There's a lot of interesting stuff going on in that method, but what you really need to remember when writing an HTTP service module is that it offer a make_request method with the above signature and return a Koala::Response instance.
-
-h3. Other Ideas
-
-h5. Request logging and the like
-
-You can also use the same mechanism to implement request logging.  Just stick some logging inside the make_request method -- you can even call super to actually send the request.  You can track what calls are made, how long they take, whatever you find useful.
-
-h5. Timeouts
-
-Whether you're using timeout.rb or SystemTimer, you can easily wrap the make_request method to achieve your desired timeout behavior.
-
-h5. Koala inside other libraries
-
-Since Koala just implements a basic wrapper for the Graph API, there's no reason Koala couldn't be used inside any other systems, including other Facebook libraries that provide higher-level data encapsulation and convenience methods.  Just sayin'.
+If you want to reuse your code in other places (your own Faraday requests, the Twitter gem, etc.), writing Faraday middleware is the way to go.  Writing middleware is more complicated than wrapping the HTTPService, but potentially more powerful.  To get a sense of how Faraday middleware works, check out the [JSON middlware](https://github.com/technoweenie/faraday/blob/master/lib/faraday/request/json.rb) as an example.  (At some point we'll add some examples here.)
