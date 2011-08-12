@@ -2,11 +2,10 @@ Here are some Batch Request examples taken directly from the test cases -- more 
 
 Make sure to read [[Facebook's documentation|http://developers.facebook.com/docs/api/batch/]], it's very useful.
 
-**Note:** the Batch API signature changed between 1.1rc2 and 1.1rc3 because the original implementation was not thread-safe.   
-
 ```ruby
 before :each do
-  @api = Koala::Facebook::GraphAPI.new(my_access_token)
+  @api = Koala::Facebook::GraphAPI.new(my_access_token) # pre-1.2beta
+  @api = Koala::Facebook::API.new(my_access_token) # 1.2beta and beyond
 end
 
 it "can get two results at once" do
