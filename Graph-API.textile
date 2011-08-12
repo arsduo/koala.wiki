@@ -1,15 +1,22 @@
 The Graph API is the core of Facebook's new interface.  Let's play with it.
 
+h4. API Changes in 1.2beta 
+
+With Koala 1.2beta, we're consolidating all the API classes into Koala::Facebook::API.  The GraphAndRestAPI class proved it's easy to provide access to both the Graph and REST APIs in a single class, so there's no reason to provide three classes when one would do.  Don't worry -- this is a *non-breaking* change -- the old GraphAPI, RestAPI, and GraphAndRestAPI classes are all aliased to API (with a deprecation warning).
+
 h4. Graph API: now in your browser!
 
-Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the new API.  For each example coming up, I include a link to the equivalent query.  If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  (Try your own nickname!)  Since I'm abbreviating the API results for space, I strongly encourage you to check it out.
+Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the new API.  Facebook has released a [Graph API Explorer](http://developers.facebook.com/tools/explorer/), which lets you get an access token and explore the Graph easily.  You can also make requests directly in your browser; for each example coming up, I include a link to the equivalent query.  (If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  Try your own nickname!)  
+
+Since I'm abbreviating the API results for space, I strongly encourage you to check it out.
 
 h3. Initializing 
 
-First, you need to create your Koala::Facebook::GraphAPI object that you will use to make your calls. If you want, you can also pass an access token to access private or restricted data, as explained in the "Getting Private Data" section of this page.
+First, you need to create your API object that you will use to make your calls. If you want, you can also pass an access token to access private or restricted data, as explained in the "Getting Private Data" section of this page.
 
 ```ruby
-@graph = Koala::Facebook::GraphAPI.new
+@graph = Koala::Facebook::GraphAPI.new # pre 1.2beta
+@graph = Koala::Facebook::API.new # 1.2beta and beyond
 ```
 
 _Note that you can also use the GraphAndRestAPI class, which allows all-in-one access to both the Graph and Rest API._
@@ -85,14 +92,15 @@ Public data's cool, but it's often not enough.  You want to know who your users 
 
 ```ruby
 @graph.get_connections("koppel", "likes")
-# => Koala::Facebook::GraphAPIError: An access token is required to request this resource.
+# => Koala::Facebook::APIError: An access token is required to request this resource.
 ```
 
 p. We'll go over getting an access token <a href="#koalaOAuth">in a moment</a>.  For now, head over to <a href="http://graph.facebook.com" target="_blank">http://graph.facebook.com</a> -- Facebook's Graph API developer site has a bunch of links, any of which will provide you with an access token.  Copy that from the URL, and check out what you can do now:
 
 ```ruby
 # first, initialize a Graph API with your token
-@graph = Koala::Facebook::GraphAPI.new(your_oauth_token)
+@graph = Koala::Facebook::GraphAPI.new(your_oauth_token) # pre 1.2beta
+@graph = Koala::Facebook::API.new(your_oauth_token) # 1.2beta and beyond
  
 # now, try that query again
 # http://graph.facebook.com/koppel/likes?access_token=#{your_oauth_token}
@@ -176,7 +184,7 @@ h3. Retrieving Pages of Results
 
 __Thanks to [[jagthedrummer|http://github.com/jagthedrummer]] for this contribution!__
 
-When fetching data from Facebook that returns a list of results (i.e. using GraphAPI#get_connections or GraphAPI#search) Facebook returns a limited number of results per request.  To help make paging through these results easier, Koala returns a GraphCollection object, a subclass of Array, that includes a few methods to ease getting the next and previous pages of results.
+When fetching data from Facebook that returns a list of results (i.e. using API#get_connections or API#search) Facebook returns a limited number of results per request.  To help make paging through these results easier, Koala returns a GraphCollection object, a subclass of Array, that includes a few methods to ease getting the next and previous pages of results.
 
 ```ruby
 @result = @graph.get_connections('me', 'feed')
@@ -201,9 +209,9 @@ To get the next (or previous) page of results, use the next_page (or previous_pa
 
 h4. Paging Across Multiple (User) Requests
 
-While paging through results is fun, most of the time you'll want to fetch the next page of results only when requested by the user.  The next_page_params and previous_page_params methods in conjunction with GraphAPI#get_page method makes this a snap.
+While paging through results is fun, most of the time you'll want to fetch the next page of results only when requested by the user.  The next_page_params and previous_page_params methods in conjunction with API#get_page method makes this a snap.
 
-GraphAPI#next_page_params returns an array with two entries describing the GraphAPI URL to fetch the next page of results: the path and a hash of parameters.
+API#next_page_params returns an array with two entries describing the API URL to fetch the next page of results: the path and a hash of parameters.
 
 ```ruby
 @results.next_page_params
@@ -211,7 +219,7 @@ GraphAPI#next_page_params returns an array with two entries describing the Graph
 ```
 
 
-Using the result of next_page_params as the single argument to GraphAPI#get_page you can retrieve the next page of your results.
+Using the result of next_page_params as the single argument to API#get_page you can retrieve the next page of your results.
 
 Here's an example using Rails:
 
@@ -233,7 +241,7 @@ end
 <%= link_to 'Next', url_for(:page => @results.next_page_params) %>
 ```
 
-Notice that GraphAPI#get_connections only needs to be called once, when you fetch the first page of results.  By using next_page_params to populate the "page" URL parameter, you can use params[:page] as a single parameter to GraphAPI#get_page to get the next set of results (as above).
+Notice that API#get_connections only needs to be called once, when you fetch the first page of results.  By using next_page_params to populate the "page" URL parameter, you can use params[:page] as a single parameter to API#get_page to get the next set of results (as above).
 
 This example takes advantage of how Rails serializes an array as URL parameters (and how Rails interprets URL parameters when handling requests.)  Even without this functionality, however, creating appropriate parameters to use from next_page_params should be fairly straight forward.
 
@@ -241,13 +249,14 @@ h3. Being a Page
 
 Sometimes, a Facebook user isn't just a Facebook user, she's a Page.  The Graph API makes it straightforward to act for a Page a user manages.
 
-First, get the user to grant your app the manage_pages permission. Then, you can get the Page's access token, and use that to create a new GraphAPI object:
+First, get the user to grant your app the manage_pages permission. Then, you can get the Page's access token, and use that to create a new API object:
 
 ```ruby
 @mock_controller_class
 pages = @user_graph.get_connections(user_id, "accounts")
 # => [{"name"=>"pageName", "id"=>"pageID", "access_token"=>"PageToken"}, ...other pages...]
-@page_graph = Koala::Facebook::GraphAPI.new(pages.first["access_token"])
+@page_graph = Koala::Facebook::GraphAPI.new(pages.first["access_token"]) # pre 1.2beta
+@page_graph = Koala::Facebook::API.new(pages.first["access_token"]) # 1.2beta and beyond
 # you can now use @page_graph to do things on behalf of the page
 @user_graph.put_object('some-profile-id', 'feed', :message => 'This is posted as the user')
 @page_graph.put_object('some-profile-id', 'feed', :message => 'This is posted as the page')
@@ -260,7 +269,8 @@ pages = @user_graph.get_connections(user_id, "accounts")
 Note that since [[the 16th of July 2011|http://developers.facebook.com/blog/post/524/]] you can fetch the page access token by calling directly the page as such:
 
 ```ruby
-graph = Koala::Facebook::GraphAPI.new("access_token_with_manage_page")
+graph = Koala::Facebook::GraphAPI.new("access_token_with_manage_page") # pre 1.2beta
+graph = Koala::Facebook::API.new("access_token_with_manage_page") # 1.2beta and beyond
 page_token = graph.get_object("page_id", :fields => "access_token")["access_token"]
 ```
 
