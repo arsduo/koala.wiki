@@ -30,8 +30,7 @@ We also provide FQL query and multiquery wrappers:
  :query1 => "select first_name from user where uid = 2905623",
  :query2 => "select first_name from user where uid = 2901279"
 )
-# => {"query1" => [{"first_name" => "Alex"}], 
-      "query2" => [{"first_name" => "Luke"}]}
+# => {"query1" => [{"first_name" => "Alex"}], "query2" => [{"first_name" => "Luke"}]}
 ```
 
 p. We're going to provide additional convenience methods soon to fill out the gaps in the Graph API.  (As Graph API equivalents are provided, we'll add deprecation warnings but will not remove the convenience methods.)
@@ -42,7 +41,7 @@ You can do some cool things when you combine the two APIs, as in this example fr
 
 ```ruby
 # say we only know the access token but not the user's ID
-@rest = Koala::Facebook::GraphAndRestAPI.new(oauth_access_token) # pre 1.2beta
+@rest = Koala::Facebook::GraphAndRestAPI.new(oauth_access_token) # pre-1.2beta
 @rest = Koala::Facebook::API.new(oauth_access_token) # 1.2beta and beyond
 result = @rest.get_object("me")
 uid = result["id"]
