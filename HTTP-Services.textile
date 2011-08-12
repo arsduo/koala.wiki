@@ -1,3 +1,103 @@
+h2. Koala 1.2beta and later
+
+p. For 1.1 and earlier, see below.
+
+p. Koala uses "Faraday":http://github.com/technoweenie/faraday to make requests to Facebook.  Faraday is a modular framework, patterned on Rack, which makes it easy to control and customize how Ruby makes HTTP requests; Koala, in turn, allows you to take advantage of Faraday's configuration options to tailor requests to your needs.
+
+p. If you'd like further customize how Koala handles requests, see [[Extensions]].
+ 
+h2. Global HTTP Options
+
+p. These options can be set on Koala.http_service (which outside of mock testing points to Koala::HTTPService), and will be applied to every request. 
+
+h3. :faraday_middleware
+
+p. With Faraday, you can build a stack of handlers that can massage, prepare, and process HTTP requests.  You do this by passing a block to Faraday.new, building up your middleware stack.  By default, Koala uses the following stack:
+
+```ruby
+DEFAULT_MIDDLEWARE = Proc.new do |builder|
+  builder.request :multipart
+  builder.request :url_encoded
+  builder.adapter Faraday.default_adapter
+end
+```
+
+This stack, by default, has three parts: 
+* multipart: detects if you're uploading files, and if so turns the request into a properly formatted multipart post
+* url_encoded: properly convert request params to "www-form-urlencoded"
+* default_adapter: uses whichever HTTP library you define as the default to make the request (:typheous, :net_http, ":etc":https://github.com/technoweenie/faraday/tree/master/lib/faraday/adapter)
+
+If you simply want to use a specific HTTP library, you can specify that in your application initialization, and Koala will automatically use it:
+
+```ruby
+Faraday.default_adapter = :typhoeus
+```
+
+If, on the other hand, you want to set up a custom middleware stack, you can provide a custom block:
+
+```ruby
+Koala.http_service.faraday_middleware = Proc.new do |builder|
+  builder.request :json
+  builder.response :my_logging_middleware
+
+  # remember: the default middleware and an adapter are necessary for Koala to work properly!
+  builder.request :multipart
+  builder.request :url_encoded
+  builder.adapter Faraday.default_adapter
+end
+```
+
+Koala will then use that when creating Faraday connections.
+
+h3. :faraday_options
+
+You can specify http_options with every request, which let you control such things as SSL certificate configuration, proxies and timeouts, whether to use Facebook's beta tier, etc.  Most of the time, these are settings that you want used every time, and so you can set them at a global level.  (This consolidates and replaces the various settings -- :proxy, :timeout, etc. -- previously available in Koala.)
+
+The setting hash you provide with Koala.http_service.faraday_options will be used with every request.  Any options passed to an individual request will take precedence over global settings.
+
+```ruby
+Koala.http_service.faraday_options = {
+  :beta => true,
+  :ssl => {
+    :ca_file => file,
+    :verify => true
+  }
+  # etc
+}
+```
+
+See the next section for available options.
+
+h3. HTTP Options for Koala
+
+All options can be used either per-request or globally.
+
+h3. :beta
+
+If set to true, the request is sent to the <a href="http://developers.facebook.com/blog/post/438/" target="_blank">beta version</a> of whichever API (Graph or REST) that you are using.  Useful for ensuring your application won't break as changes are released.
+```ruby
+# Sends a request to http://beta.graph.facebook.com 
+@graph.get_object('me', {}, {:beta => true})
+```
+
+h3. :use_ssl
+
+If set to true, Koala will make all requests or an individual request (depending on where it's set) via SSL, regardless of the type of request.  (By default, requests without access tokens are done over http, and those with tokens are done over https -- though Facebook is moving toward requiring SSL and tokens for all requests.)
+
+```ruby
+# Sends a request to https://graph.facebook.com 
+@graph.get_object('me', {}, {:use_ssl => true})
+```
+
+h3. SSL, proxy, timeout, and other options
+
+p. Various HTTP For additional options will be available for your HTTP library of choice.  Check out the "implementation of the relevant adapter":https://github.com/technoweenie/faraday/tree/master/lib/faraday/adapter for more details; for SSL configuration, see also "this Faraday wiki page":https://github.com/technoweenie/faraday/wiki/Setting-up-SSL-certificates.
+
+p. If you were using the various HTTP options provided in Koala 1.1 and earlier, please look below for migration information (coming soon).
+ 
+
+h2. Koala 1.1 and earlier
+
 p. Out of the box Koala supports two services to handle the HTTP requests going to and from Facebook's servers: Net::HTTP and <a href="https://github.com/pauldix/typhoeus" target="_blank">Typhoeus</a>.  Both of these services are defined in lib/http_services.rb.  By default, Koala will try use Typhoeus.  If it is not installed or just not available, Koala will use the Net::HTTP-based service instead.
 
 p. To force Koala to use one service or another, you can run the following line before using Koala anywhere in your code:
@@ -8,8 +108,6 @@ Koala.http_service = NetHTTPService # or TyphoeusService
 
 p. If you'd like to implement another HTTP service to be used with Koala, see [[Extensions]].
  
-p. _The Future:_ we're currently evaluating "Faraday":https://github.com/technoweenie/faraday, a modular HTTP library that would allow us to support significantly more HTTP services with less maintenance and more flexibility for you, the developer.  Stay tuned!  
-
 h2. Global HTTP Options
 
 p. These options can be set on the http service, and will be applied to every request.  Unless specified, they can be used with either service.
