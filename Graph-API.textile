@@ -258,13 +258,12 @@ page_info = @user_graph.get_object(page, :fields => "access_token") # pre 1.2bet
 page_token = @user_graph.get_page_access_token(page_id) # 1.2beta and beyond
 # => access_token
 # (if you don't get access_token, you're missing the manage_pages permission)
-
 @page_graph = Koala::Facebook::GraphAPI.new(page_token) # pre 1.2beta
 @page_graph = Koala::Facebook::API.new(page_token) # 1.2beta and beyond
+
 # you can now use @page_graph to do things on behalf of the page
 @user_graph.put_object('some-profile-id', 'feed', :message => 'This is posted as the user')
 @page_graph.put_object('some-profile-id', 'feed', :message => 'This is posted as the page')
-
 # you can also get a list of the user's pages and associated access tokens
 # through the accounts connection (if you have manage_pages)
 pages = @user_graph.get_connections(user_id, "accounts")
