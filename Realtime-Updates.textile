@@ -6,21 +6,19 @@ h3. RealtimeUpdates Class
 
 Koala supports real-time updates with the RealtimeUpdates class, which contains everything you need to add, update, read and delete your subscriptions to real-time updates.
 
-A RealtimeUpdates object can be create in one of two ways:
-
-Pass in your app ID and your applications secret:
+A RealtimeUpdates object can be create in one of two ways.  Either pass in your app ID and your applications secret:
 
 ```ruby
 @updates = Koala::Facebook::RealtimeUpdates.new(:app_id => YOUR_APP_ID, :secret => YOUR_APP_SECRET)
 ```
 
-Or pass in your app ID and an access token for your application 
+Or pass in your app ID and an access token for your application:
 
 ```ruby
 @updates = Koala::Facebook::RealtimeUpdates.new(:app_id => YOUR_APP_ID, :app_access_token => YOUR_ACCESS_TOKEN)
 ```
 
-(The <a href="http://developers.facebook.com/docs/api#analytics">Analytics</a> section of the Graph API documentation gives an example of how to get an access token for your application using curl.)
+(Check out the [[OAuth]] documentation for more information on getting an app's access token.)
 
 
 h3. Listing Your Current Subscriptions
