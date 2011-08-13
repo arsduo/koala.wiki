@@ -27,7 +27,7 @@ p. The first thing you'll probably do is to create a test user.  #create takes t
 => {"login_url"=>"https://www.facebook.com/platform/test_account_login.php?user_id=#{id}&n=#{value}", "id"=>#{id}, "access_token"=>#{token}}
 ```
 
-p. Side note: Facebook doesn't seem to have a method to update permissions or installed status on an existing user.  If you need to a different configuration, you need to delete the user and create a new one.
+p. Side note: Facebook doesn't have a method to update permissions or installed status on an existing user, though you can update name and password.  If you need to a different configuration, you need to delete the user and create a new one.
 
 p. Once you've started using the API, you may want to go back and see which test users are installed.  (This is particularly important, since each application can only have 50 test users at a time.)
 
@@ -62,6 +62,16 @@ p. Sometimes, it may be convenient to use the same test users that you've alread
 other_app_access_token = @other_oauth.get_app_access_token
 @test_users.create(true, "read_stream", {"uid" => id1, "owner_access_uid" => other_app_access_token})
 ```
+
+p. You can also update test user attributes (as of this writing, only name and password):
+
+```ruby
+# available with 1.2beta
+@test_users.update(user1, {:name => "new name", :password => "newpassword"})
+# note that changing the password invalidates the access token
+# you can get a new one through .list
+```
+
 
 h4. Networks
 
