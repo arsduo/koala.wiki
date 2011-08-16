@@ -119,6 +119,8 @@ Set this to the URL of a proxy server you wish the Net::HTTP request to go throu
 Koala.http_service.proxy = "http://my.proxy.com"
 ```
 
+_Migration to 1.2:_ use Koala::HTTPService.faraday_options[:proxy].  (The old syntax will be supported with a deprecation warning.)
+
 h3. :timeout
 
 Sets the timeout for Typhoeus or Net::HTTP.  For the latter, we set both the open_timeout and read_timeout attributes (see [[http://www.ensta-paristech.fr/~diam/ruby/online/ruby-doc-stdlib/libdoc/net/http/rdoc/classes/Net/HTTP.html]] for more details).
@@ -138,16 +140,17 @@ Koala.http_service.always_use_ssl = true
 
 _Migration to 1.2:_ use Koala::HTTPService.faraday_options[:use_ssl].  (The old syntax will be supported with a deprecation warning.)
 
-h3. :ca_file, :ca_path (1.1rc3)
+h3. :ca_file, :ca_path
 
-__NetHTTPService only__
-p. When using Net::HTTP, you may find it necessary to specify the certificate file or path to avoid OpenSSL errors.  For more information, see http://martinottenwaelter.fr/2010/12/ruby19-and-the-ssl-error/ (thanks to Nitin Pande for his help with this).  These options can also be provided on a per-request basis.
+p. You may find it necessary to specify the certificate file or path to avoid OpenSSL errors.  For more information, see http://martinottenwaelter.fr/2010/12/ruby19-and-the-ssl-error/ (thanks to Nitin Pande for his help with this).  These options can also be provided on a per-request basis.
 ```ruby
 # Ubuntu
 Koala.http_service.ca_path = '/etc/ssl/certs'
 # Mac OS X 
 Koala.http_service.ca_file = '/opt/local/share/curl/curl-ca-bundle.crt'
 ```
+
+_Migration to 1.2:_ use Koala::HTTPService.faraday_options[:ssl] = {:ca_file => file, :ca_path => y}.  (The old syntax will be supported with a deprecation warning.)
 
 h3. :verify_mode (1.1rc3)
 
@@ -157,6 +160,8 @@ p.  When using Net::HTTP, you may want to change the default SSL verification mo
 ```ruby
 Koala.http_service.verify_mode = OpenSSL::SSL::VERIFY_PEER
 ```
+
+_Migration to 1.2:_ use Koala::HTTPService.faraday_options[:ssl] = {:verify_mode => mode}.  (The old syntax will be supported with a deprecation warning.)
 
 h2. Per-request HTTP Options
 
@@ -170,6 +175,8 @@ If set to true, the request is sent to the <a href="http://developers.facebook.c
 @graph.get_object('me', {}, {:beta => true})
 ```
 
+_Migration to 1.2:_ no change.  This option can be passed on a per-request basis exactly as before.
+
 h3. :use_ssl
 
 If set to true, uses SSL for this particular request, regardless of the type of request.  (By default, requests without access tokens are done over http, and those with tokens are done over https.)
@@ -177,6 +184,8 @@ If set to true, uses SSL for this particular request, regardless of the type of 
 # Sends a request to https://graph.facebook.com 
 @graph.get_object('me', {}, {:use_ssl => true})
 ```
+
+_Migration to 1.2:_ no change.  This option can be passed on a per-request basis exactly as before.
 
 h3. :proxy 
 
@@ -187,6 +196,8 @@ Set this to the URL of a proxy server you wish the Net::HTTP request to go throu
 @graph.get_object('me', {}, {:proxy => "http://my.proxy.com"})
 ```
 
+_Migration to 1.2:_ no change.  This option can be passed on a per-request basis exactly as before.
+
 h3. :timeout
 
 __NetHTTPService only__
@@ -195,6 +206,8 @@ Sets the Net::HTTP open_timeout and read_timeout attributes to the given value (
 # Sets the Net::HTTP read_timeout and open_timeout to 10 seconds
 @graph.get_object('me', {}, {:timeout => 10})
 ```
+
+_Migration path:_ no change.  This option can be passed on a per-request basis exactly as before.  (Note that you can now specify open_timeout separately if desired.)
 
 h3. :typhoeus_options
 
@@ -205,8 +218,18 @@ Use this to pass any options directly to Typhoeus#send.
 @graph.get_object('me', {}, {:typhoeus_options => typh_options})
 ```
 
+_Migration path:_ include any options for Typhoeus directly in your http_options hash.  (The old syntax will be supported with a deprecation warning.)
+
+h3. :ca_file, :ca_path, :verify_mode
+
+See descriptions above for these keys.
+
+_Migration path:_ include these options in your http_options hash as :ssl => {:ca_file => file, :ca_path => path, :verify_mode => mode}.  (The old syntax will be supported with a deprecation warning.)
+
 ----
 
 h3. A Note On Typhoeus
 
 p. When using the Typhoeus service, if you want to upload pictures or videos stored as IOs or other non-file objects, Koala will (by necessity) use the Net::HTTP service for that operation.  If you've set global options on the Typhoeus service, you'll need to also set them on Net::HTTP for this case.
+
+p. This behavior is _pre-1.2beta only_!  Now that Facebook allows you to upload photos by providing a URL, the primary use case for this mechanism (uploading to Facebook from an IO pointing to a remote file) is no longer relevant.  Koala will no longer automatically support such uploads.  (You can, however, manage them by changing faraday_middleware to use Net::HTTP before making such requests.)
