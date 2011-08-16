@@ -1,6 +1,6 @@
 h2. Koala 1.2beta and later
 
-p. For 1.1 and earlier, see below.
+p. For 1.1 and earlier (including migration paths to 1.2beta options), see below.
 
 p. Koala uses "Faraday":http://github.com/technoweenie/faraday to make requests to Facebook.  Faraday is a modular framework, patterned on Rack, which makes it easy to control and customize how Ruby makes HTTP requests; Koala, in turn, allows you to take advantage of Faraday's configuration options to tailor requests to your needs.
 
@@ -126,6 +126,8 @@ Sets the timeout for Typhoeus or Net::HTTP.  For the latter, we set both the ope
 Koala.http_service.timeout = 10
 ```
 
+_Migration path:_ use Koala::HTTPService.faraday_options[:timeout].  You can now set :open_timeout (connect_timeout for Typhoeus) if you want to control the two values separately.  (The old syntax will be supported with a deprecation warning.)
+
 h3. :always_use_ssl
 
 p. Only requests to the Facebook servers that pass an access token must use HTTPS.  If you would like to use HTTPS even for calls that do not use access tokens (like getting a person's public profile information), you can set the <code>always_use_ssl</code> class attribute to true in both the NetHTTPService and TyphoeusService classes.
@@ -133,6 +135,8 @@ p. Only requests to the Facebook servers that pass an access token must use HTTP
 ```ruby
 Koala.http_service.always_use_ssl = true
 ```
+
+_Migration to 1.2:_ use Koala::HTTPService.faraday_options[:use_ssl].  (The old syntax will be supported with a deprecation warning.)
 
 h3. :ca_file, :ca_path (1.1rc3)
 
