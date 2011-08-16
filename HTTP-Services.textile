@@ -152,9 +152,9 @@ Koala.http_service.ca_file = '/opt/local/share/curl/curl-ca-bundle.crt'
 
 _Migration to 1.2:_ use Koala::HTTPService.faraday_options[:ssl] = {:ca_file => file, :ca_path => y}.  (The old syntax will be supported with a deprecation warning.)
 
-h3. :verify_mode (1.1rc3)
+h3. :verify_mode
 
-__NetHTTPService only__
+__Net::HTTP only__
 p.  When using Net::HTTP, you may want to change the default SSL verification mode (OpenSSL::SSL::VERIFY_PEER), for instance to disable verification (not recommended for production).  This option can also be provided on a per-request basis.
 
 ```ruby
@@ -165,7 +165,7 @@ _Migration to 1.2:_ use Koala::HTTPService.faraday_options[:ssl] = {:verify_mode
 
 h2. Per-request HTTP Options
 
-p. All Graph and REST API methods take an optional hash of parameters that get directly forwarded to the HTTP service to be used when issuing the appropriate HTTP request.  The following is a description of all options that can be supplied.  Note that the option is supported by both the NetHTTPService and TyphoeusService unless noted otherwise.
+p. All Graph and REST API methods take an optional hash of parameters that get directly forwarded to the HTTP service to be used when issuing the appropriate HTTP request.  The following is a description of all options that can be supplied.  Note that the option is supported by both the NetHTTPService and TyphoeusService (pre-1.2beta) unless noted otherwise.
 
 h3. :beta
 
