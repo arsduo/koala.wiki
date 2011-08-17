@@ -17,13 +17,13 @@ h4. Getting the Code
 Start by installing the gem:
 
 ```bash
-[sudo|rvm] gem install koala --pre # 1.2 beta, coming 8/15
+[sudo|rvm] gem install koala --pre # 1.2 beta, coming 8/17
 [sudo|rvm] gem install koala # 1.1
 ```
 
 Or with Bundler:
 ```ruby
-gem "koala", "~> 1.2.0beta" # 1.2 beta, coming 8/15
+gem "koala", "~> 1.2.0beta" # 1.2 beta, coming 8/17
 gem "koala" # 1.1
 ```
 
