@@ -106,7 +106,7 @@ p. To force Koala to use one service or another, you can run the following line 
 Koala.http_service = NetHTTPService # or TyphoeusService
 ```
 
-p. If you'd like to implement another HTTP service to be used with Koala, see [[Extensions]].
+p. _Migration to 1.2:_ set Faraday.default_adapter as described above.  In 1.2beta1 and later, setting Koala.http_service = NetHTTPService or TyphoeusService sets the default adapter automatically (be aware: *this will affect other gems using Faraday as well*).
  
 h2. Global HTTP Options
 
