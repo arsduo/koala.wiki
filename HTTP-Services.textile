@@ -142,7 +142,7 @@ _Migration to 1.2:_ use Koala::HTTPService.faraday_options[:use_ssl].  (The old 
 
 h3. :ca_file, :ca_path
 
-p. You may find it necessary to specify the certificate file or path to avoid OpenSSL errors.  For more information, see http://martinottenwaelter.fr/2010/12/ruby19-and-the-ssl-error/ (thanks to Nitin Pande for his help with this).  These options can also be provided on a per-request basis.
+p. You may find it necessary to specify the certificate file or path to avoid OpenSSL errors.  For more information, see "this blog entry":http://martinottenwaelter.fr/2010/12/ruby19-and-the-ssl-error/ (thanks to Nitin Pande for his help with this).  These options can also be provided on a per-request basis.
 ```ruby
 # Ubuntu
 Koala.http_service.ca_path = '/etc/ssl/certs'
