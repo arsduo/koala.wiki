@@ -276,4 +276,4 @@ pages = @user_graph.get_connections(user_id, "accounts")
 
 h4. If the Graph API returns false
 
-p. In some cases -- for instance, if the user has opted out of the Facebook Platform entirely -- your Graph API calls may return false instead of the expected object.   It's rare, but it does happen -- something to keep in mind as you develop.  See http://forum.developers.facebook.net/viewtopic.php?id=61050.
+p. In some cases -- for instance, if the user has opted out of the Facebook Platform entirely -- your Graph API calls may return false instead of the expected object.   It's rare, but it does happen -- something to keep in mind as you develop.  See "http://forum.developers.facebook.net/viewtopic.php?id=61050":http://forum.developers.facebook.net/viewtopic.php?id=61050.
