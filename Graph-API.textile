@@ -6,7 +6,7 @@ With Koala 1.2beta, we're consolidating all the API classes into Koala::Facebook
 
 h4. Graph API: now in your browser!
 
-Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the new API.  Facebook has released a [Graph API Explorer](http://developers.facebook.com/tools/explorer/), which lets you get an access token and explore the Graph easily.  You can also make requests directly in your browser; for each example coming up, I include a link to the equivalent query.  (If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  Try your own nickname!)  
+Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the new API.  Facebook has released a "Graph API Explorer":http://developers.facebook.com/tools/explorer/, which lets you get an access token and explore the Graph easily.  You can also make requests directly in your browser; for each example coming up, I include a link to the equivalent query.  (If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  Try your own nickname!)  
 
 Since I'm abbreviating the API results for space, I strongly encourage you to check it out.
 
