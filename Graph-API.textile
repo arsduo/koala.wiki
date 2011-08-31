@@ -146,6 +146,8 @@ You can also write to other people's walls.  For instance, I'll send a link to a
 => {"id"=>"83901496_520908898070"}
 ```
 
+p. _Side note:_ put_wall_post posts to user/feeds, which doesn't include a Share button.  To get one when posting a link, you can use put_connections(user, "links", hash_of_details).
+
 p. Speaking of family, Mother's Day was coming up when I wrote this.  Let's go back to that earlier post about the Mother's Day app my company just released, and like it.
 
 ```ruby
