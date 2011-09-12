@@ -286,7 +286,7 @@ p. Koala's put_wall_post posts to user/feeds (reflecting the design of Facebook 
 
 h4. Posting unencoded text
 
-In rare cases it can be useful to post unencoded parameters directly to Facebook -- for instance, at one point posting certain strings (like <center></center> or %0D%0A) would add a line break to a wall post.  All Koala form parameters are URL encoded, but it's easy to post unencoded strings by constructing parameters yourself:
+In rare cases it can be useful to post unencoded parameters directly to Facebook -- for instance, at one point posting certain strings (like &lt;center&gt;&lt;/center&gt; or %0D%0A) would add a line break to a wall post.  All Koala form parameters are URL encoded, but it's easy to post unencoded strings by constructing parameters yourself:
 
 ```ruby
 # this is posted without encoding and (at one time) would show up on two lines
