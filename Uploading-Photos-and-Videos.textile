@@ -1,13 +1,15 @@
-__Note: Video uploads are available as of version 1.1rc3.__
-
 In order to upload a photo or video to Facebook, your application must have the publish_stream permission; to access the photo after uploading it, you'll also need user_photos or user_videos.  See [[OAuth]] for more information on how to request extended permissions for your application using Koala.
 
 h3. Uploading a photo or video
 
-The GraphAPI and GraphAndRestAPI classes contain the put_picture and (as of 1.1rc3) put_video method to easily upload media:
+The GraphAPI and GraphAndRestAPI classes (and the API class as of 1.2) contain the put_picture and put_video method to easily upload media:
 
 ```ruby
+# pre 1.2
 @graph = GraphAPI.new(access_token)
+# 1.2 and later
+@graph = API.new(access_token)
+
 # You can supply several different arguments to put_picture and put_video:
 # 1) Path to a photo
 @graph.put_picture(path_to_my_file)
@@ -17,6 +19,8 @@ The GraphAPI and GraphAndRestAPI classes contain the put_picture and (as of 1.1r
 @graph.put_picture(params[:file])
 # 4) Sinatra file uploads (Hash)
 @graph.put_picture(file_hash)
+# 5) StringIO (1.2beta3)
+@graph.put_picture(io, content_type)
 
 # put_video has the same syntax options available
 @graph.put_video(path_to_my_video)
@@ -25,11 +29,11 @@ The GraphAPI and GraphAndRestAPI classes contain the put_picture and (as of 1.1r
 @graph.put_video(file_hash)
 ```
 
-For paths and File objects, you can supply a content type as a second argument.  (Rails and Sinatra uploads already provide content type.)
+For paths and File objects, you can supply a content type as a second argument.  
 ```ruby
 @graph.put_picture(file_with_weird_extension, content_type)
 ```
-If a content type is not provided, we'll attempt to detect it automatically using MIME::Types (if available) and or file extension for very common types (if not).
+If a content type is not provided, we'll attempt to detect it automatically using MIME::Types (if available) and or file extension for very common types (if not).  In some cases (IO objects, undescriptive filenames), you may be required to explicitly provide the content type yourself.
 
 Additional parameters can be passed after the path/file/etc. and optional content type:
 ```ruby
@@ -54,8 +58,10 @@ If you have a specific album to which you'd like to upload a photo, you can pass
 
 This will upload the file to the album with ID 123456.  You can also pass in other user's IDs to post to their wall.
 
-h3. Dependencies
+h4. IO objects
 
-For Net::HTTP-based file uploads, Koala uses "Nick Sieger's multipart-post gem":https://github.com/nicksieger/multipart-post to post form data via Net::HTTP.  For Typhoeus, we use the file upload capabilities built into version 0.2.4.   
+If you want to upload a StringIO, you'll need to use an adapter that supports uploading IOs.  Typhoeus currently does not.  Pre-1.2, Koala would automatically switch to the Net::HTTP service for you; with 1.2 and above, you'll need to set the adapter yourself:
 
-_Typhoeus note:_ if you want to upload pictures or videos stored as IOs or other non-file objects, Koala will (by necessity) use the Net::HTTP service for that operation.
+```
+Faraday.default_adapter = :net_http # or whichever library you want
+```
