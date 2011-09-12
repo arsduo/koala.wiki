@@ -276,6 +276,23 @@ pages = @user_graph.get_connections(user_id, "accounts")
 #    see http://developers.facebook.com/docs/reference/api/
 ```
 
+h3. Special Topics
+
+p. A few Graph API odds and ends that have come up over the years.
+
+h4. Adding the Share action to your links 
+
+p. Koala's put_wall_post posts to user/feeds (reflecting the design of Facebook libraries), which doesn't include a Share button.  To get one when posting a link, you can use put_connections(user, "links", hash_of_details).  In a future release we may post to links instead of feeds if a link is present.
+
+h4. Posting unencoded text
+
+In rare cases it can be useful to post unencoded parameters directly to Facebook -- for instance, at one point posting certain strings (like <center></center> or %0D%0A) would add a line break to a wall post.  All Koala form parameters are URL encoded, but it's easy to post unencoded strings by constructing parameters yourself:
+
+```ruby
+# this is posted without encoding and (at one time) would show up on two lines
+@graph.put_connections("me", "feed?message=foo%0D%0Abar")
+```
+
 h4. If the Graph API returns false
 
 p. In some cases -- for instance, if the user has opted out of the Facebook Platform entirely -- your Graph API calls may return false instead of the expected object.   It's rare, but it does happen -- something to keep in mind as you develop.  See "http://forum.developers.facebook.net/viewtopic.php?id=61050":http://forum.developers.facebook.net/viewtopic.php?id=61050.
