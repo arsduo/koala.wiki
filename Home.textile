@@ -2,7 +2,7 @@ We're excited to announce the release of <a href="http://github.com/arsduo/koala
 
 h2. Introductions all around
 
-Using Koala, you have complete access to all of Facebook's APIs --  the [[Graph API|Graph API]] (including [[batch requests]]  and [[photo uploads|Uploading Photos]]), the [[Rest API|Rest API]], realtime updates, test users, and [[OAuth]] validation.  Before we delve into using Koala to read and write from the social graph, though, it's worth a moment to go over our four goals for the library.
+Using Koala, you have complete access to all of Facebook's APIs --  the [[Graph API|Graph API]] (including [[batch requests]]  and [[photo uploads|Uploading Photos and Videos]]), the [[Rest API|Rest API]], realtime updates, test users, and [[OAuth]] validation.  Before we delve into using Koala to read and write from the social graph, though, it's worth a moment to go over our four goals for the library.
 
 h4. Koala's goals
 * *Lightweight*: Koala should be as light and simple as Facebook's own new libraries, providing support for the complete API and returning simple JSON hashes.
