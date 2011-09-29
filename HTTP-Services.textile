@@ -49,14 +49,14 @@ end
 
 Koala will then use that when creating Faraday connections.
 
-h3. :faraday_options
+h3. :http_options
 
 You can specify http_options with every request, which let you control such things as SSL certificate configuration, proxies and timeouts, whether to use Facebook's beta tier, etc.  Most of the time, these are settings that you want used every time, and so you can set them at a global level.  (This consolidates and replaces the various settings -- :proxy, :timeout, etc. -- previously available in Koala.)
 
-The setting hash you provide with Koala.http_service.faraday_options will be used with every request.  Any options passed to an individual request will take precedence over global settings.
+The setting hash you provide with Koala.http_service.http_options will be used with every request.  Any options passed to an individual request will take precedence over global settings.
 
 ```ruby
-Koala.http_service.faraday_options = {
+Koala.http_service.http_options = {
   :beta => true,
   :ssl => {
     :ca_file => file,
@@ -119,7 +119,7 @@ Set this to the URL of a proxy server you wish the Net::HTTP request to go throu
 Koala.http_service.proxy = "http://my.proxy.com"
 ```
 
-_Migration to 1.2:_ use Koala::HTTPService.faraday_options[:proxy].  (The old syntax will be supported with a deprecation warning.)
+_Migration to 1.2:_ use Koala::HTTPService.http_options[:proxy].  (The old syntax will be supported with a deprecation warning.)
 
 h3. :timeout
 
@@ -128,7 +128,7 @@ Sets the timeout for Typhoeus or Net::HTTP.  For the latter, we set both the ope
 Koala.http_service.timeout = 10
 ```
 
-_Migration path:_ use Koala::HTTPService.faraday_options[:timeout].  You can now set :open_timeout (connect_timeout for Typhoeus) if you want to control the two values separately.  (The old syntax will be supported with a deprecation warning.)
+_Migration path:_ use Koala::HTTPService.http_options[:timeout].  You can now set :open_timeout (connect_timeout for Typhoeus) if you want to control the two values separately.  (The old syntax will be supported with a deprecation warning.)
 
 h3. :always_use_ssl
 
@@ -138,7 +138,7 @@ p. Only requests to the Facebook servers that pass an access token must use HTTP
 Koala.http_service.always_use_ssl = true
 ```
 
-_Migration to 1.2:_ use Koala::HTTPService.faraday_options[:use_ssl].  (The old syntax will be supported with a deprecation warning.)
+_Migration to 1.2:_ use Koala::HTTPService.http_options[:use_ssl].  (The old syntax will be supported with a deprecation warning.)
 
 h3. :ca_file, :ca_path
 
@@ -150,7 +150,7 @@ Koala.http_service.ca_path = '/etc/ssl/certs'
 Koala.http_service.ca_file = '/opt/local/share/curl/curl-ca-bundle.crt'
 ```
 
-_Migration to 1.2:_ use Koala::HTTPService.faraday_options[:ssl] = {:ca_file => file, :ca_path => y}.  (The old syntax will be supported with a deprecation warning.)
+_Migration to 1.2:_ use Koala::HTTPService.http_options[:ssl] = {:ca_file => file, :ca_path => y}.  (The old syntax will be supported with a deprecation warning.)
 
 h3. :verify_mode
 
@@ -161,7 +161,7 @@ p.  When using Net::HTTP, you may want to change the default SSL verification mo
 Koala.http_service.verify_mode = OpenSSL::SSL::VERIFY_PEER
 ```
 
-_Migration to 1.2:_ use Koala::HTTPService.faraday_options[:ssl] = {:verify_mode => mode}.  (The old syntax will be supported with a deprecation warning.)
+_Migration to 1.2:_ use Koala::HTTPService.http_options[:ssl] = {:verify_mode => mode}.  (The old syntax will be supported with a deprecation warning.)
 
 h2. Per-request HTTP Options
 
