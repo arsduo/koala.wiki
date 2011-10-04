@@ -129,12 +129,6 @@ Facebook applications can also get their own access tokens, which can be used to
 # these don't expire, but you can still get the hash with get_app_access_token_info
 ```
 
-h3.  Exchanging Session Keys
+h4. Note on Facebook's secure cookie format
 
-p. If you're still stuck building tab apps with the old authentication scheme, you might have despaired of ever using the shiny new Graph API.  Don't worry!  Facebook also provided a mechanism to exchange those dingy old session keys for their newfangled tokens.  It's quite simple:
-
-```ruby
-# exchange one or many tokens at a time
-@oauth.get_token_from_session_key(session_key)
-@oauth.get_tokens_from_session_keys(array_of_session_keys)
-```
+In their new secure cookie format, Facebook provides an OAuth code, which Koala automatically exchanges for an access token.  Because this involves a call to Facebook's servers, you should consider storing the user's access token in their session and only calling get_user_info_from_cookies when necessary (access_token not present, you discover it's expired, etc.).  Otherwise, you'll be calling out to Facebook each time the user loads a page, slowing down your site.  (As we figure out best practices for this, we'll update this wiki.)
