@@ -116,7 +116,7 @@ p. Some newer Facebook calls take three parts -- for instance, let's say you wan
 
 ```ruby
 # https://graph.facebook.com/me/mutualfriends/FRIEND_ID
-@graph.get_connection("me", "mutualfriends/#{friend_id}")
+@graph.get_connections("me", "mutualfriends/#{friend_id}")
 # => [{"name"=>"Alex Koppel", ....}, ....]
 ```
 
