@@ -1,9 +1,5 @@
 The Graph API is the core of Facebook's new interface.  Let's play with it.
 
-h4. API Changes in 1.2beta 
-
-With Koala 1.2beta, we're consolidating all the API classes into Koala::Facebook::API.  The GraphAndRestAPI class proved it's easy to provide access to both the Graph and REST APIs in a single class, so there's no reason to provide three classes when one would do.  Don't worry -- this is a *non-breaking* change -- the old GraphAPI, RestAPI, and GraphAndRestAPI classes are all aliased to API (with a deprecation warning).
-
 h4. Graph API: now in your browser!
 
 Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the new API.  Facebook has released a "Graph API Explorer":http://developers.facebook.com/tools/explorer/, which lets you get an access token and explore the Graph easily.  You can also make requests directly in your browser; for each example coming up, I include a link to the equivalent query.  (If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  Try your own nickname!)  
@@ -114,6 +110,14 @@ p. "me" is a very useful shortcut Facebook provides to getting the current user:
 # http://graph.facebook.com/me?access_token=#{your_oauth_token}
 @graph.get_object("me")
 # => {"name"=>"Alex Koppel", ....}
+```
+
+p. Some newer Facebook calls take three parts -- for instance, let's say you want to get a user's mutual friends.  Easy: 
+
+```ruby
+# https://graph.facebook.com/me/mutualfriends/FRIEND_ID
+@graph.get_connection("me", "mutualfriends/#{friend_id}")
+# => [{"name"=>"Alex Koppel", ....}, ....]
 ```
 
 p. With a user's access token, you get any public information, plus additional information through extended permissions ([[see the OAuth section|OAuth]]).
@@ -296,3 +300,7 @@ In rare cases it can be useful to post unencoded parameters directly to Facebook
 h4. If the Graph API returns false
 
 p. In some cases -- for instance, if the user has opted out of the Facebook Platform entirely -- your Graph API calls may return false instead of the expected object.   It's rare, but it does happen -- something to keep in mind as you develop.  See "http://forum.developers.facebook.net/viewtopic.php?id=61050":http://forum.developers.facebook.net/viewtopic.php?id=61050.
+
+h4. API Changes in 1.2 
+
+With Koala 1.2, we consolidated all the API classes into Koala::Facebook::API.  If you're still using an earlier version, use the GraphAPI, RestAPI, or (best) GraphAndRestAPI as appropriate.  The older classes will continue to work as expected with 1.2, though with a deprecation warning.
