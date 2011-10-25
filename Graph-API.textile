@@ -227,7 +227,7 @@ API#next_page_params returns an array with two entries describing the API URL to
 
 Using the result of next_page_params as the single argument to API#get_page you can retrieve the next page of your results.
 
-Here's an example using Rails:
+Here's an example using Rails (see below for other frameworks):
 
 ```ruby
 # /app/controllers/foo_controller.rb
@@ -249,7 +249,7 @@ end
 
 Notice that API#get_connections only needs to be called once, when you fetch the first page of results.  By using next_page_params to populate the "page" URL parameter, you can use params[:page] as a single parameter to API#get_page to get the next set of results (as above).
 
-This example takes advantage of how Rails serializes an array as URL parameters (and how Rails interprets URL parameters when handling requests.)  Even without this functionality, however, creating appropriate parameters to use from next_page_params should be fairly straight forward.
+This example takes advantage of how Rails serializes an array as URL parameters (and how Rails interprets URL parameters when handling requests.)  Even without this functionality, however, creating appropriate parameters to use from next_page_params should be fairly straight forward -- if you're using Sinatra or another framework, check out <a href="https://github.com/arsduo/koala/issues/128#issuecomment-2515762">this comment</a> for an example of how to traverse pages without using the Rails helpers.
 
 h3. Being a Page
 
