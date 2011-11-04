@@ -40,7 +40,7 @@ p. There you go -- you have a validated user ID and an access token to boot.  (I
 
 h3.  Signed Requests
 
-p. For those of us building tab and canvas apps, Facebook has implemented a <a href="http://developers.facebook.com/docs/authentication/canvas" target="_blank">new authentication scheme</a> ("signed request") for canvas and tab apps.  Fortunately, Koala makes it easy to decode and validate the parameters Facebook provides:
+p. For those of us building tab and canvas apps, Facebook has implemented a <a href="http://developers.facebook.com/docs/authentication/canvas" target="_blank">new authentication scheme</a> ("signed request") for canvas and tab apps.  Fortunately, Koala makes it easy to decode and validate the parameters Facebook provides (ensure to enable [signed_request for Canvas] in the advanced app configurations):
 
 ```ruby
 # http://developers.facebook.com/docs/authentication/signed_request/
