@@ -17,14 +17,12 @@ h4. Getting the Code
 Start by installing the gem:
 
 ```bash
-[sudo|rvm] gem install koala --pre # 1.2 beta, coming 8/17
-[sudo|rvm] gem install koala # 1.1
+[sudo|rvm] gem install koala
 ```
 
 Or with Bundler:
 ```ruby
-gem "koala", "~> 1.2.0beta" # 1.2 beta, coming 8/17
-gem "koala" # 1.1
+gem "koala"
 ```
 
 p. Once that's done, using Koala is simple:
@@ -33,10 +31,10 @@ p. Once that's done, using Koala is simple:
 require 'koala'
  
 # initialize a API connection, for instance
-# pre 1.2beta:
-@graph = Koala::Facebook::GraphAPI.new
-# with 1.2beta:
+# 1.2 and beyond:
 @graph = Koala::Facebook::API.new 
+# pre 1.2:
+@graph = Koala::Facebook::GraphAPI.new
 
 ```
 
@@ -54,7 +52,8 @@ p. Check out our different wiki pages for more information:
 * [[Extensions]]: how you can extend Koala to meet your own needs
 * [[HTTP Services]]: how to configure or troubleshoot how Koala makes HTTP requests
 * [[Testing]]: how to test Koala
-* [[Rails 3 Facebok Example Using Koala]]: Rails 3.0.7 example for using Koala
+
+"The complete list of wiki pages":https://github.com/arsduo/koala/wiki/_pages has additional examples, how-to's, and more.
 
 h4. History, for the historically minded
 
