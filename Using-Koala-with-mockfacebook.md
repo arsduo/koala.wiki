@@ -21,3 +21,5 @@ end
 ```
 
 **Important note**: mockfacebook does not yet support the complete Facebook API; check out the documentation for a list of available features.
+
+If there's enough interest, we can build support for mockfacebook directly into Koala.
