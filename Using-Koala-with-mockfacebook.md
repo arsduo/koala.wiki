@@ -2,7 +2,7 @@ Ryan Barrett's [mockfacebook](http://code.google.com/p/mockfacebook/) is a stand
 
 Using Koala with mockfacebook is easy -- just add the following snippet to your spec_helper:
 
-[ruby]
+```ruby
 module Koala
   module HTTPService
     def self.server(options = {})
@@ -10,14 +10,14 @@ module Koala
     end
   end
 end
-[/ruby]
+```
 
 You can wrap that block in appropriate conditionals if you want to be able to toggle between live and mocked responses, like so:
 
-[ruby]
-if ENV["MOCK"] # or however you want to do this
-  module Koala...
+```ruby
+if ENV["MOCK"] # or your preferred trigger
+  # module Koala...
 end
-[/ruby]
+```
 
 **Important note**: mockfacebook does not yet support the complete Facebook API; check out the documentation for a list of available features.
