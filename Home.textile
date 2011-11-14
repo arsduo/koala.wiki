@@ -55,6 +55,10 @@ p. Check out our different wiki pages for more information:
 
 "The complete list of wiki pages":https://github.com/arsduo/koala/wiki/_pages has additional examples, how-to's, and more.
 
+h4. Follow us!
+
+You can follow Koala on "Facebook":http://www.facebook.com/pages/Koala/315368291823667?sk=info and "Twitter":https://twitter.com/#!/koala_fb for SDK updates and occasional news about Facebook API changes.
+
 h4. History, for the historically minded
 
 How Koala came about: I was lucky to go to Facebook's F8 conference a week and a half ago, and even luckier to have the chance to meet several Facebook Platform engineers (a big thank-you to Context Optional, my employer, for making both possible).  As you may know, Facebook released their new Graph API at F8 -- a much, much, much simpler way of accessing Facebook data.  The Facebook engineers I met there were justifiably proud of the new interface and how its simplicity allowed them to write a complete Python library in just over 200 lines of code.
