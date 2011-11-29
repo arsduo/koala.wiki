@@ -44,7 +44,7 @@ p. For those of us building tab and canvas apps, Facebook has implemented a <a h
 
 ```ruby
 # http://developers.facebook.com/docs/authentication/signed_request/
-# in Rails, this would usually be available as params[:request]
+# in Rails, this would usually be available as params[:signed_request]
 signed_request = "vlXgu64BQGFSQrY0ZcJBZASMvYvTHu9GQ0YM9rjPSso.eyJhbGdvcml0aG0iOiJITUFDLVNIQTI1NiIsIjAiOiJwYXlsb2FkIn0"
 @oauth = Koala::Facebook::OAuth.new(12345, "secret") # example secret is 'secret', app ID doesn't matter
 @oauth.parse_signed_request(signed_request)
