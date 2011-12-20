@@ -1,8 +1,8 @@
 Koala also includes an OAuth class, which helps with several common authentication-related tasks: verifying cookies, verifying signatures from Facebook, and generates authentication URLs.
 
-h3. Cookie Parsing
+## Cookie Parsing
 
-p. In order to use OAuth -- the clean and modern way to verify yourself to Facebook -- you have to get tokens for your users.  If you're using the Javascript library (which you should), you can get the OAuth token from the cookies it creates (see below for non-Javascript methods).  Facebook's Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
+In order to use OAuth -- the clean and modern way to verify yourself to Facebook -- you have to get tokens for your users.  If you're using the Javascript library (which you should), you can get the OAuth token from the cookies it creates (see below for non-Javascript methods).  Facebook's Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
 
 Let's test that.  I've taken some real-live cookies from a website my husband and I are working on, which uses Koala for cookie validation.  (I've manually added some line breaks for legibility.)
 
@@ -13,7 +13,7 @@ session_key=2.U25mFtixF8Pqth45AtnsBQ__.3600.1272909600-2905623&
 sig=a76960c0c3669470f7ca53b53e034ac4&uid=2905623\"", [other cookies]...}
 ```
 
-p. The important cookie is the fbs_#{app_id} cookie, which contains a string (complete with inner quotes) containing all the information you need to verify Facebook has, indeed, confirmed this user.  
+The important cookie is the fbs_#{app_id} cookie, which contains a string (complete with inner quotes) containing all the information you need to verify Facebook has, indeed, confirmed this user.  
 
 To verify the cookies, just instantiate an instance of Koala's OAuth helper:
 
@@ -36,11 +36,11 @@ And then run:
 # note: this is a string, not an integer, for compatibility with the get_user_info_from_cookies hash
 ```
 
-p. There you go -- you have a validated user ID and an access token to boot.  (I've manually added some line breaks for legibility.)  Of course, if the cookies aren't valid (expired, falsified, etc.) the method will simply return nil.
+There you go -- you have a validated user ID and an access token to boot.  (I've manually added some line breaks for legibility.)  Of course, if the cookies aren't valid (expired, falsified, etc.) the method will simply return nil.
 
-h3.  Signed Requests
+## Signed Requests
 
-p. For those of us building tab and canvas apps, Facebook has implemented a <a href="http://developers.facebook.com/docs/authentication/canvas" target="_blank">new authentication scheme</a> ("signed request") for canvas and tab apps.  Fortunately, Koala makes it easy to decode and validate the parameters Facebook provides (ensure to enable [signed_request for Canvas] in the advanced app configurations):
+For those of us building tab and canvas apps, Facebook has implemented a <a href="http://developers.facebook.com/docs/authentication/canvas" target="_blank">new authentication scheme</a> ("signed request") for canvas and tab apps.  Fortunately, Koala makes it easy to decode and validate the parameters Facebook provides (ensure to enable [signed_request for Canvas] in the advanced app configurations):
 
 ```ruby
 # http://developers.facebook.com/docs/authentication/signed_request/
@@ -60,7 +60,7 @@ signed_request = "LONG_STRING_OF_CHARACTERS"
 # => {"iv"=>"fDLJCW-yiXmuNa24eSarJg", "payload"=>"LONG_STRING_OF_CHARACTERS", "algorithm"=>"AES-256-CBC HMAC-SHA256", "issued_at"=>1287601988}
 ```
 
-h3. OAuth URLs and tokens
+## OAuth URLs and tokens
 
 If you're building a website, you should use the Javascript library -- Facebook recommends it, I recommend it, it's simpler and prettier for both you and your users.  If you can't, though -- if you're building an embedded system or have some other constraints -- don't despair: there's a redirect-based method that works too (and can be played with in the browser).  To learn more about OAuth, check out Facebook's page on OAuth authentication at <a href="http://developers.facebook.com/docs/api#authorization" target="_blank">http://developers.facebook.com/docs/api#authorization</a>.
 
@@ -77,7 +77,7 @@ Let's walk through it together.  Koala makes it easy to generate the URLs you ne
 @app_secret=#{your_secret_code}>
 ```
 
-p. Now we can use @oauth to generate the URL for the authentication code.  url_for_oauth_code takes a hash, which can include the :permissions you want (either as an array or a comma-separated string,) and a :callback URL (in case you want to point the callback to a specific address in your domain.)
+Now we can use @oauth to generate the URL for the authentication code.  url_for_oauth_code takes a hash, which can include the :permissions you want (either as an array or a comma-separated string,) and a :callback URL (in case you want to point the callback to a specific address in your domain.)
 ```ruby
 @oauth.url_for_oauth_code
 # => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}"
@@ -92,7 +92,7 @@ You can also specify a :display option to choose the form factor of the page tha
 # => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}&display=touch"
 ```
 
-p. Now that you have the URL, you can send your user there.  Once she's logged into Facebook and granted your permissions (if requested), she'll be redirected to your callback; the code will be in that request's GET parameters (under the key, you guessed it, code).  Now you can generate the URL that will yield up the access token.
+Now that you have the URL, you can send your user there.  Once she's logged into Facebook and granted your permissions (if requested), she'll be redirected to your callback; the code will be in that request's GET parameters (under the key, you guessed it, code).  Now you can generate the URL that will yield up the access token.
 
 ```ruby
 @oauth.url_for_access_token(code)
@@ -100,7 +100,7 @@ p. Now that you have the URL, you can send your user there.  Once she's logged i
 client_secret=#{app_secret}&code=#{code}"
 ```
 
-p. Of course, having a URL isn't the same as having the access code.  Don't worry -- there's a method for that.
+Of course, having a URL isn't the same as having the access code.  Don't worry -- there's a method for that.
 
 ```ruby
 result = @oauth.fetch_token_string(code)
@@ -109,7 +109,7 @@ result = @oauth.fetch_token_string(code)
 # => {"expires" => #{seconds_from_now}, "access_token" => #{access_token}}
 ```
 
-p. Though, why do in two steps what you can do in one?
+Though, why do in two steps what you can do in one?
 
 ```ruby
 @oauth.get_access_token(code)
@@ -119,7 +119,7 @@ p. Though, why do in two steps what you can do in one?
 # => {"expires" => #{seconds_from_now}, "access_token" => #{access_token}}
 ```
 
-h4. Application Access Tokens
+### Application Access Tokens
 
 Facebook applications can also get their own access tokens, which can be used to manage realtime updates and perform certain other sessionless activities.  To get your app's access token, just run:
 
@@ -129,6 +129,6 @@ Facebook applications can also get their own access tokens, which can be used to
 # these don't expire, but you can still get the hash with get_app_access_token_info
 ```
 
-h4. Note on Facebook's secure cookie format
+### Note on Facebook's secure cookie format
 
 In their new secure cookie format, Facebook provides an OAuth code, which Koala automatically exchanges for an access token.  Because this involves a call to Facebook's servers, you should consider storing the user's access token in their session and only calling get_user_info_from_cookies when necessary (access_token not present, you discover it's expired, etc.).  Otherwise, you'll be calling out to Facebook each time the user loads a page, slowing down your site.  (As we figure out best practices for this, we'll update this wiki.)
