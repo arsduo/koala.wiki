@@ -6,9 +6,9 @@ The GraphAPI and GraphAndRestAPI classes (and the API class as of 1.2) contain t
 
 ```ruby
 # pre 1.2
-@graph = GraphAPI.new(access_token)
+@graph = Koala::Facebook::GraphAPI.new(access_token)
 # 1.2 and later
-@graph = API.new(access_token)
+@graph = Koala::Facebook::API.new(access_token)
 
 # You can supply several different arguments to put_picture and put_video:
 # 1) Path to a photo
