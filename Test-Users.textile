@@ -60,7 +60,7 @@ p. Sometimes, it may be convenient to use the same test users that you've alread
 
 ```ruby
 other_app_access_token = @other_oauth.get_app_access_token
-@test_users.create(true, "read_stream", {"uid" => id1, "owner_access_uid" => other_app_access_token})
+@test_users.create(true, "read_stream", {"uid" => id1, "owner_access_token" => other_app_access_token})
 ```
 
 p. You can also update test user attributes (as of this writing, only name and password):
