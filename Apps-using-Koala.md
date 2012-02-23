@@ -5,3 +5,4 @@ A partial list of sites and apps using Koala:
 * [[Kohls Cares for Kids|http://apps.facebook.com/kohlscares/]]
 * [[AdmissionSplash|http://apps.facebook.com/admissionsplash/]]
 * [[ChampSplash|http://apps.facebook.com/champsplash/]]
+* [[Hall|https://hall.com]]
