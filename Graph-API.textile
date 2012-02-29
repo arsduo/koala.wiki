@@ -82,6 +82,14 @@ p. You can also pass nil as the first parameter to #search in conjunction with a
 #     "message"=>"I hope everyone can read this message...."}]}
 ```
 
+If you want to retrieve several objects without having to make a bunch of facebook calls, just call the get_objects method.
+```ruby
+# https://graph.facebook.com/?ids=109856845694262,103914006312563
+@graph.get_objects([109856845694262,103914006312563])
+# => {"109856845694262" => {"id"=>"109856845694262", "name"=>"Cupe Coy, Netherlands Antilles", . . . },
+#     "103914006312563" => {"id"=>"103914006312563", "name"=>"Perrine, Florida", . . . }}
+```
+
 h3. Getting Private Data
 
 Public data's cool, but it's often not enough.  You want to know who your users are -- their full details, their likes, their feed, their friends.  Without an access token, you can't get that:
