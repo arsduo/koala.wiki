@@ -62,7 +62,7 @@ end
 
 it "allows FQL" do
   result = @api.batch do |batch_api|
-    batch_api.graph_call("method/fql.query", {:query=>"select name from user where uid=4"}, "post")
+    batch_api.fql_query("select name from user where uid=4")
   end
 
   fql_result = result[0]
