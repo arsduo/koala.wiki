@@ -78,6 +78,7 @@ Let's walk through it together.  Koala makes it easy to generate the URLs you ne
 ```
 
 Now we can use @oauth to generate the URL for the authentication code.  url_for_oauth_code takes a hash, which can include the :permissions you want (either as an array or a comma-separated string,) and a :callback URL (in case you want to point the callback to a specific address in your domain.)
+
 ```ruby
 @oauth.url_for_oauth_code
 # => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}"
