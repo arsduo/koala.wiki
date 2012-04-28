@@ -41,7 +41,7 @@ p. Of course, you may want to delete a user.  You can pass either the ID or the 
 ```ruby
 user = {"login_url"=>url, "id"=>id, "access_token"=>token}
 @test_users.delete(user["id"])
-@test_user.delete(user)
+@test_users.delete(user)
 => true
 ```
 
