@@ -2,7 +2,7 @@ Koala also includes an OAuth class, which helps with several common authenticati
 
 ## Cookie Parsing
 
-In order to use OAuth -- the clean and modern way to verify yourself to Facebook -- you have to get tokens for your users.  If you're using the Javascript library (which you should), you can get the OAuth token from the cookies it creates (see below for non-Javascript methods).  Facebook's Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
+In order to use OAuth -- the clean and modern way to verify yourself to Facebook -- you have to get tokens for your users.  If you're using the Javascript library, you can get the OAuth token from the cookies it creates (see below for non-Javascript methods).  Facebook's Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
 
 Let's test that.  I've taken some real-live cookies from a website my husband and I are working on, which uses Koala for cookie validation.  (I've manually added some line breaks for legibility.)
 
@@ -62,7 +62,11 @@ signed_request = "LONG_STRING_OF_CHARACTERS"
 
 ## OAuth URLs and tokens
 
-If you're building a website, you should use the Javascript library -- Facebook recommends it, I recommend it, it's simpler and prettier for both you and your users.  If you can't, though -- if you're building an embedded system or have some other constraints -- don't despair: there's a redirect-based method that works too (and can be played with in the browser).  To learn more about OAuth, check out Facebook's page on OAuth authentication at <a href="http://developers.facebook.com/docs/api#authorization" target="_blank">http://developers.facebook.com/docs/api#authorization</a>.
+**Recommendation:** instead of managing the OAuth flow on your own, use OmniAuth or another an authentication framework.  Using their solid implementations will let you focus on building your app rather working through codes and redirects.  However, if for some reason you have or prefer to handle the redirect-based OAuth token process yourself, have no fear: Koala supports what you need.
+
+If you're building a website, you should consider using the Javascript library as described above, which is simple, prettier than redirects, and easy to use for both you and your users.  The cookie format has been stable, though it's technical open to change without notice if security issues arise.  
+
+To learn more about OAuth, check out Facebook's page on OAuth authentication at <a href="http://developers.facebook.com/docs/api#authorization" target="_blank">http://developers.facebook.com/docs/api#authorization</a>.
 
 Here's how to get an OAuth token in two steps:
 
