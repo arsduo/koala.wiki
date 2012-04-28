@@ -1,7 +1,3 @@
-h2. Koala 1.2beta and later
-
-p. For 1.1 and earlier (including migration paths to 1.2beta options), see below.
-
 p. Koala uses "Faraday":http://github.com/technoweenie/faraday to make requests to Facebook.  Faraday is a modular framework, patterned on Rack, which makes it easy to control and customize how Ruby makes HTTP requests; Koala, in turn, allows you to take advantage of Faraday's configuration options to tailor requests to your needs.
 
 p. If you'd like further customize how Koala handles requests, see [[Extensions]].
@@ -32,6 +28,8 @@ If you simply want to use a specific HTTP library, you can specify that in your 
 
 ```ruby
 Faraday.default_adapter = :typhoeus
+# for persistent connections using Faraday 0.8 and the net-http-persistent gem
+Faraday.default_adapter = :net_http_persistent
 ```
 
 If, on the other hand, you want to set up a custom middleware stack, you can provide a custom block:
