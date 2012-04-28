@@ -1,6 +1,8 @@
 p. Koala uses "Faraday":http://github.com/technoweenie/faraday to make requests to Facebook.  Faraday is a modular framework, patterned on Rack, which makes it easy to control and customize how Ruby makes HTTP requests; Koala, in turn, allows you to take advantage of Faraday's configuration options to tailor requests to your needs.
 
 p. If you'd like further customize how Koala handles requests, see [[Extensions]].
+
+p. _Note_: for information on pre-1.2 HTTP configuration, please see this wiki page's history.
  
 h2. Global HTTP Options
 
@@ -56,12 +58,17 @@ The setting hash you provide with Koala.http_service.http_options will be used w
 
 ```ruby
 Koala.http_service.http_options = {
-  :beta => true,
+  # Koala options
+  :beta => true, # use FB beta layer
+  # Faraday options
   :ssl => {
+    # see below for info on ca_path and ca_file
     :ca_file => file,
+    :ca_path => path,
+    # SSL verify defaults to true unless you explicitly set it to false
     :verify => true
-  }
-  # etc
+  },
+  # see below for links to info on Faraday options
 }
 ```
 
@@ -81,154 +88,24 @@ If set to true, the request is sent to the <a href="http://developers.facebook.c
 
 h3. :use_ssl
 
-If set to true, Koala will make all requests or an individual request (depending on where it's set) via SSL, regardless of the type of request.  (By default, requests without access tokens are done over http, and those with tokens are done over https -- though Facebook is moving toward requiring SSL and tokens for all requests.)
+If set to true, Koala will make all requests or an individual request (depending on where it's set) via SSL, regardless of the type of request.  By default, requests without access tokens are done over http, and those with tokens are done over https (Facebook has hinted at eventually requiring SSL and tokens for all requests).
 
 ```ruby
 # Sends a request to https://graph.facebook.com 
 @graph.get_object('me', {}, {:use_ssl => true})
 ```
 
-h3. SSL, proxy, timeout, and other options
+h3. SSL, proxy, timeout, and other Faraday options
 
-p. Various HTTP For additional options will be available for your HTTP library of choice.  Check out the "implementation of the relevant adapter":https://github.com/technoweenie/faraday/tree/master/lib/faraday/adapter for more details; for SSL configuration, see also "this Faraday wiki page":https://github.com/technoweenie/faraday/wiki/Setting-up-SSL-certificates.
+p. Various HTTP For additional options will be available for your HTTP library of choice.  Check out the "implementation of the relevant adapter":https://github.com/technoweenie/faraday/tree/master/lib/faraday/adapter for more details.
 
-p. If you were using the various HTTP options provided in Koala 1.1 and earlier, please look below for migration information (coming soon).
- 
-
-h2. Koala 1.1 and earlier
-
-p. Out of the box Koala supports two services to handle the HTTP requests going to and from Facebook's servers: Net::HTTP and <a href="https://github.com/pauldix/typhoeus" target="_blank">Typhoeus</a>.  Both of these services are defined in lib/http_services.rb.  By default, Koala will try use Typhoeus.  If it is not installed or just not available, Koala will use the Net::HTTP-based service instead.
-
-p. To force Koala to use one service or another, you can run the following line before using Koala anywhere in your code:
-
-```ruby
-Koala.http_service = NetHTTPService # or TyphoeusService
-```
-
-p. _Migration to 1.2:_ set Faraday.default_adapter as described above.  In 1.2beta1 and later, setting Koala.http_service = NetHTTPService or TyphoeusService sets the default adapter automatically (be aware: *this will affect other gems using Faraday as well*).
- 
-h2. Global HTTP Options
-
-p. These options can be set on the http service, and will be applied to every request.  Unless specified, they can be used with either service.
-
-h3. :proxy 
-
-Set this to the URL of a proxy server you wish the Net::HTTP request to go through.
-```ruby
-Koala.http_service.proxy = "http://my.proxy.com"
-```
-
-_Migration to 1.2:_ use Koala::HTTPService.http_options[:proxy].  (The old syntax will be supported with a deprecation warning.)
-
-h3. :timeout
-
-Sets the timeout for Typhoeus or Net::HTTP.  For the latter, we set both the open_timeout and read_timeout attributes (see [[http://www.ensta-paristech.fr/~diam/ruby/online/ruby-doc-stdlib/libdoc/net/http/rdoc/classes/Net/HTTP.html]] for more details).
-```ruby
-Koala.http_service.timeout = 10
-```
-
-_Migration path:_ use Koala::HTTPService.http_options[:timeout].  You can now set :open_timeout (connect_timeout for Typhoeus) if you want to control the two values separately.  (The old syntax will be supported with a deprecation warning.)
-
-h3. :always_use_ssl
-
-p. Only requests to the Facebook servers that pass an access token must use HTTPS.  If you would like to use HTTPS even for calls that do not use access tokens (like getting a person's public profile information), you can set the <code>always_use_ssl</code> class attribute to true in both the NetHTTPService and TyphoeusService classes.
-
-```ruby
-Koala.http_service.always_use_ssl = true
-```
-
-_Migration to 1.2:_ use Koala::HTTPService.http_options[:use_ssl].  (The old syntax will be supported with a deprecation warning.)
-
-h3. :ca_file, :ca_path
+h4. :ca_file, :ca_path
 
 p. You may find it necessary to specify the certificate file or path to avoid OpenSSL errors.  For more information, see "this blog entry":http://martinottenwaelter.fr/2010/12/ruby19-and-the-ssl-error/ (thanks to Nitin Pande for his help with this).  These options can also be provided on a per-request basis.
+
 ```ruby
 # Ubuntu
-Koala.http_service.ca_path = '/etc/ssl/certs'
+(Koala.http_service.http_options[:ssl] ||= {})[:ca_path] = '/etc/ssl/certs'
 # Mac OS X 
-Koala.http_service.ca_file = '/opt/local/share/curl/curl-ca-bundle.crt'
+(Koala.http_service.http_options[:ssl] ||= {})[:ca_file] = '/opt/local/share/curl/curl-ca-bundle.crt'
 ```
-
-_Migration to 1.2:_ use Koala::HTTPService.http_options[:ssl] = {:ca_file => file, :ca_path => y}.  (The old syntax will be supported with a deprecation warning.)
-
-h3. :verify_mode
-
-__Net::HTTP only__
-p.  When using Net::HTTP, you may want to change the default SSL verification mode (OpenSSL::SSL::VERIFY_PEER), for instance to disable verification (not recommended for production).  This option can also be provided on a per-request basis.
-
-```ruby
-Koala.http_service.verify_mode = OpenSSL::SSL::VERIFY_PEER
-```
-
-_Migration to 1.2:_ use Koala::HTTPService.http_options[:ssl] = {:verify_mode => mode}.  (The old syntax will be supported with a deprecation warning.)
-
-h2. Per-request HTTP Options
-
-p. All Graph and REST API methods take an optional hash of parameters that get directly forwarded to the HTTP service to be used when issuing the appropriate HTTP request.  The following is a description of all options that can be supplied.  Note that the option is supported by both the NetHTTPService and TyphoeusService (pre-1.2beta) unless noted otherwise.
-
-h3. :beta
-
-If set to true, the request is sent to the <a href="http://developers.facebook.com/blog/post/438/" target="_blank">beta version</a> of whichever API (Graph or REST) that you are using.  Useful for ensuring your application won't break as changes are released.
-```ruby
-# Sends a request to http://beta.graph.facebook.com 
-@graph.get_object('me', {}, {:beta => true})
-```
-
-_Migration to 1.2:_ no change.  This option can be passed on a per-request basis exactly as before.
-
-h3. :use_ssl
-
-If set to true, uses SSL for this particular request, regardless of the type of request.  (By default, requests without access tokens are done over http, and those with tokens are done over https.)
-```ruby
-# Sends a request to https://graph.facebook.com 
-@graph.get_object('me', {}, {:use_ssl => true})
-```
-
-_Migration to 1.2:_ no change.  This option can be passed on a per-request basis exactly as before.
-
-h3. :proxy 
-
-__NetHTTPService only__
-Set this to the URL of a proxy server you wish the Net::HTTP request to go through.
-```ruby
-# Uses http://my.proxy.com as a proxy
-@graph.get_object('me', {}, {:proxy => "http://my.proxy.com"})
-```
-
-_Migration to 1.2:_ no change.  This option can be passed on a per-request basis exactly as before.
-
-h3. :timeout
-
-__NetHTTPService only__
-Sets the Net::HTTP open_timeout and read_timeout attributes to the given value (see [[http://www.ensta-paristech.fr/~diam/ruby/online/ruby-doc-stdlib/libdoc/net/http/rdoc/classes/Net/HTTP.html]] for more details).
-```ruby
-# Sets the Net::HTTP read_timeout and open_timeout to 10 seconds
-@graph.get_object('me', {}, {:timeout => 10})
-```
-
-_Migration path:_ no change.  This option can be passed on a per-request basis exactly as before.  (Note that you can now specify open_timeout separately if desired.)
-
-h3. :typhoeus_options
-
-__TyphoeusService only__
-Use this to pass any options directly to Typhoeus#send.
-```ruby
-# Sends the options in typh_options to Typhoeus#send
-@graph.get_object('me', {}, {:typhoeus_options => typh_options})
-```
-
-_Migration path:_ include any options for Typhoeus directly in your http_options hash.  (The old syntax will be supported with a deprecation warning.)
-
-h3. :ca_file, :ca_path, :verify_mode
-
-See descriptions above for these keys.
-
-_Migration path:_ include these options in your http_options hash as :ssl => {:ca_file => file, :ca_path => path, :verify_mode => mode}.  (The old syntax will be supported with a deprecation warning.)
-
-----
-
-h3. A Note On Typhoeus
-
-p. When using the Typhoeus service, if you want to upload pictures or videos stored as IOs or other non-file objects, Koala will (by necessity) use the Net::HTTP service for that operation.  If you've set global options on the Typhoeus service, you'll need to also set them on Net::HTTP for this case.
-
-p. This behavior is _pre-1.2beta only_!  Now that Facebook allows you to upload photos by providing a URL, the primary use case for this mechanism (uploading to Facebook from an IO pointing to a remote file) is no longer relevant.  Koala will no longer automatically support such uploads.  (You can, however, manage them by changing faraday_middleware to use Net::HTTP before making such requests.)
