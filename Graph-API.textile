@@ -2,7 +2,7 @@ The Graph API is the core of Facebook's new interface.  Let's play with it.
 
 h4. Graph API: now in your browser!
 
-Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the new API.  Facebook has released a "Graph API Explorer":http://developers.facebook.com/tools/explorer/, which lets you get an access token and explore the Graph easily.  You can also make requests directly in your browser; for each example coming up, I include a link to the equivalent query.  (If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  Try your own nickname!)  
+Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the API.  Facebook has released a "Graph API Explorer":http://developers.facebook.com/tools/explorer/, which lets you get an access token and explore the Graph easily.  You can also make requests directly in your browser; for each example coming up, I include a link to the equivalent query.  (If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  Try your own nickname!)  
 
 Since I'm abbreviating the API results for space, I strongly encourage you to check it out.
 
@@ -50,6 +50,7 @@ p. Or pictures:
 @graph.get_picture("koppel")
 # => "http://profile.ak.fbcdn.net/v224/784/109/q2905623_7065.jpg"
 ```
+
 p. _Note:_ You can pass a 'type' hash key with a value of 'small', 'normal', 'large', or 'square' to obtain different picture sizes, with the default being 'square'.  Also, you may need the user_photos permission. 
 
 p. As well as details about individual public stories:
@@ -142,6 +143,7 @@ Let's start by posting to our own walls using the put_wall_post method.
 @graph.put_wall_post("hey, i'm learning koala")
 # => {"id"=>"2905623_123183957698327"}
 ```
+
 p. Oops -- we misspelled Koala!  How embarrassing.
 
 ```ruby
@@ -181,18 +183,22 @@ p. Actually, changed my mind.  I'm not a huge cosmetics fan.
 # => true
 ```
 
-p. Personal confession: I still haven't picked out a gift for my mom.  Time to talk about how I need to do that.
+p. Personal confession: I still haven't picked out a gift for my mom.  What's Facebook for, if not to talk about things like that?
 
 ```ruby
 @graph.put_comment("7204941866_117111188317384", "Can't believe Mother's Day's just a week away!  I'd better get on that gift.")
 # => {"id"=>"7204941866_117111188317384_448625"} # ID of the comment
 ```
 
-p. That's more or less it for the Graph API.  All the methods you just saw wrap a generic put_object method, which you can use whenever the convenience methods don't work for you.
+p. Turned out to be quite the adventure, so I'll post a note about it:
 
 ```ruby
-def put_object(parent_object, connection_name, args = {}) .... 
+@graph.put_connections("me", "notes", :subject => "Finding my mom a gift: An Epic Odyssey", :message => all_the_details)
+# this works for other connections too -- links, events, etc.
+# def put_connections(id, connection_name, args = {}, options = {})
 ```
+
+p. That's more or less it for the Graph API.  All the calls you just saw wrap a few generic methods (get_object, get_connections, put_connections, delete_object, etc.), which allow you access to the entire Graph API.  Facebook has done a great job of designing the API and keeping interface stable and consistent; these basic accessors should function for all the methods out there and (so far so good) anything new they release in the future.
 
 h3. Retrieving Pages of Results
 
@@ -220,7 +226,6 @@ To get the next (or previous) page of results, use the next_page (or previous_pa
 # => Koala::Facebook::GraphCollection
 ```
 
-
 h4. Paging Across Multiple (User) Requests
 
 While paging through results is fun, most of the time you'll want to fetch the next page of results only when requested by the user.  The next_page_params and previous_page_params methods in conjunction with API#get_page method makes this a snap.
@@ -231,7 +236,6 @@ API#next_page_params returns an array with two entries describing the API URL to
 @results.next_page_params
 # => ['"me/feed", {"limit => "25", "access_token" => "...", ...}]
 ```
-
 
 Using the result of next_page_params as the single argument to API#get_page you can retrieve the next page of your results.
 
@@ -276,8 +280,8 @@ page_token = @user_graph.get_page_access_token(page_id) # 1.2beta and beyond
 @page_graph = Koala::Facebook::API.new(page_token) # 1.2beta and beyond
 
 # you can now use @page_graph to do things on behalf of the page
-@user_graph.put_object('some-profile-id', 'feed', :message => 'This is posted as the user')
-@page_graph.put_object('some-profile-id', 'feed', :message => 'This is posted as the page')
+@user_graph.put_connections('some-profile-id', 'feed', :message => 'This is posted as the user')
+@page_graph.put_connections('some-profile-id', 'feed', :message => 'This is posted as the page')
 # you can also get a list of the user's pages and associated access tokens
 # through the accounts connection (if you have manage_pages)
 pages = @user_graph.get_connections(user_id, "accounts")
@@ -311,4 +315,4 @@ p. In some cases -- for instance, if the user has opted out of the Facebook Plat
 
 h4. API Changes in 1.2 
 
-With Koala 1.2, we consolidated all the API classes into Koala::Facebook::API.  If you're still using an earlier version, use the GraphAPI, RestAPI, or (best) GraphAndRestAPI as appropriate.  The older classes will continue to work as expected with 1.2, though with a deprecation warning.
+With Koala 1.2, we consolidated all the API classes into Koala::Facebook::API.  If you're still using an earlier version, use the GraphAPI, RestAPI, or (best) GraphAndRestAPI as appropriate.  The older classes will continue to work as expected with 1.2 and beyond, though with a deprecation warning.
