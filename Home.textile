@@ -48,9 +48,10 @@ p. Check out our different wiki pages for more information:
 * [[Batch Requests]]: upload photos via the Graph API
 * [[Uploading Photos and Videos]]: upload photos via the Graph API
 * [[Test Users]]: creating and managing test users 
+* [[Acting as a Page]]: how to interact with Facebook on behalf of your Page
+* [[HTTP Services]]: how to configure or troubleshoot how Koala makes HTTP requests
 * [[Koala on Rails]]: a few tips and tricks for using Koala in the Rails environment
 * [[Extensions]]: how you can extend Koala to meet your own needs
-* [[HTTP Services]]: how to configure or troubleshoot how Koala makes HTTP requests
 * [[Testing]]: how to test Koala
 
 "The complete list of wiki pages":https://github.com/arsduo/koala/wiki/_pages has additional examples, how-to's, and more.
