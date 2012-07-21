@@ -5,9 +5,9 @@ First, get the user to grant your app the manage_pages permission. Then, you can
 ```ruby
 # you can easily get the access token for a single page:
 page_token = @user_graph.get_page_access_token(page_id)
-# => access_token
+# =>  => {"access_token" => token_string, "id" => page_id}
 # (if you don't get access_token, you're missing the manage_pages permission)
-@page_graph = Koala::Facebook::API.new(page_token)
+@page_graph = Koala::Facebook::API.new(page_token["access_token"])
 
 # you can now use @page_graph to do things on behalf of the page
 @user_graph.put_connections('some-profile-id', 'feed', :message => 'This is posted as the user')
