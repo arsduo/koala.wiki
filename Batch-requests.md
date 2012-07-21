@@ -1,6 +1,6 @@
 Here are some Batch Request examples taken directly from the test cases.  It's nicely self-explanatory.
 
-Make sure to read [[Facebook's documentation|http://developers.facebook.com/docs/api/batch/]], it's very useful.
+Make sure to read [[Facebook's documentation|http://developers.facebook.com/docs/api/batch/]], it's very useful.  Note that you can currently only make up to 50 requests at once, so if you have more to make you'll need to split them up (see example at the bottom of the page).
 
 ```ruby
 before :each do
@@ -141,5 +141,14 @@ it "throws an error for badly-constructed request relationships" do
       batch_api.get_objects("{result=i-dont-exist:$.data.*.id}")
     end
   }.to raise_exception(Koala::Facebook::APIError)
+end
+```
+
+Example of slicing requests into groups of 50 to comply with Facebook limits:
+
+```ruby
+# example from test_users.rb
+test_user_list.each_slice(50) do |users| 
+  self.api.batch(options) {|batch_api| users.each {|u| batch_api.delete_object(u["id"]) }}
 end
 ```
