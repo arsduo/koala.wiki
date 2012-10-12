@@ -84,6 +84,3 @@ def receive_update
   end
 end
 ```
-      # # @oauth being a previously defined  instance
-      # 
-      # end
