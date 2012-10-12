@@ -70,3 +70,20 @@ end
 ```
 
 If the token is valid, meet_challenge will return the challenge value in the given params, and if not returns false.
+
+h3. Verifying Updates
+
+As a security measure, all updates from facebook are signed using X-Hub-Signature: sha1=XXXX where XXX is the sha1 of the json payload using your application secret as the key. You can validate these using validate_update in a controller method, for instance with @oauth being an instance of Koala::Facebook::OAuth
+
+```ruby
+def receive_update
+  if @oauth.validate_update(request.body, headers)
+    # process update from request.body
+  else
+    render text: "not authorized", status: 401
+  end
+end
+```
+      # # @oauth being a previously defined  instance
+      # 
+      # end
