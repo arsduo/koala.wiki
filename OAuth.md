@@ -18,7 +18,7 @@ The important cookie is the fbs_#{app_id} cookie, which contains a string (compl
 To verify the cookies, just instantiate an instance of Koala's OAuth helper:
 
 ```ruby
-@oauth = Koala::Facebook::OAuth.new(api_id, app_secret)
+@oauth = Koala::Facebook::OAuth.new(app_id, app_secret)
 # => #<Koala::Facebook::OAuth:0x1017177b0 @app_id=#{your_app_id}, @app_secret=#{your_secret_code}>
 ```
 
