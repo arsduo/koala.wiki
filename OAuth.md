@@ -2,6 +2,8 @@ Koala also includes an OAuth class, which helps with several common authenticati
 
 ## Cookie Parsing
 
+***Important note:*** with the [Facebook changes](https://developers.facebook.com/roadmap/completed-changes/#december-2012) implemented on December 5, 2012, the code embedded in cookies can only be redeemed once; it was previously possible to redeem the code multiple times.  In practice, this means that _your application must securely store the user's information across requests itself; you can no longer parse the cookies each time a request comes in.  (Existing apps that are seeing "OAuthException: This authorization code has been used" will need to change their behavior.)
+
 In order to use OAuth -- the clean and modern way to verify yourself to Facebook -- you have to get tokens for your users.  If you're using the Javascript library, you can get the OAuth token from the cookies it creates (see below for non-Javascript methods).  Facebook's Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
 
 Let's test that.  I've taken some real-live cookies from a website a friend and I are working on, which uses Koala for cookie validation.  (I've manually added some line breaks for legibility.)
@@ -30,10 +32,6 @@ And then run:
 # "expires"=>"1272909600", "uid"=>"2905623", "sig"=>"a76960c0c3669470f7ca53b53e034ac4",
 # "secret"=>"QR_id58vqV_qW7MnfJlmLw__",  "access_token"=>"190889632882|2.U25mFtixF8Pqth45AtnsBQ__.
 # 3600.1272909600-2905623|DNjswq9Q-fKDrP60TY76Tv8GxCc."
-# if you just want the user:
-@oauth.get_user_from_cookies(cookies)
-# => "2905623"
-# note: this is a string, not an integer, for compatibility with the get_user_info_from_cookies hash
 ```
 
 There you go -- you have a validated user ID and an access token to boot.  (I've manually added some line breaks for legibility.)  Of course, if the cookies aren't valid (expired, falsified, etc.) the method will simply return nil.
