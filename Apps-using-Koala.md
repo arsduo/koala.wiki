@@ -8,3 +8,4 @@ A partial list of sites and apps using Koala:
 * [[Hall|https://hall.com]]
 * [[Involver Conversation Suite|http://www.involver.com/products/conversation-suite/]]
 * [[Kohls Cares for Kids|http://apps.facebook.com/kohlscares/]]
+* [[Picturelife (photo backup)|https://picturelife.com/]]
