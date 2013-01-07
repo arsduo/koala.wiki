@@ -82,4 +82,4 @@ p. Of course, all that's time consuming.  You want 10 users, all with friends, w
 => hash_of_10_users
 ```
 
-p. All those users will have the permissions you specify, and they will all be linked together as friends.  *Please note* that this can be a very slow process, because of the number of API calls involved (somewhere on the order of 100 calls for a 10 person network -- 10 creates, then 45 befriends, each of which requires two calls).
+p. All those users will have the permissions you specify, and they will all be linked together as friends.  *Please note* that this can be a very slow process, because of the number of API calls involved (somewhere on the order of 100 calls for a 10 person network -- 10 creates, then 45 befriends, each of which requires two calls). Also note that the "create_network" method only works this way when installed_status is true.
