@@ -1,6 +1,6 @@
 Sometimes, a Facebook user isn't just a Facebook user, she's a Page.  The Graph API makes it straightforward to act as a Page a user manages.
 
-First, you need a user access token with the `manage_pages` permission and authenticate as this user:
+First, you need a user access token with the `manage_pages` permission (you may need other permissions, such as `publish_stream`, depending on what you want to do) and authenticate as this user:
 
 ```ruby
 @user_graph = Koala::Facebook::API.new(user_access_token)
@@ -27,7 +27,7 @@ Use the page token to authenticate as a page and use Graph API as normal
 @page_graph.get_object('me') # I'm a page
 @page_graph.get_connection('me', 'feed') # the page's wall
 @page_graph.put_wall_post('post on page wall') # post as page, requires publish_stream permission
+@page_graph.put_connections(page_id, 'feed', :message => message, :picture => picture_url, :link => link_url)
 ```
 
-### Note:
-Facebook has currently a bug and possible ignores the page_token and instead relies on the 'voice' as set when visiting the page. This happens eg when posting comments or likes. The [November 2012 migration](https://developers.facebook.com/blog/post/2012/08/15/platform-updates--operation-developer-love/) (look for  'Actor name will always match the access token') should fix this.
+To a large extent, acting like a page on Facebook is similar to acting like a user -- the same methods and calls will usually work.
