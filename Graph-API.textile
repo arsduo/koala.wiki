@@ -1,6 +1,6 @@
 The Graph API is the core of Facebook's new interface.  Let's play with it.
 
-h4. Graph API: now in your browser!
+h4. Graph API in your browser!
 
 Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the API.  Facebook has released a "Graph API Explorer":http://developers.facebook.com/tools/explorer/, which lets you get an access token and explore the Graph easily.  You can also make requests directly in your browser; for each example coming up, I include a link to the equivalent query.  (If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  Try your own nickname!)  
 
@@ -72,15 +72,6 @@ p. You can also searches public posts for the keyword of your choice:
 @graph.search("koala")
 # => {"data"=> [{"from"=>{"name"=>"Amy", ...}, "id"=>....,
 #     "message"=>"My apartment is infested with koala bears...."}]}
-```
-
-p. You can also pass nil as the first parameter to #search in conjunction with a "type" argument to see all of the public objects of a given type:
-
-```ruby
-# http://graph.facebook.com/search?type=post
-@graph.search(nil, {:type => "post"})
-# => {"data"=> [{"from"=>{"name"=>"Bob", ...}, "id"=>....,
-#     "message"=>"I hope everyone can read this message...."}]}
 ```
 
 If you want to retrieve several objects without having to make a bunch of facebook calls, just call the get_objects method.
