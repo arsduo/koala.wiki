@@ -41,6 +41,8 @@ Additional parameters can be passed after the path/file/etc. and optional conten
 # so for instance
 @graph.put_picture(file, content_type, {:message => "My upload message"}, "me")
 @graph.put_picture(params[:file], {:message => "Message"}, my_album_id)
+# videos take title instead of message params
+@graph.put_video(file, content_type, {:title => "My upload message for video"}, "me")
 ```
 
 See the Graph API "Photo reference":http://developers.facebook.com/docs/reference/api/photo/ and "Video reference":http://developers.facebook.com/docs/reference/api/video/ for all available parameters (if any).
