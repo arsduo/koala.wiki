@@ -98,8 +98,7 @@ Now that you have the URL, you can send your user there.  Once she's logged into
 
 ```ruby
 @oauth.url_for_access_token(code)
-# => "https://graph.facebook.com/oauth/access_token?client_id=#{app_id}&redirect_uri=#{callback_url}&
-client_secret=#{app_secret}&code=#{code}"
+# => "https://graph.facebook.com/oauth/access_token?client_id=#{app_id}&redirect_uri=#{callback_url}&client_secret=#{app_secret}&code=#{code}"
 ```
 
 Of course, having a URL isn't the same as having the access code.  Don't worry -- there's a method for that.
