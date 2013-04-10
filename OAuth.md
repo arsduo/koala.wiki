@@ -75,8 +75,7 @@ Let's walk through it together.  Koala makes it easy to generate the URLs you ne
 
 ```ruby
 @oauth = Koala::Facebook::OAuth.new(api_key, app_secret, callback_url)
-# => #<Koala::Facebook::OAuth:0x1017177b0 @app_id=#{your_app_id}, @oauth_callback_url=#{your_callback_url}, 
-@app_secret=#{your_secret_code}>
+# => #<Koala::Facebook::OAuth:0x1017177b0 @app_id=#{your_app_id}, @oauth_callback_url=#{your_callback_url}, @app_secret=#{your_secret_code}>
 ```
 
 Now we can use @oauth to generate the URL for the authentication code.  url_for_oauth_code takes a hash, which can include the :permissions you want (either as an array or a comma-separated string,) and a :callback URL (in case you want to point the callback to a specific address in your domain.)
