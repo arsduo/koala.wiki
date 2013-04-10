@@ -65,7 +65,7 @@ p. As well as details about individual public stories:
 #    }
 ```
 
-p. You can also searches public posts for the keyword of your choice:
+p. You can also search public posts for the keyword of your choice:
 
 ```ruby
 # http://graph.facebook.com/search?q=koala
