@@ -91,7 +91,7 @@ Public data's cool, but it's often not enough.  You want to know who your users 
 # => Koala::Facebook::APIError: An access token is required to request this resource.
 ```
 
-p. We'll go over getting an access token <a href="#koalaOAuth">in a moment</a>.  For now, head over to <a href="http://graph.facebook.com" target="_blank">http://graph.facebook.com</a> -- Facebook's Graph API developer site has a bunch of links, any of which will provide you with an access token.  Copy that from the URL, and check out what you can do now:
+p. We'll go over getting an access token [[in a moment|OAuth#oauth-urls-and-tokens]].  For now, head over to <a href="http://graph.facebook.com" target="_blank">http://graph.facebook.com</a> -- Facebook's Graph API developer site has a bunch of links, any of which will provide you with an access token.  Copy that from the URL, and check out what you can do now:
 
 ```ruby
 # first, initialize a Graph API with your token
