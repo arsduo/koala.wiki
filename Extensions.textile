@@ -26,11 +26,12 @@ h5. make_request
 Koala channels all requests through the Koala.make_request method, which then (after 1.2beta) calls Koala::HTTPService.make_request.  If you want to implement request logging, add more sophisticated timeout handling, analyze request parameters or results, etc., the easiest way is to subclass HTTPService and override the make_request method:
  
 ```ruby
-module MyHTTPService < Koala::HTTPService
+module MyHTTPService
+  include Koala::HTTPService
   def self.make_request(path, args, verb, options = {})
     before_stuff
     # make the request
-    result = super
+    result = Koala::HTTPService.make_request(path, args, verb, options)
     # return the body of the result as a Koala::Response object
     after_stuff
     result
