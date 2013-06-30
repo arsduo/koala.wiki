@@ -55,6 +55,7 @@ p. Check out our different wiki pages for more information:
 * [[Testing]]: how to test Koala
 
 "The complete list of wiki pages":https://github.com/arsduo/koala/wiki/_pages has additional examples, how-to's, and more.
+Also check out "Koala on Hacker Notes":http://www.thehackernotes.com/arsduo/koala
 
 h4. Follow us!
 
