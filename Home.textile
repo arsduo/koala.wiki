@@ -45,7 +45,7 @@ p. Check out our different wiki pages for more information:
 * [[Rest API]]: using the legacy REST API
 * [[OAuth]]: all things authentication
 * [[Realtime Updates]]: subscribing to users' changing info
-* [[Batch Requests]]: get multiple objects
+* [[Batch Requests]]: get multiple objects in one call
 * [[Uploading Photos and Videos]]: upload photos via the Graph API
 * [[Test Users]]: creating and managing test users 
 * [[Acting as a Page]]: how to interact with Facebook on behalf of your Page
