@@ -1,4 +1,4 @@
-Ryan Barrett's [mockfacebook](https://github.com/rogerhu/mockfacebook) is a standalone HTTP server that implements Facebook's FQL and Graph API, providing an easy and useful way to run your unit and integration tests against a realistic Facebok interface.
+Ryan Barrett's [mockfacebook](https://github.com/rogerhu/mockfacebook) is a standalone HTTP server that implements Facebook's FQL and Graph API, providing an easy and useful way to run your unit and integration tests against a realistic Facebook interface.
 
 Using Koala with mockfacebook is easy -- just add the following snippet to your spec_helper:
 
