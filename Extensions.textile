@@ -4,11 +4,11 @@ If you need something that Koala doesn't supply out of the box, there are severa
 
 h4. Changes with 1.2
 
-Originally, we implemented a homebrew set of HTTPService modules, which could be used to make requests from Typhoeus or Net::HTTP.  With 1.2, we've switched Koala over to [Faraday](https://github.com/technoweenie/faraday), a modular, Rack-like library for making HTTP requests.  This will be an entirely transparent change for most users, unless you've done development against our old HTTPService infrastructure.  If you have, or if you want to, read on for more information on how Koala works as of 1.2.
+Originally, we implemented a homebrew set of HTTPService modules, which could be used to make requests from Typhoeus or Net::HTTP.  With 1.2, we've switched Koala over to "Faraday":https://github.com/technoweenie/faraday, a modular, Rack-like library for making HTTP requests.  This will be an entirely transparent change for most users, unless you've done development against our old HTTPService infrastructure.  If you have, or if you want to, read on for more information on how Koala works as of 1.2.
 
 h4. HTTP Libraries
 
-With Koala (1.2beta and beyond), you can use any of the HTTP libraries Faraday supports out of the box; if your preferred library isn't supported yet, you can also write your own adapter.  The [Typhoeus module](https://github.com/technoweenie/faraday/blob/master/lib/faraday/adapter/typhoeus.rb) is a good example of how Faraday adapters are structured.  
+With Koala (1.2beta and beyond), you can use any of the HTTP libraries Faraday supports out of the box; if your preferred library isn't supported yet, you can also write your own adapter.  The "Typhoeus module":https://github.com/technoweenie/faraday/blob/master/lib/faraday/adapter/typhoeus.rb is a good example of how Faraday adapters are structured.  
 
 To change the HTTP library Koala/Faraday uses, just define Faraday.default_adapter somewhere in your code:
 
@@ -45,4 +45,4 @@ Simple!
 
 h5. Faraday middlware
 
-If you want to reuse your code in other places (your own Faraday requests, the Twitter gem, etc.), writing Faraday middleware is the way to go.  Writing middleware is more complicated than wrapping the HTTPService, but potentially more powerful.  To get a sense of how Faraday middleware works, check out the [JSON middlware](https://github.com/technoweenie/faraday/blob/master/lib/faraday/request/json.rb) as an example.  (At some point we'll add some examples here.)
+If you want to reuse your code in other places (your own Faraday requests, the Twitter gem, etc.), writing Faraday middleware is the way to go.  Writing middleware is more complicated than wrapping the HTTPService, but potentially more powerful.  To get a sense of how Faraday middleware works, check out the "JSON middleware":https://github.com/technoweenie/faraday/blob/master/lib/faraday/request/json.rb as an example.  (At some point we'll add some examples here.)
