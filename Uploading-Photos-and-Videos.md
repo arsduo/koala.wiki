@@ -1,6 +1,6 @@
 In order to upload a photo or video to Facebook, your application must have the publish_stream permission; to access the photo after uploading it, you'll also need user_photos or user_videos.  See [[OAuth]] for more information on how to request extended permissions for your application using Koala.
 
-h3. Uploading a photo or video
+###Uploading a photo or video
 
 The GraphAPI and GraphAndRestAPI classes (and the API class as of 1.2) contain the put_picture and put_video method to easily upload media:
 
@@ -30,8 +30,10 @@ The GraphAPI and GraphAndRestAPI classes (and the API class as of 1.2) contain t
 ```
 
 For paths and File objects, you can supply a content type as a second argument.  
+
 ```ruby
 @graph.put_picture(file_with_weird_extension, content_type)
+
 ```
 If a content type is not provided, we'll attempt to detect it automatically using MIME::Types (if available) and or file extension for very common types (if not).  In some cases (IO objects, undescriptive filenames), you may be required to explicitly provide the content type yourself.
 
@@ -47,7 +49,7 @@ Additional parameters can be passed after the path/file/etc. and optional conten
 
 See the Graph API "Photo reference":http://developers.facebook.com/docs/reference/api/photo/ and "Video reference":http://developers.facebook.com/docs/reference/api/video/ for all available parameters (if any).
 
-h3. Uploading a photo to a specific album
+###Uploading a photo to a specific album
 
 By default, put_picture will upload the photo to the currenly logged-in user's profile.  (Facebook will actually create an album for your application if it has not done so already, and place the photo in there.)  
 
@@ -60,7 +62,7 @@ If you have a specific album to which you'd like to upload a photo, you can pass
 
 This will upload the file to the album with ID 123456.  You can also pass in other user's IDs to post to their wall.
 
-h4. IO objects
+####IO objects
 
 If you want to upload a StringIO, you'll need to use an adapter that supports uploading IOs.  Typhoeus currently does not.  Pre-1.2, Koala would automatically switch to the Net::HTTP service for you; with 1.2 and above, you'll need to set the adapter yourself:
 
