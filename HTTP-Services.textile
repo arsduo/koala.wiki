@@ -24,7 +24,7 @@ end
 This stack, by default, has three parts: 
 * multipart: detects if you're uploading files, and if so turns the request into a properly formatted multipart post
 * url_encoded: properly convert request params to "www-form-urlencoded"
-* default_adapter: uses whichever HTTP library you define as the default to make the request (:typheous, :net_http, ":etc":https://github.com/technoweenie/faraday/tree/master/lib/faraday/adapter)
+* default_adapter: uses whichever HTTP library you define as the default to make the request (:typhoeus, :net_http, ":etc":https://github.com/technoweenie/faraday/tree/master/lib/faraday/adapter)
 
 If you simply want to use a specific HTTP library, you can specify that in your application initialization, and Koala will automatically use it:
 
