@@ -1,4 +1,4 @@
-In order to upload a photo or video to Facebook, your application must have the publish_stream permission; to access the photo after uploading it, you'll also need user_photos or user_videos.  See [[OAuth]] for more information on how to request extended permissions for your application using Koala.
+In order to upload a photo or video to Facebook, your application must have the `publish_actions` permission; to access the photo after uploading it, you'll also need `user_photos` or `user_videos`.  See [[OAuth]] for more information on how to request extended permissions for your application using Koala.
 
 ###Uploading a photo or video
 
