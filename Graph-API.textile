@@ -35,21 +35,16 @@ p. And Pages:
       # => {"name"=>"Context Optional, Inc.", "id"=>"7204941866", ....}
       ```
 
-p. Even anonymously, you can get certain connections like a Page's feed:
+p. You can get certain also Page's feed:
 
       ```ruby
       # http://graph.facebook.com/contextoptional/feed
-      @graph.get_connections("contextoptional", "feed")
-      # => array_of_stream stories
-      ```
-
-p. Or pictures:
-
-      ```ruby
-      # http://graph.facebook.com/koppel/picture
-      @graph.get_picture("koppel")
-      # => "http://profile.ak.fbcdn.net/v224/784/109/q2905623_7065.jpg"
-      ```
+      client = Koala::Facebook::API.new(oauth_token)
+      client.get_connection('someuser', 'posts',
+                          {limit: @options[:max_items],
+                            fields: ['message', 'id', 'from', 'type',
+                                      'picture', 'link', 'created_time', 'updated_time'
+                              ]})
 
 p. _Note:_ You can pass a 'type' hash key with a value of 'small', 'normal', 'large', or 'square' to obtain different picture sizes, with the default being 'square'.  Also, you may need the user_photos permission. 
 
