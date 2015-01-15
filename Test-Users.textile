@@ -29,7 +29,7 @@ p. The first thing you'll probably do is to create a test user.  #create takes t
 
 p. Side note: Facebook doesn't have a method to update permissions or installed status on an existing user, though you can update name and password.  If you need to a different configuration, you need to delete the user and create a new one.
 
-p. Once you've started using the API, you may want to go back and see which test users are installed.  (This is particularly important, since each application can only have 500 test users at a time.)
+p. Once you've started using the API, you may want to go back and see which test users are installed.  (This is particularly important, since each application can only have 2000 test users.)
 
 ```ruby
 @test_users.list
