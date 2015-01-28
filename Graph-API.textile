@@ -45,6 +45,7 @@ p. You can get certain also Page's feed:
                             fields: ['message', 'id', 'from', 'type',
                                       'picture', 'link', 'created_time', 'updated_time'
                               ]})
+      ```
 
 p. _Note:_ You can pass a 'type' hash key with a value of 'small', 'normal', 'large', or 'square' to obtain different picture sizes, with the default being 'square'.  Also, you may need the user_photos permission. 
 
