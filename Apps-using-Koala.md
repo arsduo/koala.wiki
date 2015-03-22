@@ -1,5 +1,6 @@
 A partial list of sites and apps using Koala:
 
+* [[CarSocial|https://car.social/]]
 * [[AdmissionSplash|http://apps.facebook.com/admissionsplash/]]
 * [[ChampSplash|http://apps.facebook.com/champsplash/]]
 * [CaptainUp](http://captainup.com)
