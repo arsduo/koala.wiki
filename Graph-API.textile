@@ -61,14 +61,6 @@ p. As well as details about individual public stories:
       #    }
       ```
 
-p. You can also search public posts for the keyword of your choice:
-
-      ```ruby
-      # http://graph.facebook.com/search?q=koala
-      @graph.search("koala")
-      # => {"data"=> [{"from"=>{"name"=>"Amy", ...}, "id"=>....,
-      #     "message"=>"My apartment is infested with koala bears...."}]}
-      ```
 
 If you want to retrieve several objects without having to make a bunch of facebook calls, just call the get_objects method.
       ```ruby
@@ -117,6 +109,15 @@ p. Some newer Facebook calls take three parts -- for instance, let's say you wan
       ```
 
 p. With a user's access token, you get any public information, plus additional information through extended permissions ([[see the OAuth section|OAuth]]).
+
+p. You can also search for users/pages/events/groups for the keyword of your choice:
+
+      ```ruby
+      # http://graph.facebook.com/search?q=koala&type=place
+      @graph.get_connection('search', type: :place)
+      # => [{"category"=>"Attractions/things to do", ...
+      #     "name"=>"Maru Koala & Animal Park"}]}
+      ```
 
 h3. Writing to the Graph
 
