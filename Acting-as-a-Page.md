@@ -26,8 +26,8 @@ Use the page token to authenticate as a page and use Graph API as normal
 
 @page_graph.get_object('me') # I'm a page
 @page_graph.get_connection('me', 'feed') # the page's wall
-@page_graph.put_wall_post('post on page wall') # post as page, requires publish_stream permission
+@page_graph.put_wall_post('post on page wall') # post as page, requires new publish_pages permission
 @page_graph.put_connections(page_id, 'feed', :message => message, :picture => picture_url, :link => link_url)
 ```
 
-To a large extent, acting like a page on Facebook is similar to acting like a user -- the same methods and calls will usually work. Note: to use publish_actions for pages your Facebook app must be live to the public.
+To a large extent, acting like a page on Facebook is similar to acting like a user -- the same methods and calls will usually work. 
