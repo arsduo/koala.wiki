@@ -22,7 +22,7 @@ Start by installing the gem:
 
 Or with Bundler:
 ```ruby
-gem "koala"
+gem 'koala'
 ```
 
 p. Once that's done, using Koala is simple:
