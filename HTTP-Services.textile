@@ -88,6 +88,10 @@ h3. :format
 
 :format set to :json will send POST/PUT requests as JSON (content type set to application/json and request body rendered with `.to_json`), which is useful for some Facebook endpoints.
 
+h3. :preserve_form_arguments
+
+For certain APIs (such as the "Ads API":https://developers.facebook.com/docs/marketing-api/adgroup/v2.4, social_prefs and view_tags), you may want to pass array arguments straight through to the API rather than having them be reformatted as comma-separated strings. You can provide preserve_form_arguments: true on a global or per-request basis to prevent Koala from reformatting those arrays into a format Facebook won't understand.
+
 h3. :use_ssl
 
 If set to true, Koala will make all requests or an individual request (depending on where it's set) via SSL, regardless of the type of request.  By default, requests without access tokens are done over http, and those with tokens are done over https (Facebook has hinted at eventually requiring SSL and tokens for all requests).
