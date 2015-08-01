@@ -2,8 +2,6 @@ p. Koala uses "Faraday":http://github.com/technoweenie/faraday to make requests 
 
 p. If you'd like further customize how Koala handles requests, see [[Extensions]].
 
-p. _Note_: for information on pre-1.2 HTTP configuration, please see this wiki page's history.
- 
 h2. Global HTTP Options
 
 p. These options can be set on Koala.http_service (which outside of mock testing points to Koala::HTTPService), and will be applied to every request. 
@@ -85,6 +83,10 @@ If set to true, the request is sent to the <a href="http://developers.facebook.c
 # Sends a request to http://beta.graph.facebook.com 
 @graph.get_object('me', {}, {:beta => true})
 ```
+
+h3. :format
+
+:format set to :json will send POST/PUT requests as JSON (content type set to application/json and request body unchanged), which is useful for some Facebook endpoints.
 
 h3. :use_ssl
 
