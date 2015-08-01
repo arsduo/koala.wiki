@@ -86,7 +86,7 @@ If set to true, the request is sent to the <a href="http://developers.facebook.c
 
 h3. :format
 
-:format set to :json will send POST/PUT requests as JSON (content type set to application/json and request body unchanged), which is useful for some Facebook endpoints.
+:format set to :json will send POST/PUT requests as JSON (content type set to application/json and request body rendered with `.to_json`), which is useful for some Facebook endpoints.
 
 h3. :use_ssl
 
