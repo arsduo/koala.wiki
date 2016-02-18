@@ -41,9 +41,9 @@ Additional parameters can be passed after the path/file/etc. and optional conten
 ```ruby
 @graph.put_picture(file, content_type, facebook_arguments = {}, user_or_album_id, http_options = {})
 # so for instance
-@graph.put_picture(file, content_type, {:message => "My upload message"}, "me")
-@graph.put_picture(params[:file], {:message => "Message"}, my_album_id)
-# videos take title instead of message params
+@graph.put_picture(file, content_type, {:caption => "My upload message"}, "me")
+@graph.put_picture(params[:file], {:caption => "Message"}, my_album_id)
+# videos take title instead of caption params
 @graph.put_video(file, content_type, {:title => "My upload message for video"}, "me")
 ```
 
@@ -56,7 +56,7 @@ By default, put_picture will upload the photo to the currenly logged-in user's p
 If you have a specific album to which you'd like to upload a photo, you can pass in the album's ID as the third parameter to put_picture:
 
 ```ruby
-@graph.put_picture(file, { "message" => "This is the photo caption" }, 123456)
+@graph.put_picture(file, { "caption" => "This is the photo caption" }, 123456)
 # => { "id" => FACEBOOK_UID_FOR_THE_PHOTO }
 ```
 
