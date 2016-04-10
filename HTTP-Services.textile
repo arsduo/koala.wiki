@@ -111,7 +111,7 @@ For instance, as of Faraday 0.9.1, you can set request timeouts like so:
 Koala.http_service.http_options = {
   request: {
     timeout: 5,
-    open_timeout: 2
+    open_timeout: 2 # Net::HTTP adapter only
   }
 }
 ```
