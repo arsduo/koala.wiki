@@ -105,6 +105,19 @@ h3. SSL, proxy, timeout, and other Faraday options
 
 p. Various HTTP For additional options will be available for your HTTP library of choice.  Check out the "implementation of the relevant adapter":https://github.com/technoweenie/faraday/tree/master/lib/faraday/adapter for more details.
 
+For instance, as of Faraday 0.9.1, you can set request timeouts like so:
+
+```
+Koala.http_service.http_options = {
+  request: {
+    timeout: 5,
+    open_timeout: 2
+  }
+}
+```
+
+(Future version of Faraday may be different, so if this doesn't work please consult the docs for that gem.)
+
 h4. :ca_file, :ca_path
 
 p. You may find it necessary to specify the certificate file or path to avoid OpenSSL errors.  For more information, see "this blog entry":http://martinottenwaelter.fr/2010/12/ruby19-and-the-ssl-error/ (thanks to Nitin Pande for his help with this).  These options can also be provided on a per-request basis.
