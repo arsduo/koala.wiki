@@ -83,12 +83,12 @@ Now we can use @oauth to generate the URL for the authentication code.  url_for_
 ```ruby
 @oauth.url_for_oauth_code
 # => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}"
-@oauth.url_for_oauth_code(:permissions => "publish_stream")
-# => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}&scope=publish_stream"
+@oauth.url_for_oauth_code(:permissions => "publish_actions")
+# => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}&scope=publish_actions"
 # you can provide your own token to protect against cross-site request forgery (CSRF)
 # this is highly recommended
 # see https://developers.facebook.com/docs/howtos/login/server-side-login/
-@oauth.url_for_oauth_code(:permissions => "publish_stream", :state => "RANDOMSTRING")
+@oauth.url_for_oauth_code(:permissions => "publish_actions", :state => "RANDOMSTRING")
 # => "https://graph.facebook.com/oauth/authorize?client_id=#{app_id}&redirect_uri=#{callback_url}&scope=publish_stream&state=SOMERANDOMSTRING"
 ```
 
