@@ -1,6 +1,6 @@
 Here are a few tips for using Koala with your Rails application.  It seems to be a popular topic on the "Koala Google Group":http://groups.google.com/group/koala-users, so hopefully this helps a little bit.
 
-_FYI_: Koala works with both Rails 2 and Rails 3, as well both Ruby 1.8 and Ruby 1.9.
+_FYI_: Koala works with both Rails 3 and Rails 4, as well both Ruby 1.9 and Ruby 2.0.
 
 h2. Configuration file
 
