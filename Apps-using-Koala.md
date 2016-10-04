@@ -11,3 +11,4 @@ A partial list of sites and apps using Koala:
 * [[Kohls Cares for Kids|http://apps.facebook.com/kohlscares/]]
 * [[Picturelife (photo backup)|https://picturelife.com/]]
 * [Tortuba](https://tortuba.com/) - Scuba/Free diving logbook to identify & share marine life
+* [facebook-cli](https://github.com/specious/facebook-cli) - A command line interface to Facebook
