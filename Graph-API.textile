@@ -119,6 +119,10 @@ p. You can also search for users/pages/events/groups for the keyword of your cho
       #     "name"=>"Maru Koala & Animal Park"}]}
       ```
 
+p. To request user's birthday (and other special fields) you need to send your FB application for special review with indication of reason why you need this information. Once this step is done you can get access to birthday by follow code: 
+
+      @graph.get_object("me?fields=birthday")
+
 h3. Writing to the Graph
 
 Reading's all well and good, but no discussion of the graph would be complete without some writing.  In order to write to the social graph, you'll need to prompt your user for the publish_stream extended permission ([[see the OAuth section|OAuth]]).
