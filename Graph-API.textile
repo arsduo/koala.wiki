@@ -121,7 +121,9 @@ p. You can also search for users/pages/events/groups for the keyword of your cho
 
 p. To request user's birthday (and other special fields) you need to send your FB application for special review with indication of reason why you need this information. Once this step is done you can get access to birthday by follow code: 
 
+      ```ruby
       @graph.get_object("me?fields=birthday")
+      ```
 
 h3. Writing to the Graph
 
