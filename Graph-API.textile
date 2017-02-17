@@ -114,7 +114,7 @@ p. You can also search for users/pages/events/groups for the keyword of your cho
 
       ```ruby
       # http://graph.facebook.com/search?q=koala&type=place
-      @graph.get_connection('search', type: :place)
+      @graph.search('koala', type: :place)
       # => [{"category"=>"Attractions/things to do", ...
       #     "name"=>"Maru Koala & Animal Park"}]}
       ```
