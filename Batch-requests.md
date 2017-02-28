@@ -1,19 +1,24 @@
+Facebook makes it easy to send multiple requests at once, which is *way* faster than sending them
+all individually.
+
 Here are some Batch Request examples taken directly from the test cases.  It's nicely self-explanatory.
 
-Make sure to read [[Facebook's documentation|http://developers.facebook.com/docs/api/batch/]], it's very useful.  Note that you can currently only make up to 50 requests at once, so if you have more to make you'll need to split them up (see example at the bottom of the page).
+Make sure to read [[Facebook's documentation|http://developers.facebook.com/docs/api/batch/]], it's
+very useful.  Note that you can currently only make up to 50 requests at once, so if you have more
+to make you'll need to split them up (see example at the bottom of the page).
 
 ```ruby
 before :each do
-  @api = Koala::Facebook::API.new(my_access_token) 
+  @api = Koala::Facebook::API.new(my_access_token)
 end
 
 it "can get two results at once" do
-  me, koppel = @api.batch do |batch_api|
+  me, facebook = @api.batch do |batch_api|
     batch_api.get_object('me')
-    batch_api.get_object('koppel')
+    batch_api.get_object('facebook')
   end
   me['id'].should_not be_nil
-  koppel['id'].should_not be_nil
+  facebook['id'].should_not be_nil
 end
 
 it 'should be able to make mixed calls inside of a batch' do
@@ -59,17 +64,6 @@ it "handles different request methods" do
     batch_api.delete_object(wall_post)
   end
 end
-
-it "allows FQL" do
-  result = @api.batch do |batch_api|
-    batch_api.fql_query("select name from user where uid=4")
-  end
-
-  fql_result = result[0]
-  fql_result[0].should be_a(Hash)
-  fql_result[0]["name"].should == "Mark Zuckerberg"
-end
-
 
 it "posts binary files" do
   file = File.open(File.join(File.dirname(__FILE__), "..", "fixtures", "beach.jpg"))
@@ -148,7 +142,7 @@ Example of slicing requests into groups of 50 to comply with Facebook limits:
 
 ```ruby
 # example from test_users.rb
-test_user_list.each_slice(50) do |users| 
+test_user_list.each_slice(50) do |users|
   self.api.batch(options) {|batch_api| users.each {|u| batch_api.delete_object(u["id"]) }}
 end
 ```

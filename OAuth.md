@@ -1,8 +1,29 @@
-Koala also includes an OAuth class, which helps with several common authentication-related tasks: verifying cookies, verifying signatures from Facebook, and generates authentication URLs.
+## Use Omniauth for your App's Authentication
+
+Omniauth and the Omniauth Facebook plugin are fantastic tools for logging users in and getting
+an token to access the Facebook APIs on their behalf. (This is what I do in my own projects.)
+
+There may be cases in which you want to handle OAuth processing yourself, and that's cool. Koala
+includes an OAuth class, which helps with several common authentication-related tasks: verifying
+cookies, verifying signatures from Facebook, and generates authentication URLs.
+
+### Application Access Tokens
+
+Facebook applications can also get their own access tokens, which can be used to manage realtime updates and perform certain other sessionless activities.  To get your app's access token, just run:
+
+```ruby
+@oauth.get_app_access_token
+# => #{app_access_token}
+# these don't expire, but you can still get the hash with get_app_access_token_info
+```
+
+## Historical OAuth documentation
+
+The OAuth references below are likely somewhat out of date relative to Facebook's libraries --
+Omniauth handles many of the cases that these methods used to do. If you see an error, I'd be super
+grateful if you open an issue to let me know.
 
 ## Cookie Parsing
-
-***Important note:*** with the [Facebook changes](https://developers.facebook.com/roadmap/completed-changes/#december-2012) implemented on December 5, 2012, the code embedded in cookies can only be redeemed once; it was previously possible to redeem the code multiple times.  In practice, this means that your application must securely store the user's information across requests itself; you can no longer parse the cookies each time a request comes in.  (Existing apps that are seeing "OAuthException: This authorization code has been used" will need to change their behavior.)
 
 In order to use OAuth -- the clean and modern way to verify yourself to Facebook -- you have to get tokens for your users.  If you're using the Javascript library, you can get the OAuth token from the cookies it creates (see below for non-Javascript methods).  Facebook's Javascript library (formerly Facebook Connect) is awesome -- small, clean, and very useful for adding social touches to your website.  It'll take care of logging the user in and it handles all the OAuth token craziness behind the scenes.  All you have to do is verify the cookies are legit -- the user is indeed who his browser says he is.
 
@@ -15,7 +36,7 @@ session_key=2.U25mFtixF8Pqth45AtnsBQ__.3600.1272909600-2905623&
 sig=a76960c0c3669470f7ca53b53e034ac4&uid=2905623\"", [other cookies]...}
 ```
 
-The important cookie is the fbs_#{app_id} cookie, which contains a string (complete with inner quotes) containing all the information you need to verify Facebook has, indeed, confirmed this user.  
+The important cookie is the fbs_#{app_id} cookie, which contains a string (complete with inner quotes) containing all the information you need to verify Facebook has, indeed, confirmed this user.
 
 To verify the cookies, just instantiate an instance of Koala's OAuth helper:
 
@@ -28,7 +49,7 @@ And then run:
 
 ```ruby
 @oauth.get_user_info_from_cookies(cookies)
-# => {"session_key"=>"2.U25mFtixF8Pqth45AtnsBQ__.3600.1272909600-2905623", 
+# => {"session_key"=>"2.U25mFtixF8Pqth45AtnsBQ__.3600.1272909600-2905623",
 # "expires"=>"1272909600", "uid"=>"2905623", "sig"=>"a76960c0c3669470f7ca53b53e034ac4",
 # "secret"=>"QR_id58vqV_qW7MnfJlmLw__",  "access_token"=>"190889632882|2.U25mFtixF8Pqth45AtnsBQ__.
 # 3600.1272909600-2905623|DNjswq9Q-fKDrP60TY76Tv8GxCc."
@@ -54,7 +75,7 @@ signed_request = "LONG_STRING_OF_CHARACTERS"
 # dummy app ID, secret provided by Facebook
 @oauth = Koala::Facebook::OAuth.new(12345, "13750c9911fec5865d01f3bd00bdf4db")
 @oauth.parse_signed_request(signed_request)
-# note: this will fail for you because the signed params are over an hour old, but it would produce: 
+# note: this will fail for you because the signed params are over an hour old, but it would produce:
 # => {"iv"=>"fDLJCW-yiXmuNa24eSarJg", "payload"=>"LONG_STRING_OF_CHARACTERS", "algorithm"=>"AES-256-CBC HMAC-SHA256", "issued_at"=>1287601988}
 ```
 
@@ -62,7 +83,7 @@ signed_request = "LONG_STRING_OF_CHARACTERS"
 
 **Recommendation:** instead of managing the OAuth flow on your own, use OmniAuth or another authentication framework.  Using their solid implementations will let you focus on building your app rather working through codes and redirects.  However, if for some reason you have or prefer to handle the redirect-based OAuth token process yourself, have no fear: Koala supports what you need.
 
-If you're building a website, you should consider using the Javascript library as described above, which is simple, prettier than redirects, and easy to use for both you and your users.  The cookie format has been stable, though it's technically open to change without notice if security issues arise.  
+If you're building a website, you should consider using the Javascript library as described above, which is simple, prettier than redirects, and easy to use for both you and your users.  The cookie format has been stable, though it's technically open to change without notice if security issues arise.
 
 To learn more about OAuth, check out Facebook's page on OAuth authentication at <a href="http://developers.facebook.com/docs/api#authorization" target="_blank">http://developers.facebook.com/docs/api#authorization</a>.
 
@@ -123,16 +144,6 @@ Though, why do in two steps what you can do in one?
 # or, if you want the expiration date as well:
 @oauth.get_access_token_info(code)
 # => {"expires" => #{seconds_from_now}, "access_token" => #{access_token}}
-```
-
-### Application Access Tokens
-
-Facebook applications can also get their own access tokens, which can be used to manage realtime updates and perform certain other sessionless activities.  To get your app's access token, just run:
-
-```ruby
-@oauth.get_app_access_token
-# => #{app_access_token} 
-# these don't expire, but you can still get the hash with get_app_access_token_info
 ```
 
 ### Note on Facebook's secure cookie format

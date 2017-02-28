@@ -30,4 +30,4 @@ Use the page token to authenticate as a page and use Graph API as normal
 @page_graph.put_connections(page_id, 'feed', :message => message, :picture => picture_url, :link => link_url)
 ```
 
-To a large extent, acting like a page on Facebook is similar to acting like a user -- the same methods and calls will usually work. 
+To a large extent, acting like a page on Facebook is similar to acting like a user -- the same methods and calls will usually work.

@@ -1,13 +1,10 @@
-In order to upload a photo or video to Facebook, your application must have the `publish_actions` permission; to access the photo after uploading it, you'll also need `user_photos` or `user_videos`.  See [[OAuth]] for more information on how to request extended permissions for your application using Koala.
+In order to upload a photo or video to Facebook, your application must have the `publish_actions` permission; to access the photo after uploading it, you'll also need `user_photos` or `user_videos`.
 
-###Uploading a photo or video
+### Uploading a photo or video
 
-The GraphAPI and GraphAndRestAPI classes (and the API class as of 1.2) contain the put_picture and put_video method to easily upload media:
+The API class offers the put_picture and put_video method to easily upload media:
 
 ```ruby
-# pre 1.2
-@graph = Koala::Facebook::GraphAPI.new(access_token)
-# 1.2 and later
 @graph = Koala::Facebook::API.new(access_token)
 
 # You can supply several different arguments to put_picture and put_video:
@@ -29,7 +26,7 @@ The GraphAPI and GraphAndRestAPI classes (and the API class as of 1.2) contain t
 @graph.put_video(file_hash)
 ```
 
-For paths and File objects, you can supply a content type as a second argument.  
+For paths and File objects, you can supply a content type as a second argument.
 
 ```ruby
 @graph.put_picture(file_with_weird_extension, content_type)
@@ -49,9 +46,9 @@ Additional parameters can be passed after the path/file/etc. and optional conten
 
 See the Graph API "Photo reference":http://developers.facebook.com/docs/reference/api/photo/ and "Video reference":http://developers.facebook.com/docs/reference/api/video/ for all available parameters (if any).
 
-###Uploading a photo to a specific album
+### Uploading a photo to a specific album
 
-By default, put_picture will upload the photo to the currenly logged-in user's profile.  (Facebook will actually create an album for your application if it has not done so already, and place the photo in there.)  
+By default, put_picture will upload the photo to the currenly logged-in user's profile.  (Facebook will actually create an album for your application if it has not done so already, and place the photo in there.)
 
 If you have a specific album to which you'd like to upload a photo, you can pass in the album's ID as the third parameter to put_picture:
 
@@ -62,9 +59,11 @@ If you have a specific album to which you'd like to upload a photo, you can pass
 
 This will upload the file to the album with ID 123456.  You can also pass in other user's IDs to post to their wall.
 
-####IO objects
+Note that Facebook may limit which albums an app can post to.
 
-If you want to upload a StringIO, you'll need to use an adapter that supports uploading IOs.  Typhoeus currently does not.  Pre-1.2, Koala would automatically switch to the Net::HTTP service for you; with 1.2 and above, you'll need to set the adapter yourself:
+### IO objects
+
+If you want to upload a StringIO, you'll need to use an adapter that supports uploading IOs:
 
 ```
 Faraday.default_adapter = :net_http # or whichever library you want

@@ -35,7 +35,7 @@ h3. Adding or Modifying Your Subscriptions
 # => true
 ```
 
-Remember that before Facebook will respond to your subscription request, it will verify the given callback URL.  We'll get to how to validate your callback URL with Koala a little later.  
+Remember that before Facebook will respond to your subscription request, it will verify the given callback URL.  We'll get to how to validate your callback URL with Koala a little later.
 
 __Note:__ If your callback URL points to the same server from which you are adding/updating a subscription, be sure that your server can handle at least two requests at the same time.  If not, Facebook will not be able to verify the callback URL due to your server being busy.  For example, this can happen if you expose an admin-only interface in your application through which you manage your real-time update subscriptions.
 
@@ -73,11 +73,11 @@ If the token is valid, meet_challenge will return the challenge value in the giv
 
 h3. Verifying Updates
 
-As a security measure, all updates from facebook are signed using X-Hub-Signature: sha1=XXXX where XXX is the sha1 of the json payload using your application secret as the key. You can validate these using validate_update in a controller method, for instance with @oauth being an instance of Koala::Facebook::RealtimeUpdates
+As a security measure, all updates from facebook are signed using X-Hub-Signature: sha1=XXXX where XXX is the SHA1 of the JSON payload (using your application secret as the key). You can validate these using validate_update in a controller method, for instance with @realtime_updates being an instance of Koala::Facebook::RealtimeUpdates:
 
 ```ruby
 def receive_update
-  if @oauth.validate_update(request.body, headers)
+  if @realtime_updates.validate_update(request.body, headers)
     # process update from request.body
   else
     render text: "not authorized", status: 401

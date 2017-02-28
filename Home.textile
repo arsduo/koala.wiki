@@ -1,16 +1,21 @@
-We're excited to announce the release of <a href="http://github.com/arsduo/koala">Koala</a>, a lightweight and flexible Facebook library for Ruby.
+Welcome to <a href="http://github.com/arsduo/koala">Koala</a>, a lightweight and flexible Facebook library for Ruby. This wiki covers a number of use cases you might encounter working with the Facebook API;
+
+As far as I know, all information in here is accurate as of February 28, 2017. **If you find any
+errors** or outdated information, please go ahead and edit the wiki or open up an issue. Facebook
+changes often and it's a lot of work to keep up with it. Your help makes all the difference.
 
 h2. Introductions all around
 
-Using Koala, you have complete access to all of Facebook's APIs --  the [[Graph API|Graph API]] (including [[batch requests]]  and [[photo uploads|Uploading Photos and Videos]]), the [[Rest API|Rest API]], realtime updates, test users, and [[OAuth]] validation.  Before we delve into using Koala to read and write from the social graph, though, it's worth a moment to go over our four goals for the library.
+Using Koala, you have complete access to all of Facebook's APIs --  the [[Graph API|Graph API]] (including [[batch requests]]  and [[photo uploads|Uploading Photos and Videos]]), realtime updates, test users, and [[OAuth]] validation.  Before we delve into using Koala to read and write from the social graph, though, it's worth a moment to go over our four goals for the library.
 
 h4. Koala's goals
-* *Lightweight*: Koala should be as light and simple as Facebook's own new libraries, providing support for the complete API and returning simple JSON hashes.
-* *Fast*: Koala should, out of the box, be quick.  We use Facebook's faster read-only servers whenever possible, and support a variety of HTTP libraries so you can make snappy requests however you like.  That, of course, that brings us to our next topic:
-* *[[Flexible|Extensions]]*: </strong>  Koala should be useful to everyone, regardless of their configuration.  We support Ruby 1.8.7, 1.9.2 and 1.9.3, as well as JRuby, Rubinius, and REE, and use the Faraday library to provide complete flexibility over how HTTP requests are made.
-* *[[Tested|Testing]]*: Koala should have complete test coverage, so you can rely on it.  (Our complete test coverage can be run against either mocked responses or the live Facebook servers.)
 
-Also, we want Koala to be great Ruby, and to be responsive to your needs and suggestions.  Please, feel free to send us a Github message with any suggestions, feedback, or comments you have.
+* *Complete*: Koala should make it easy for you to use any of Facebook's APIs. Because those APIs can change and grow at any time, that means Koala should be...
+* *Lightweight*: Koala should make as few assumptions about either Facebook APIs or how you use them as possible. Thanks to Facebook's solid design, that's relatively easy: you'll mostly work with general methods applicable to any object or edge of the social graph and will get back standard Ruby hashes in response.
+* *[[Flexible|Extensions]]*: Koala should be useful to everyone, regardless of their configuration.  We support all currently-supported versions of MRI, JRuby, and Rubinius, and use the Faraday library to provide complete flexibility over how HTTP requests are made.
+* *[[Tested|Testing]]*: Koala should have complete test coverage, so you can rely on it. (Our complete test coverage can be run against either mocked responses or the live Facebook servers.)
+
+Also, we want Koala to be great Ruby, and to be responsive to your needs and suggestions. Please, feel free to send open up a Github issue with any suggestions, feedback, or comments you have.
 
 h4. Getting the Code
 
@@ -29,40 +34,25 @@ p. Once that's done, using Koala is simple:
 
 ```ruby
 require 'koala'
- 
-# initialize a API connection, for instance
-# 1.2 and beyond:
-@graph = Koala::Facebook::API.new 
-# pre 1.2:
-@graph = Koala::Facebook::GraphAPI.new
+
+# initialize a API connection
+graph = Koala::Facebook::API.new(access_token)
 
 ```
 
 h4. Learning about Koala
 
 p. Check out our different wiki pages for more information:
-* [[Graph API]]: accessing Facebook through the Graph API 
-* [[Rest API]]: using the legacy REST API
-* [[OAuth]]: all things authentication
+* [[Graph API]]: accessing Facebook through the Graph API
+* [[Debugging]]: running into problems? Here are a few hints.
 * [[Realtime Updates]]: subscribing to users' changing info
 * [[Batch Requests]]: get multiple objects in one call
+* [[OAuth]]: all things authentication
 * [[Uploading Photos and Videos]]: upload photos via the Graph API
-* [[Test Users]]: creating and managing test users 
+* [[Test Users]]: creating and managing test users
 * [[Acting as a Page]]: how to interact with Facebook on behalf of your Page
 * [[HTTP Services]]: how to configure or troubleshoot how Koala makes HTTP requests
-* [[Koala on Rails]]: a few tips and tricks for using Koala in the Rails environment
 * [[Extensions]]: how you can extend Koala to meet your own needs
 * [[Testing]]: how to test Koala
 
 "The complete list of wiki pages":https://github.com/arsduo/koala/wiki/_pages has additional examples, how-to's, and more.
-Also check out "Koala on Hacker Notes":http://www.hackernotes.org/arsduo/koala
-
-h4. Follow us!
-
-You can follow Koala on "Facebook":http://www.facebook.com/pages/Koala/315368291823667?sk=info and "Twitter":https://twitter.com/#!/koala_fb for SDK updates and occasional news about Facebook API changes.
-
-h4. History, for the historically minded
-
-How Koala came about: I was lucky to go to Facebook's F8 conference a week and a half ago, and even luckier to have the chance to meet several Facebook Platform engineers (a big thank-you to Context Optional, my employer, for making both possible).  As you may know, Facebook released their new Graph API at F8 -- a much, much, much simpler way of accessing Facebook data.  The Facebook engineers I met there were justifiably proud of the new interface and how its simplicity allowed them to write a complete Python library in just over 200 lines of code.
-
-As we were talking, those engineers offhandedly suggested someone port their new library to Ruby -- a challenge too good to refuse.  The public beta of their new Javascript SDK had already won me over to the simple API philosophy of a generic API accessor providing JSON output, and I jumped at the chance to bring that approach to Ruby.  By the end of the conference, I could fetch data, and by the end of the night, I had read/write access to the entire social graph.  I've spent the next week building out the library with Rafi Jacoby at Context Optional, and now the Koala gem is ready for use.

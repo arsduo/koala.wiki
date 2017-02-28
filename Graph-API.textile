@@ -1,59 +1,53 @@
-The Graph API is the core of Facebook's new interface.  Let's play with it.
+The Graph API is the core of Facebook's API interface.  Let's play with it.
 
 h4. Graph API in your browser!
 
-Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the API.  Facebook has released a "Graph API Explorer":http://developers.facebook.com/tools/explorer/, which lets you get an access token and explore the Graph easily.  You can also make requests directly in your browser; for each example coming up, I include a link to the equivalent query.  (If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.  Try your own nickname!)  
+Important side note: did you know you can play with the Graph API in your browser?  It's one of my favorite aspects of the API.  Facebook has a "Graph API Explorer":http://developers.facebook.com/tools/explorer/, which lets you get an access token and explore the Graph easily.  You can also make requests directly in your browser; for each example coming up, I include a link to the equivalent query.  (If you haven't been to <a href="http://graph.facebook.com">http://graph.facebook.com</a>, you should definitely click through and play with the results.)
 
-Since I'm abbreviating the API results for space, I strongly encourage you to check it out.
+h3. Initializing
 
-h3. Initializing 
-
-First, you need to create your API object that you will use to make your calls. If you want, you can also pass an access token to access private or restricted data, as explained in the "Getting Private Data" section of this page.
+p. First, you need to create your API object that you will use to make your calls. Most calls require an access token to access private or restricted data. We'll go over getting an access token [[in a moment|OAuth#oauth-urls-and-tokens]].  For now, head over to the Graph API Explorer and copy one from that tool.
 
       ```ruby
-      @graph = Koala::Facebook::GraphAPI.new # pre 1.2beta
-      @graph = Koala::Facebook::API.new # 1.2beta and beyond
+      @graph = Koala::Facebook::API.new(access_token)
       ```
-
-_Note that you can also use the GraphAndRestAPI class, which allows all-in-one access to both the Graph and Rest API._
 
 h3. Getting public data
 
-Let's get some data from Facebook.  To learn about an object, just use the get_object method.  For instance, you can learn about people:
+Let's get some data from Facebook.  To learn about an object, just use the get_object method.  For instance, you can learn about yourself:
 
       ```ruby
-      # http://graph.facebook.com/koppel
-      @graph.get_object("koppel")
+      # http://graph.facebook.com/me
+      @graph.get_object("me")
       # => {"name"=>"Alex Koppel", "id"=>"2905623", "last_name"=>"Koppel", "link"=>"http://www.facebook.com/koppel", "first_name"=>"Alex"}
       ```
 
 p. And Pages:
 
       ```ruby
-      # http://graph.facebook.com/contextoptional
-      @graph.get_object("contextoptional")
-      # => {"name"=>"Context Optional, Inc.", "id"=>"7204941866", ....}
+      # http://graph.facebook.com/facebook
+      @graph.get_object("facebook")
+      # => {"name"=>"Facebook", "id"=>"7204941866", ....}
       ```
 
 p. You can get certain also Page's feed:
 
       ```ruby
-      # http://graph.facebook.com/contextoptional/feed
+      # http://graph.facebook.com/facebook/feed
       client = Koala::Facebook::API.new(oauth_token)
-      client.get_connection('someuser', 'posts',
-                          {limit: @options[:max_items],
-                            fields: ['message', 'id', 'from', 'type',
-                                      'picture', 'link', 'created_time', 'updated_time'
-                              ]})
+      client.get_connection('facebook', 'posts', {
+        limit: @options[:max_items],
+        fields: ['message', 'id', 'from', 'type', 'picture', 'link', 'created_time', 'updated_time']
+      })
       ```
 
-p. _Note:_ You can pass a 'type' hash key with a value of 'small', 'normal', 'large', or 'square' to obtain different picture sizes, with the default being 'square'.  Also, you may need the user_photos permission. 
+p. _Note:_ for pictures, you can pass a 'type' hash key with a value of 'small', 'normal', 'large', or 'square' to obtain different sizes, with the default being 'square'.  Also, you may need the user_photos permission.
 
 p. As well as details about individual public stories:
 
       ```ruby
       # http://graph.facebook.com/7204941866_117111188317384
-      @graph.get_object("7204941866_117111188317384")  # remember this ID
+      @graph.get_object("7204941866_117111188317384")
       # => {"name"=>"Bare Escentuals Cosmetics",
       #     "message"=>"We've just launched the Bare Escentuals "Mom & Me" application!",
       #     "likes"=>3,
@@ -70,45 +64,13 @@ If you want to retrieve several objects without having to make a bunch of facebo
       #     "103914006312563" => {"id"=>"103914006312563", "name"=>"Perrine, Florida", . . . }}
       ```
 
-h3. Getting Private Data
-
-Public data's cool, but it's often not enough.  You want to know who your users are -- their full details, their likes, their feed, their friends.  Without an access token, you can't get that:
-
-      ```ruby
-      @graph.get_connections("koppel", "likes")
-      # => Koala::Facebook::APIError: An access token is required to request this resource.
-      ```
-
-p. We'll go over getting an access token [[in a moment|OAuth#oauth-urls-and-tokens]].  For now, head over to <a href="https://developers.facebook.com/docs/graph-api" target="_blank">https://developers.facebook.com/docs/graph-api</a> -- Facebook's Graph API developer site has a bunch of links, any of which will provide you with an access token.  Copy that from the URL, and check out what you can do now:
-
-      ```ruby
-      # first, initialize a Graph API with your token
-      @graph = Koala::Facebook::GraphAPI.new(your_oauth_token) # pre 1.2beta
-      @graph = Koala::Facebook::API.new(your_oauth_token) # 1.2beta and beyond
-       
-      # now, try that query again
-      # http://graph.facebook.com/koppel/likes?access_token=#{your_oauth_token}
-      @graph.get_connections("koppel", "likes")
-      # => [{"name"=>"Mechanics' Institute Library", ....}]
-      ```
-
-p. "me" is a very useful shortcut Facebook provides to getting the current user:
-
-      ```ruby
-      # http://graph.facebook.com/me?access_token=#{your_oauth_token}
-      @graph.get_object("me")
-      # => {"name"=>"Alex Koppel", ....}
-      ```
-
-p. Some newer Facebook calls take three parts -- for instance, let's say you want to get a user's mutual friends.  Easy: 
+p. Some Facebook calls take three parts -- for instance, let's say you want to get a user's mutual friends.  Easy:
 
       ```ruby
       # https://graph.facebook.com/me/mutualfriends/FRIEND_ID
       @graph.get_connections("me", "mutualfriends/#{friend_id}")
       # => [{"name"=>"Alex Koppel", ....}, ....]
       ```
-
-p. With a user's access token, you get any public information, plus additional information through extended permissions ([[see the OAuth section|OAuth]]).
 
 p. You can also search for users/pages/events/groups for the keyword of your choice:
 
@@ -119,7 +81,7 @@ p. You can also search for users/pages/events/groups for the keyword of your cho
       #     "name"=>"Maru Koala & Animal Park"}]}
       ```
 
-p. To request user's birthday (and other special fields) you need to send your FB application for special review with indication of reason why you need this information. Once this step is done you can get access to birthday by follow code: 
+p. To request user's birthday (and other special fields) you need to send your FB application for special review with indication of reason why you need this information. Once this step is done you can get access to birthday by follow code:
 
       ```ruby
       @graph.get_object("me?fields=birthday")
@@ -127,7 +89,7 @@ p. To request user's birthday (and other special fields) you need to send your F
 
 h3. Writing to the Graph
 
-Reading's all well and good, but no discussion of the graph would be complete without some writing.  In order to write to the social graph, you'll need to prompt your user for the publish_stream extended permission ([[see the OAuth section|OAuth]]).
+Reading's all well and good, but no discussion of the graph would be complete without some writing.  In order to write to the social graph, you'll need to prompt your user for the appropriate extended permissions ([[see the OAuth section|OAuth]]).
 
 For the sake of simplicity, let's assume the token we got above has the right permissions; otherwise, you'll get an error.  (Since writing to the graph involves sending POST requests, the browser follow-along unfortunately has to end.)
 
@@ -147,16 +109,7 @@ p. Oops -- we misspelled Koala!  How embarrassing.
 
 p. Let's never speak of that again, okay?
 
-You can also write to other people's walls.  For instance, I'll send a link to a cool (if sappy) comic to my husband.
-
-      ```ruby
-      @graph.put_wall_post("explodingdog!", {:name => "i love loving you", :link => "http://www.explodingdog.com/title/ilovelovingyou.html"}, "tmiley")
-      #=> {"id"=>"83901496_520908898070"}
-      ```
-
-p. _Side note:_ put_wall_post posts to user/feeds, which doesn't include a Share button.  To get one when posting a link, you can use put_connections(user, "links", hash_of_details).
-
-p. Speaking of family, Mother's Day was coming up when I wrote this.  Let's go back to that earlier post about the Mother's Day app my company just released, and like it.
+p. Speaking of family, Mother's Day was coming up when I wrote this.  Let's go back to that earlier post about that Mother's Day app, and like it.
 
       ```ruby
       @graph.put_like("7204941866_117111188317384")
@@ -170,7 +123,7 @@ p. Now it has 4 likes:
       # => {"message"=>"We've just launched the Bare Escentuals "Mom & Me" application", "likes"=>4...}
       ```
 
-p. Actually, changed my mind.  I'm not a huge cosmetics fan.   
+p. Actually, changed my mind.  I'm not a huge cosmetics fan.
 
       ```ruby
       @graph.delete_like("7204941866_117111188317384")
@@ -214,11 +167,18 @@ To get the next (or previous) page of results, use the next_page (or previous_pa
 
       ```ruby
       @next_page = @result.next_page
-      # => [{"actions" => [], "message" => "This my feed message.", ...}, ...] 
+      # => [{"actions" => [], "message" => "This my feed message.", ...}, ...]
 
       @next_page.class
       # => Koala::Facebook::GraphCollection
       ```
+
+GraphCollections also provide data about the response headers, useful for checking etags or rate limits:
+
+     ```ruby
+     @result.headers
+     # => {"some" => "headers"}
+     ```
 
 h4. Paging Across Multiple (User) Requests
 
@@ -248,7 +208,7 @@ Here's an example using Rails (see below for other frameworks):
       <% @results.each do |result| %>
         <!-- Display each result -->
       <% end %>
-      
+
       <%= link_to 'Previous', url_for(:page => @results.previous_page_params) %>
       <%= link_to 'Next', url_for(:page => @results.next_page_params) %>
       ```
@@ -261,10 +221,6 @@ h3. Special Topics
 
 p. A few Graph API odds and ends that have come up over the years.
 
-h4. Adding the Share action to your links 
-
-p. Koala's put_wall_post posts to user/feeds (reflecting the design of Facebook libraries), which doesn't include a Share button.  To get one when posting a link, you can use put_connections(user, "links", hash_of_details).  Be aware, though, that as of this writing, not every argument is recognized when posting to links (in particular, name, description, and picture aren't always respected -- this may be fixed by the time use it).
-
 h4. Posting unencoded text
 
 In rare cases it can be useful to post unencoded parameters directly to Facebook -- for instance, at one point posting certain strings (like &lt;center&gt;&lt;/center&gt; or %0D%0A) would add a line break to a wall post.  All Koala form parameters are URL encoded, but it's easy to post unencoded strings by constructing parameters yourself:
@@ -274,10 +230,14 @@ In rare cases it can be useful to post unencoded parameters directly to Facebook
       @graph.put_connections("me", "feed?message=foo%0D%0Abar")
       ```
 
+h4. Nested fields
+
+Imagine you also need the picture of an post author and you don't want to make a separate graph call for every post to retrieve it. You can use a nested field for it:
+
+      ```ruby
+      posts = @graph.get_connection(<page_id>, 'posts', fields: ['from{id, name, picture}', 'message', 'created_time', 'name', 'full_picture', 'source'])
+      ```
+
 h4. If the Graph API returns false
 
 p. In some cases -- for instance, if the user has opted out of the Facebook Platform entirely -- your Graph API calls may return false instead of the expected object.   It's rare, but it does happen -- something to keep in mind as you develop.  See "http://forum.developers.facebook.net/viewtopic.php?id=61050":http://forum.developers.facebook.net/viewtopic.php?id=61050.
-
-h4. API Changes in 1.2 
-
-With Koala 1.2, we consolidated all the API classes into Koala::Facebook::API.  If you're still using an earlier version, use the GraphAPI, RestAPI, or (best) GraphAndRestAPI as appropriate.  The older classes will continue to work as expected with 1.2 and beyond, though with a deprecation warning.
