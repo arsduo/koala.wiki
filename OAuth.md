@@ -60,7 +60,7 @@ signed_request = "LONG_STRING_OF_CHARACTERS"
 
 ## OAuth URLs and tokens
 
-**Recommendation:** instead of managing the OAuth flow on your own, use OmniAuth or another an authentication framework.  Using their solid implementations will let you focus on building your app rather working through codes and redirects.  However, if for some reason you have or prefer to handle the redirect-based OAuth token process yourself, have no fear: Koala supports what you need.
+**Recommendation:** instead of managing the OAuth flow on your own, use OmniAuth or another authentication framework.  Using their solid implementations will let you focus on building your app rather working through codes and redirects.  However, if for some reason you have or prefer to handle the redirect-based OAuth token process yourself, have no fear: Koala supports what you need.
 
 If you're building a website, you should consider using the Javascript library as described above, which is simple, prettier than redirects, and easy to use for both you and your users.  The cookie format has been stable, though it's technical open to change without notice if security issues arise.  
 
