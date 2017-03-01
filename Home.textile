@@ -1,8 +1,6 @@
 Welcome to <a href="http://github.com/arsduo/koala">Koala</a>, a lightweight and flexible Facebook library for Ruby. This wiki covers a number of use cases you might encounter working with the Facebook API;
 
-As far as I know, all information in here is accurate as of February 28, 2017. **If you find any
-errors** or outdated information, please go ahead and edit the wiki or open up an issue. Facebook
-changes often and it's a lot of work to keep up with it. Your help makes all the difference.
+As far as I know, all information in here is accurate as of February 28, 2017. **If you find any errors** or outdated information, please go ahead and edit the wiki or open up an issue. Facebook changes often and it's a lot of work to keep up with it. Your help makes all the difference.
 
 h2. Introductions all around
 
