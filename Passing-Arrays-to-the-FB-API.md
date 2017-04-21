@@ -16,6 +16,7 @@ This does not work:
 
 # Using Koala
 This can be passed to Koala by passing that array as a string literal so that the sanitizer will not change it:
+
 `@api.get_object('act_XXX', {fields:[:name, :id], effective_status: "[ACTIVE,PAUSED]"})`
 
 Hope this is helpful to someone, took me a bit to get through it. When in double check the raw requests agianst the graph explorer: [Graph Explorer](https://developers.facebook.com/tools/explorer/)
