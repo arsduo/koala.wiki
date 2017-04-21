@@ -10,6 +10,7 @@ For raw requests (via Graph Explorer) this works:
 This does not work:
 
 `act_xxx/campaigns?fields=id,name&effective_status=active,paused&appsecret_proof=xxx`
+
 This produces an error: "(#100) For field 'campaigns': param effective_status must be an array."
 
 
