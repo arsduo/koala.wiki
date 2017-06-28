@@ -1,6 +1,6 @@
 Sometimes, a Facebook user isn't just a Facebook user, she's a Page.  The Graph API makes it straightforward to act as a Page a user manages.
 
-First, you need a user access token with the `manage_pages` permission (you may need other permissions, such as `publish_stream`, depending on what you want to do) and authenticate as this user:
+First, you need a user access token with the `manage_pages` permission (you may need other permissions, such as `publish_pages`, depending on what you want to do) and authenticate as this user:
 
 ```ruby
 @user_graph = Koala::Facebook::API.new(user_access_token)
