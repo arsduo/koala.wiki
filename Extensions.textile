@@ -51,7 +51,7 @@ Koala.http_service = MyHTTPService
 
 Simple!
 
-h5. Faraday middlware
+h5. Faraday middleware
 
 If you want to reuse your code in other places (your own Faraday requests, the Twitter gem, etc.),
 writing Faraday middleware is the way to go.  Writing middleware is more complicated than wrapping
