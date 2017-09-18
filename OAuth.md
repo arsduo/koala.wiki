@@ -12,6 +12,7 @@ cookies, verifying signatures from Facebook, and generates authentication URLs.
 Facebook applications can also get their own access tokens, which can be used to manage realtime updates and perform certain other sessionless activities.  To get your app's access token, just run:
 
 ```ruby
+@oauth = Koala::Facebook::OAuth.new(app_id, app_secret)
 @oauth.get_app_access_token
 # => #{app_access_token}
 # these don't expire, but you can still get the hash with get_app_access_token_info
