@@ -68,3 +68,11 @@ If you want to upload a StringIO, you'll need to use an adapter that supports up
 ```
 Faraday.default_adapter = :net_http # or whichever library you want
 ```
+
+### Uploading Ad Images
+
+For Facebook [Ad Images](https://developers.facebook.com/docs/marketing-api/reference/ad-image), you unfortunately currently cannot do it by URL, thus:
+
+    require 'open-uri'
+    img_data = open(my_post.image.url :medium).read
+    img = @graph.put_connections('act_X', 'adimages', bytes: Base64.encode64(img_data))
