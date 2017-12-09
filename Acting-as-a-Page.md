@@ -9,7 +9,7 @@ First, you need a user access token with the `manage_pages` permission (you may 
 Then, you can either retrieve a list of all the pages the user manages or a single page access token for a given page id:
 
 ```ruby
-# retrieve collection fo all your managed pages: returns collection of hashes with page id, name, category, access token and permissions
+# retrieve collection for all your managed pages: returns collection of hashes with page id, name, category, access token and permissions
 pages = @user_graph.get_connections('me', 'accounts')
 # get access token for first page
 first_page_token = pages.first['access_token']
