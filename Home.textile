@@ -54,5 +54,3 @@ p. Check out our different wiki pages for more information:
 * [[Testing]]: how to test Koala
 
 "The complete list of wiki pages":https://github.com/arsduo/koala/wiki/_pages has additional examples, how-to's, and more.
-
-VIP
