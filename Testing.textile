@@ -10,15 +10,5 @@ bundle exec rake spec
 
 from anywhere in the Koala project directory.
 
-By default, these tests run against mock responses and hence are ready out of the box.
-
-h3.  Live tests
-
-You can also run the tests live against Facebook's servers for the ultimate verification:
-
-```bash
-LIVE=true bundle exec rake spec
-```
-
-The tests create a pair of test users, use their walls and relationships to verify things work, and
-tear them down at the end. No fuss, no muss.
+These tests use mock responses and recorded HTTP interactions. They do not contact Facebook or
+require credentials.
